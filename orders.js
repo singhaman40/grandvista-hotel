@@ -1,7 +1,7 @@
 
 const express = require("express");
 const router = express.Router();
-const db = require("../db");
+const db = require("./db");
 
 router.post("/", async (req, res) => {
     const { table_number, customer_name, items } = req.body;
