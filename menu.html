@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrandVista | Fine Dining</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f6f1;
+    color: #25231f;
+}
+
+header {
+    background: #171713;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: #d8b878;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+}
+
+.hero {
+    min-height: 330px;
+    background:
+        linear-gradient(90deg,#171713ed,#17171366),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600')
+        center/cover;
+    display: flex;
+    align-items: center;
+    padding: 55px 8%;
+    color: white;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    margin: 15px 0;
+    color: #e4c78e;
+}
+
+.hero p {
+    max-width: 430px;
+    line-height: 1.7;
+    color: #eee;
+}
+
+.gold {
+    color: #d8b878;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.table {
+    background: #25231f;
+    color: #e4c78e;
+    text-align: center;
+    padding: 15px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin: 10px;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.categories button {
+    padding: 11px 20px;
+    border: 1px solid #c5a56b;
+    background: transparent;
+    color: #302b23;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.categories button.active,
+.categories button:hover {
+    background: #25231f;
+    color: #e4c78e;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.food {
+    background: white;
+    border: 1px solid #eee8dc;
+    display: flex;
+    gap: 16px;
+    padding: 15px;
+    border-radius: 8px;
+    align-items: center;
+}
+
+.food img {
+    width: 125px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.food-info {
+    flex: 1;
+}
+
+.food h3 {
+    font-family: Georgia, serif;
+    margin-bottom: 8px;
+}
+
+.food p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.5;
+}
+
+.price {
+    color: #a27a39;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.add {
+    background: #25231f;
+    color: #e4c78e;
+    border: 0;
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.cart {
+    background: #201e19;
+    color: white;
+    padding: 24px;
+    border-radius: 8px;
+    margin-top: 40px;
+}
+
+.cart h2 {
+    color: #e4c78e;
+    font-family: Georgia, serif;
+    margin-bottom: 15px;
+}
+
+.cart p {
+    margin-bottom: 10px;
+}
+
+.cart button {
+    background: #d8b878;
+    color: #171713;
+    border: 0;
+    padding: 12px 20px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.cart button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+footer {
+    text-align: center;
+    background: #171713;
+    color: #aaa;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+.message {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    grid-column: 1/-1;
+}
+
+@media(max-width:650px) {
+    header {
+        padding: 18px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero {
+        min-height: 280px;
+        padding: 30px 22px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .food img {
+        width: 100px;
+        height: 105px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GRANDVISTA</div>
+
+    <nav>
+        <a href="#">HOME</a>
+        <a href="#menu">MENU</a>
+        <a href="#cart">MY CART</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <span class="gold">THE GRANDVISTA EXPERIENCE</span>
+
+        <h1>Exceptional Taste.<br>Elegant Dining.</h1>
+
+        <p>
+            Discover delicious flavours, carefully prepared by our chefs,
+            and enjoy an unforgettable dining experience.
+        </p>
+    </div>
+</section>
+
+<div class="table">
+    Your Dining Table:
+    <strong id="tableNumber">Loading...</strong>
+</div>
+
+<main class="container" id="menu">
+
+    <div class="heading">
+        <span class="gold">OUR SPECIALITIES</span>
+        <h2>Explore Our Menu</h2>
+        <p>Fresh ingredients. Beautiful flavours.</p>
+    </div>
+
+    <div class="categories" id="categories">
+        <button class="active" onclick="showCategory('All',this)">
+            All
+        </button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+        <p class="message">Loading menu...</p>
+    </div>
+
+    <section class="cart" id="cart">
+        <h2>Your Order</h2>
+
+        <div id="cartItems">
+            Your cart is empty.
+        </div>
+
+        <h3 id="total">Total: ₹0.00</h3>
+
+        <button id="orderButton" onclick="placeOrder()">
+            PLACE ORDER
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    <h3 class="logo">GRANDVISTA</h3>
+    <p>Luxury Hospitality • Fine Dining • Memorable Experiences</p>
+    <p style="margin-top:12px">© 2026 GrandVista Hotel</p>
+</footer>
+
+<script>
+
+const params = new URLSearchParams(location.search);
+const table = params.get("table");
+
+document.getElementById("tableNumber").textContent =
+    table || "Not Selected";
+
+let foods = [];
+let cart = [];
+let selectedCategory = "All";
+
+// LOAD MENU FROM DATABASE
+
+async function loadMenu() {
+
+    const grid = document.getElementById("menuGrid");
+
+    try {
+
+        const response = await fetch("/api/menu");
+
+        if (!response.ok) {
+            throw new Error("Unable to load menu");
+        }
+
+        foods = await response.json();
+
+        if (!foods.length) {
+            grid.innerHTML =
+                '<p class="message">No menu items available.</p>';
+            return;
+        }
+
+        createCategories();
+        showCategory("All");
+
+    } catch (error) {
+
+        console.error(error);
+
+        grid.innerHTML =
+            '<p class="message">Menu could not load. Please refresh.</p>';
+    }
+}
+
+// CREATE CATEGORIES
+
+function createCategories() {
+
+    const container = document.getElementById("categories");
+
+    const categories = [
+        "All",
+        ...new Set(
+            foods.map(food => food.category).filter(Boolean)
+        )
+    ];
+
+    container.innerHTML = categories.map(category => `
+        <button
+            class="${category === selectedCategory ? "active" : ""}"
+            onclick="showCategory('${escapeHTML(category)}',this)">
+            ${escapeHTML(category)}
+        </button>
+    `).join("");
+}
+
+// DISPLAY MENU ITEMS
+
+function showCategory(category, button) {
+
+    selectedCategory = category;
+
+    const list = category === "All"
+        ? foods
+        : foods.filter(food => food.category === category);
+
+    document.querySelectorAll(".categories button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll(".categories button")
+            .forEach(btn => {
+                if (btn.textContent.trim() === category) {
+                    btn.classList.add("active");
+                }
+            });
+    }
+
+    document.getElementById("menuGrid").innerHTML =
+        list.map(food => `
+
+        <div class="food">
+
+            <img
+                src="${escapeHTML(food.image_url || '')}"
+                alt="${escapeHTML(food.name)}"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500'">
+
+            <div class="food-info">
+
+                <h3>${escapeHTML(food.name)}</h3>
+
+                <p>${escapeHTML(food.description || "")}</p>
+
+                <div class="price">
+                    ₹${Number(food.price).toFixed(2)}
+                </div>
+
+                <button class="add" onclick="addItem(${Number(food.id)})">
+                    ADD +
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("") ||
+        '<p class="message">No items in this category.</p>';
+}
+
+// ESCAPE DATABASE TEXT
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+
+}
+
+// ADD ITEM TO CART
+
+function addItem(id) {
+
+    const food = foods.find(item => item.id === id);
+
+    if (!food) return;
+
+    const item = cart.find(item => item.id === id);
+
+    if (item) {
+
+        item.quantity++;
+
+    } else {
+
+        cart.push({
+            id: food.id,
+            name: food.name,
+            price: Number(food.price),
+            quantity: 1
+        });
+
+    }
+
+    updateCart();
+}
+
+// UPDATE CART
+
+function updateCart() {
+
+    document.getElementById("cartItems").innerHTML =
+        cart.length
+        ? cart.map(item => `
+            <p>
+                ${escapeHTML(item.name)}
+                × ${item.quantity}
+                — ₹${(item.price * item.quantity).toFixed(2)}
+            </p>
+        `).join("")
+        : "Your cart is empty.";
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    document.getElementById("total").textContent =
+        "Total: ₹" + total.toFixed(2);
+}
+
+// PLACE ORDER AND SAVE IN POSTGRESQL
+
+async function placeOrder() {
+
+    if (!table) {
+        alert("Please scan a valid table QR code.");
+        return;
+    }
+
+    if (!cart.length) {
+        alert("Please add food to your cart.");
+        return;
+    }
+
+    const orderButton = document.getElementById("orderButton");
+
+    orderButton.disabled = true;
+    orderButton.textContent = "PLACING ORDER...";
+
+    try {
+
+        const response = await fetch("/api/orders", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                table_number: table,
+
+                customer_name: "Guest",
+
+                items: cart.map(item => ({
+                    menu_item_id: item.id,
+                    quantity: item.quantity
+                }))
+
+            })
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Order failed");
+        }
+
+        alert(
+            "Order placed successfully!\n" +
+            "Order ID: " + result.order.id +
+            "\nTotal: ₹" + result.order.total_amount
+        );
+
+        cart = [];
+        updateCart();
+
+    } catch (error) {
+
+        console.error("Order Error:", error);
+
+        alert("Could not place order: " + error.message);
+
+    } finally {
+
+        orderButton.disabled = false;
+        orderButton.textContent = "PLACE ORDER";
+
+    }
+}
+
+// INITIALIZE
+
+loadMenu();
+
+</script>
+
+</body>
+</html>
