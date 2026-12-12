@@ -7,10 +7,10 @@ const { Server } = require("socket.io");
 const db = require("./db");
 
 // Import routes
-const menuRoutes = require("./routes/menu");
-const orderRoutes = require("./routes/orders");
-const kitchenRoutes = require("./routes/kitchen");
-const tableRoutes = require("./routes/tables");
+const menuRoutes = require("./menu");
+const orderRoutes = require("./orders");
+const kitchenRoutes = require("./kitchen");
+const tableRoutes = require("./tables");
 
 // Initialize Express
 const app = express();
