@@ -15,6 +15,7 @@ router.get("/orders", async (req, res) => {
                 o.payment_method,
                 o.payment_status,
                 o.created_at,
+                o.served_at,
                 rt.table_number,
 
                 COALESCE(
@@ -72,7 +73,18 @@ router.patch("/orders/:id/status", async (req, res) => {
 
         const result = await db.query(
             `UPDATE orders
-             SET status = $1
+             SET
+                status = $1,
+                served_at = CASE
+                    WHEN $1 = 'Served'
+                         AND status <> 'Served'
+                    THEN CURRENT_TIMESTAMP
+
+                    WHEN $1 <> 'Served'
+                    THEN NULL
+
+                    ELSE served_at
+                END
              WHERE id = $2
              RETURNING *`,
             [status, req.params.id]
