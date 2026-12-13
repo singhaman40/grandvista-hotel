@@ -462,7 +462,7 @@ async function loadDashboard() {
                 "#" + order.order_id,
                 order.table_number,
                 order.customer_name || "Guest",
-                "₹" + Number(order.total_amount).toFixed(2),
+             "₹" + Number(order.total ?? order.total_amount ?? 0).toFixed(2),
                 order.status
             ];
 
