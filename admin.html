@@ -7,312 +7,62 @@
 <title>GrandVista | Admin Panel</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#9b783c;--gold-dark:#765d34;--dark:#171713;
+--background:#f5f3ef;--border:#e9e4da;--text:#25231f;
 }
-
-:root {
-    --gold: #9b783c;
-    --gold-dark: #765d34;
-    --dark: #171713;
-    --background: #f5f3ef;
-    --border: #e9e4da;
-    --text: #25231f;
-    --muted: #777;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-}
-
-header {
-    background: var(--dark);
-    color: #d8bd83;
-    padding: 22px 35px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-header h2 {
-    letter-spacing: 3px;
-}
-
-header span {
-    color: white;
-    font-size: 13px;
-}
-
-.container {
-    max-width: 1500px;
-    margin: auto;
-    padding: 30px;
-}
-
-h1 {
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    color: var(--muted);
-    margin-bottom: 25px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 18px;
-}
-
-.stat-card,
-.section,
-.table-management {
-    background: white;
-    padding: 24px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
-}
-
-.stat-card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.stat-card h2 {
-    margin-top: 12px;
-    font-size: 27px;
-    color: var(--gold);
-}
-
-.section,
-.table-management {
-    margin-top: 30px;
-}
-
-.section h2,
-.table-management h2 {
-    margin-bottom: 20px;
-}
-
-button {
-    border: none;
-    cursor: pointer;
-    border-radius: 5px;
-    padding: 10px 15px;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-button:hover {
-    opacity: 0.85;
-}
-
-.gold-btn,
-#tableSubmitBtn {
-    background: var(--gold);
-    color: white;
-}
-
-.edit-btn,
-#tableCancelBtn {
-    background: #eee5d5;
-    color: #72572e;
-}
-
-.delete-btn,
-.table-delete {
-    background: #f8e2e0;
-    color: #a12b25;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 650px;
-}
-
-th, td {
-    padding: 14px;
-    text-align: left;
-    border-bottom: 1px solid #eee;
-}
-
-th {
-    background: #f7f4ee;
-    color: var(--gold-dark);
-}
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-.status {
-    display: inline-block;
-    padding: 6px 11px;
-    border-radius: 20px;
-    background: #f1eadc;
-    font-size: 12px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ddd5c8;
-    border-radius: 6px;
-    font-size: 14px;
-    margin-top: 7px;
-}
-
-textarea {
-    resize: vertical;
-    min-height: 75px;
-}
-
-.field {
-    margin-bottom: 12px;
-}
-
-.field label {
-    font-size: 13px;
-    color: #555;
-}
-
-.form-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-}
-
-.message {
-    margin: 15px 0;
-    color: var(--gold-dark);
-    font-size: 14px;
-}
-
-#tableForm {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-#tableForm input {
-    margin-top: 0;
-}
-
-.table-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 15px;
-    border-bottom: 1px solid #eee;
-    flex-wrap: wrap;
-}
-
-.table-actions {
-    display: flex;
-    gap: 5px;
-}
-
-.table-edit {
-    background: #eee5d5;
-    color: #72572e;
-}
-
-.qr-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.qr-card {
-    background: #faf9f6;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
-    text-align: center;
-}
-
-.qr-card h3 {
-    color: var(--gold-dark);
-    margin-bottom: 12px;
-}
-
-.qr-card img {
-    width: 180px;
-    height: 180px;
-    object-fit: contain;
-    background: white;
-    padding: 8px;
-}
-
-.qr-card p {
-    margin: 10px 0;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.qr-actions {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.qr-download {
-    background: var(--gold);
-    color: white;
-}
-
-.qr-print {
-    background: #eee5d5;
-    color: #72572e;
-}
-
-.qr-card a {
-    text-decoration: none;
-}
-
-.empty-message {
-    color: var(--muted);
-    padding: 15px 0;
-}
-
-@media(max-width: 650px) {
-    .container {
-        padding: 15px;
-    }
-
-    header {
-        padding: 18px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    #tableForm {
-        grid-template-columns: 1fr;
-    }
-
-    .stat-card h2 {
-        font-size: 23px;
-    }
+body{font-family:Arial,sans-serif;background:var(--background);color:var(--text)}
+header{background:var(--dark);color:#d8bd83;padding:22px 35px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h2{letter-spacing:3px}
+header span{color:white;font-size:13px}
+.container{max-width:1500px;margin:auto;padding:30px}
+h1{margin-bottom:8px}
+.subtitle{color:#777;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.stat-card,.section,.table-management{background:white;padding:24px;border-radius:12px;border:1px solid var(--border);box-shadow:0 3px 12px rgba(0,0,0,.03)}
+.stat-card p{color:#777;font-size:14px}
+.stat-card h2{margin-top:12px;font-size:27px;color:var(--gold)}
+.section,.table-management{margin-top:30px}
+.section h2,.table-management h2{margin-bottom:20px}
+button{border:none;cursor:pointer;border-radius:5px;padding:10px 15px;font-weight:bold}
+button:hover{opacity:.85}
+.gold-btn,#tableSubmitBtn,.qr-download,.paid-btn{background:var(--gold);color:white}
+.edit-btn,#tableCancelBtn,.table-edit,.qr-print{background:#eee5d5;color:#72572e}
+.delete-btn,.table-delete{background:#f8e2e0;color:#a12b25}
+.paid-btn{background:#277443}
+button:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;min-width:950px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid #eee}
+th{background:#f7f4ee;color:var(--gold-dark)}
+.table-wrap{overflow-x:auto}
+.status{display:inline-block;padding:6px 11px;border-radius:20px;background:#f1eadc;font-size:12px}
+.paid-status{background:#e0f3e6;color:#236b3b}
+.pending-status{background:#fff0d5;color:#8a5b0a}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd5c8;border-radius:6px;font-size:14px;margin-top:7px}
+textarea{resize:vertical;min-height:75px}
+.field{margin-bottom:12px}
+.field label{font-size:13px;color:#555}
+.form-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.message{margin:15px 0;color:var(--gold-dark);font-size:14px}
+#tableForm{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-bottom:20px}
+#tableForm input{margin-top:0}
+.table-card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px;border-bottom:1px solid #eee;flex-wrap:wrap}
+.table-actions{display:flex;gap:5px}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.qr-card{background:#faf9f6;border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center}
+.qr-card h3{color:var(--gold-dark);margin-bottom:12px}
+.qr-card img{width:180px;height:180px;object-fit:contain;background:white;padding:8px}
+.qr-card p{margin:10px 0;color:#777;font-size:13px}
+.qr-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.qr-card a{text-decoration:none}
+.empty-message{color:#777;padding:15px 0}
+@media(max-width:650px){
+.container{padding:15px}
+header{padding:18px}
+.form-grid,#tableForm{grid-template-columns:1fr}
+.stat-card h2{font-size:23px}
 }
 </style>
 </head>
@@ -326,193 +76,167 @@ textarea {
 
 <div class="container">
 
-    <h1>Admin Dashboard</h1>
-    <p class="subtitle">Hotel and Restaurant Management</p>
+<h1>Admin Dashboard</h1>
+<p class="subtitle">Hotel and Restaurant Management</p>
 
-    <!-- DASHBOARD STATISTICS -->
+<!-- DASHBOARD STATISTICS -->
+<div class="stats">
 
-    <div class="stats">
-
-        <div class="stat-card">
-            <p>Total Orders</p>
-            <h2 id="totalOrders">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Total Revenue</p>
-            <h2 id="totalRevenue">₹0.00</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Pending Orders</p>
-            <h2 id="pendingOrders">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Served Orders</p>
-            <h2 id="servedOrders">0</h2>
-        </div>
-
+    <div class="stat-card">
+        <p>Total Orders</p>
+        <h2 id="totalOrders">0</h2>
     </div>
 
-    <!-- RECENT ORDERS -->
-
-    <div class="section">
-        <h2>Recent Orders</h2>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Order ID</th>
-                        <th>Table</th>
-                        <th>Customer</th>
-                        <th>Amount</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody id="ordersTable">
-                    <tr>
-                        <td colspan="5">Loading orders...</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+    <div class="stat-card">
+        <p>Total Revenue</p>
+        <h2 id="totalRevenue">₹0.00</h2>
     </div>
 
-    <!-- MENU MANAGEMENT -->
-
-    <div class="section">
-        <h2>Menu Management</h2>
-
-        <form id="menuForm">
-            <input type="hidden" id="itemId">
-
-            <div class="form-grid">
-
-                <div class="field">
-                    <label>Food Name</label>
-                    <input type="text" id="name" required>
-                </div>
-
-                <div class="field">
-                    <label>Category</label>
-                    <input type="text" id="category" required>
-                </div>
-
-                <div class="field">
-                    <label>Price (₹)</label>
-                    <input type="number" id="price" min="0.01" step="0.01" required>
-                </div>
-
-                <div class="field">
-                    <label>Image URL</label>
-                    <input type="url" id="image">
-                </div>
-
-            </div>
-
-            <div class="field">
-                <label>Description</label>
-                <textarea id="description"></textarea>
-            </div>
-
-            <div class="field">
-                <label>Availability</label>
-                <select id="availability">
-                    <option value="true">Available</option>
-                    <option value="false">Unavailable</option>
-                </select>
-            </div>
-
-            <div class="form-actions">
-                <button type="submit" class="gold-btn" id="saveBtn">
-                    Add Menu Item
-                </button>
-
-                <button type="button" class="edit-btn" onclick="resetForm()">
-                    Clear
-                </button>
-            </div>
-        </form>
-
-        <p class="message" id="menuMessage"></p>
+    <div class="stat-card">
+        <p>Paid Revenue</p>
+        <h2 id="paidRevenue">₹0.00</h2>
     </div>
 
-    <!-- ALL FOOD ITEMS -->
-
-    <div class="section">
-        <h2>All Food Items</h2>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Category</th>
-                        <th>Price</th>
-                        <th>Availability</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-
-                <tbody id="menuTable"></tbody>
-            </table>
-        </div>
+    <div class="stat-card">
+        <p>Pending Payments</p>
+        <h2 id="pendingPayments">0</h2>
     </div>
 
-    <!-- TABLE MANAGEMENT -->
-
-    <section class="table-management">
-
-        <h2>Restaurant Table Management</h2>
-
-        <form id="tableForm">
-
-            <input type="hidden" id="tableId">
-
-            <input type="text" id="tableNumber"
-                placeholder="TABLE-09" required>
-
-            <input type="number" id="tableCapacity"
-                placeholder="Capacity" min="1" required>
-
-            <div class="form-actions">
-                <button type="submit" id="tableSubmitBtn">
-                    Add Table
-                </button>
-
-                <button type="button" id="tableCancelBtn"
-                    onclick="resetTableForm()">
-                    Clear
-                </button>
-            </div>
-
-        </form>
-
-        <p class="message" id="tableMessage"></p>
-
-        <div id="tablesList"></div>
-
-    </section>
-
-    <!-- QR CODE MANAGEMENT -->
-
-    <div class="section">
-
-        <h2>QR Code Management</h2>
-
-        <p class="subtitle">
-            Download or print QR codes for restaurant tables.
-        </p>
-
-        <div id="qrCodeList" class="qr-grid">
-            Loading QR codes...
-        </div>
-
+    <div class="stat-card">
+        <p>Pending Orders</p>
+        <h2 id="pendingOrders">0</h2>
     </div>
+
+    <div class="stat-card">
+        <p>Served Orders</p>
+        <h2 id="servedOrders">0</h2>
+    </div>
+
+</div>
+
+<!-- RECENT ORDERS -->
+<div class="section">
+<h2>Recent Orders</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+    <th>Order ID</th>
+    <th>Table</th>
+    <th>Customer</th>
+    <th>Amount</th>
+    <th>Order Status</th>
+    <th>Payment Method</th>
+    <th>Payment Status</th>
+    <th>Action</th>
+</tr>
+</thead>
+
+<tbody id="ordersTable">
+<tr><td colspan="8">Loading orders...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- MENU MANAGEMENT -->
+<div class="section">
+<h2>Menu Management</h2>
+
+<form id="menuForm">
+<input type="hidden" id="itemId">
+
+<div class="form-grid">
+    <div class="field">
+        <label>Food Name</label>
+        <input type="text" id="name" required>
+    </div>
+
+    <div class="field">
+        <label>Category</label>
+        <input type="text" id="category" required>
+    </div>
+
+    <div class="field">
+        <label>Price (₹)</label>
+        <input type="number" id="price" min="0.01" step="0.01" required>
+    </div>
+
+    <div class="field">
+        <label>Image URL</label>
+        <input type="url" id="image">
+    </div>
+</div>
+
+<div class="field">
+    <label>Description</label>
+    <textarea id="description"></textarea>
+</div>
+
+<div class="field">
+    <label>Availability</label>
+    <select id="availability">
+        <option value="true">Available</option>
+        <option value="false">Unavailable</option>
+    </select>
+</div>
+
+<div class="form-actions">
+    <button type="submit" class="gold-btn" id="saveBtn">Add Menu Item</button>
+    <button type="button" class="edit-btn" onclick="resetForm()">Clear</button>
+</div>
+</form>
+
+<p class="message" id="menuMessage"></p>
+</div>
+
+<!-- ALL FOOD ITEMS -->
+<div class="section">
+<h2>All Food Items</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Price</th>
+    <th>Availability</th>
+    <th>Actions</th>
+</tr>
+</thead>
+<tbody id="menuTable"></tbody>
+</table>
+</div>
+</div>
+
+<!-- TABLE MANAGEMENT -->
+<section class="table-management">
+<h2>Restaurant Table Management</h2>
+
+<form id="tableForm">
+    <input type="hidden" id="tableId">
+    <input type="text" id="tableNumber" placeholder="TABLE-09" required>
+    <input type="number" id="tableCapacity" placeholder="Capacity" min="1" required>
+
+    <div class="form-actions">
+        <button type="submit" id="tableSubmitBtn">Add Table</button>
+        <button type="button" id="tableCancelBtn" onclick="resetTableForm()">Clear</button>
+    </div>
+</form>
+
+<p class="message" id="tableMessage"></p>
+<div id="tablesList"></div>
+</section>
+
+<!-- QR CODE MANAGEMENT -->
+<div class="section">
+<h2>QR Code Management</h2>
+<p class="subtitle">Download or print QR codes for restaurant tables.</p>
+<div id="qrCodeList" class="qr-grid">Loading QR codes...</div>
+</div>
 
 </div>
 
@@ -520,176 +244,212 @@ textarea {
 "use strict";
 
 const API_URL = "";
-
 let menuItems = [];
+
+function formatMoney(amount) {
+    return "₹" + Number(amount || 0).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
 
 /* DASHBOARD */
 
 async function loadDashboard() {
-
     try {
-
         const response = await fetch(`${API_URL}/api/kitchen/orders`);
 
-        if (!response.ok) {
-            throw new Error("Orders could not load");
-        }
+        if (!response.ok) throw new Error("Orders could not load");
 
         const orders = await response.json();
 
-        // Total Orders
-        document.getElementById("totalOrders").textContent =
-            orders.length;
+        const totalRevenue = orders.reduce((sum, order) =>
+            sum + Number(order.total_amount ?? order.total ?? 0), 0
+        );
 
-        // Total Revenue
-        const revenue = orders.reduce((sum, order) => {
-            return sum + Number(
-                order.total_amount ?? order.total ?? 0
-            );
-        }, 0);
+        const paidOrders = orders.filter(order =>
+            String(order.payment_status || "Pending").toLowerCase() === "paid"
+        );
 
-        document.getElementById("totalRevenue").textContent =
-            "₹" + revenue.toLocaleString("en-IN", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            });
+        const paidTotal = paidOrders.reduce((sum, order) =>
+            sum + Number(order.total_amount ?? order.total ?? 0), 0
+        );
 
-        // Pending Orders
+        document.getElementById("totalOrders").textContent = orders.length;
+        document.getElementById("totalRevenue").textContent = formatMoney(totalRevenue);
+        document.getElementById("paidRevenue").textContent = formatMoney(paidTotal);
+
+        document.getElementById("pendingPayments").textContent =
+            orders.filter(order =>
+                String(order.payment_status || "Pending").toLowerCase() !== "paid"
+            ).length;
+
         document.getElementById("pendingOrders").textContent =
             orders.filter(order =>
                 ["Pending", "Received"].includes(order.status)
             ).length;
 
-        // Served Orders
         document.getElementById("servedOrders").textContent =
             orders.filter(order =>
                 ["Served", "Completed"].includes(order.status)
             ).length;
 
-        // Recent Orders
         const tbody = document.getElementById("ordersTable");
-
         tbody.innerHTML = "";
 
         orders.forEach(order => {
-
             const tr = document.createElement("tr");
+
+            const amount = Number(order.total_amount ?? order.total ?? 0);
+            const paymentMethod = order.payment_method || "Cash";
+            const paymentStatus = order.payment_status || "Pending";
 
             const values = [
                 "#" + order.order_id,
                 order.table_number || "N/A",
                 order.customer_name || "Guest",
-                "₹" + Number(
-                    order.total_amount ?? order.total ?? 0
-                ).toFixed(2),
-                order.status || "Received"
+                formatMoney(amount),
+                order.status || "Received",
+                paymentMethod
             ];
 
             values.forEach((value, index) => {
-
                 const td = document.createElement("td");
 
                 if (index === 4) {
-
                     const badge = document.createElement("span");
-
                     badge.className = "status";
                     badge.textContent = value;
-
                     td.appendChild(badge);
-
                 } else {
-
                     td.textContent = value;
-
                 }
 
                 tr.appendChild(td);
-
             });
 
-            tbody.appendChild(tr);
+            // PAYMENT STATUS
+            const paymentTd = document.createElement("td");
+            const paymentBadge = document.createElement("span");
 
+            paymentBadge.className =
+                "status " +
+                (paymentStatus.toLowerCase() === "paid"
+                    ? "paid-status"
+                    : "pending-status");
+
+            paymentBadge.textContent = paymentStatus;
+            paymentTd.appendChild(paymentBadge);
+            tr.appendChild(paymentTd);
+
+            // ACTION
+            const actionTd = document.createElement("td");
+
+            if (paymentStatus.toLowerCase() === "paid") {
+                actionTd.textContent = "Payment Complete";
+            } else {
+                const paidButton = document.createElement("button");
+                paidButton.textContent = "Mark as Paid";
+                paidButton.className = "paid-btn";
+                paidButton.onclick = () => markAsPaid(order.order_id);
+                actionTd.appendChild(paidButton);
+            }
+
+            tr.appendChild(actionTd);
+            tbody.appendChild(tr);
         });
 
         if (orders.length === 0) {
             tbody.innerHTML =
-                '<tr><td colspan="5">No orders found.</td></tr>';
+                '<tr><td colspan="8">No orders found.</td></tr>';
         }
 
     } catch (error) {
-
         console.error("Dashboard Error:", error);
-
         document.getElementById("ordersTable").innerHTML =
-            '<tr><td colspan="5">Unable to load orders.</td></tr>';
+            '<tr><td colspan="8">Unable to load orders.</td></tr>';
+    }
+}
 
+/* MARK PAYMENT AS PAID */
+
+async function markAsPaid(orderId) {
+    if (!confirm("Have you verified the payment? Mark this order as Paid?")) {
+        return;
     }
 
+    try {
+        const response = await fetch(
+            `${API_URL}/api/orders/${orderId}/payment`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    payment_status: "Paid"
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Payment update failed");
+        }
+
+        alert("Payment status updated successfully.");
+        await loadDashboard();
+
+    } catch (error) {
+        alert("Payment update error: " + error.message);
+    }
 }
 
 /* LOAD MENU */
 
 async function loadMenu() {
-
     const message = document.getElementById("menuMessage");
 
     try {
-
         const response = await fetch(`${API_URL}/api/menu`);
-
-        if (!response.ok) {
-            throw new Error("Menu could not load");
-        }
+        if (!response.ok) throw new Error("Menu could not load");
 
         menuItems = await response.json();
 
         const tbody = document.getElementById("menuTable");
-
         tbody.innerHTML = "";
 
         menuItems.forEach(item => {
-
             const tr = document.createElement("tr");
 
-            const values = [
+            [
                 item.id,
                 item.name,
                 item.category,
-                "₹" + Number(item.price).toFixed(2),
+                formatMoney(item.price),
                 item.is_available ? "Available" : "Unavailable"
-            ];
-
-            values.forEach(value => {
-
+            ].forEach(value => {
                 const td = document.createElement("td");
-
                 td.textContent = value;
-
                 tr.appendChild(td);
-
             });
 
             const actions = document.createElement("td");
 
             const editButton = document.createElement("button");
-
             editButton.textContent = "Edit";
             editButton.className = "edit-btn";
             editButton.onclick = () => editItem(item.id);
 
             const deleteButton = document.createElement("button");
-
             deleteButton.textContent = "Delete";
             deleteButton.className = "delete-btn";
             deleteButton.onclick = () => deleteItem(item.id);
 
             actions.append(editButton, deleteButton);
-
             tr.appendChild(actions);
-
             tbody.appendChild(tr);
-
         });
 
         if (menuItems.length === 0) {
@@ -700,135 +460,81 @@ async function loadMenu() {
         message.textContent = "";
 
     } catch (error) {
-
         message.textContent = "Menu Error: " + error.message;
-
     }
-
 }
 
 /* ADD OR UPDATE MENU ITEM */
 
 document.getElementById("menuForm").addEventListener("submit", async function(e) {
-
     e.preventDefault();
 
     const id = document.getElementById("itemId").value;
 
     const data = {
-
         name: document.getElementById("name").value.trim(),
-
         category: document.getElementById("category").value.trim(),
-
         price: Number(document.getElementById("price").value),
-
         image_url: document.getElementById("image").value.trim(),
-
         description: document.getElementById("description").value.trim(),
-
-        is_available:
-            document.getElementById("availability").value === "true"
-
+        is_available: document.getElementById("availability").value === "true"
     };
 
     try {
-
         const response = await fetch(
-
-            id
-                ? `${API_URL}/api/menu/${id}`
-                : `${API_URL}/api/menu`,
-
+            id ? `${API_URL}/api/menu/${id}` : `${API_URL}/api/menu`,
             {
-
                 method: id ? "PUT" : "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
+                headers: {"Content-Type": "application/json"},
                 body: JSON.stringify(data)
-
             }
-
         );
 
         const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.error || "Operation failed");
-        }
+        if (!response.ok) throw new Error(result.error || "Operation failed");
 
         document.getElementById("menuMessage").textContent =
             result.message || "Menu saved successfully";
 
         resetForm();
-
         await loadMenu();
 
     } catch (error) {
-
         document.getElementById("menuMessage").textContent =
             "Error: " + error.message;
-
     }
-
 });
 
 /* EDIT MENU ITEM */
 
 function editItem(id) {
-
     const item = menuItems.find(i => Number(i.id) === Number(id));
-
     if (!item) return;
 
     document.getElementById("itemId").value = item.id;
-
     document.getElementById("name").value = item.name;
-
     document.getElementById("category").value = item.category;
-
     document.getElementById("price").value = item.price;
-
     document.getElementById("image").value = item.image_url || "";
+    document.getElementById("description").value = item.description || "";
+    document.getElementById("availability").value = String(item.is_available);
 
-    document.getElementById("description").value =
-        item.description || "";
-
-    document.getElementById("availability").value =
-        String(item.is_available);
-
-    document.getElementById("saveBtn").textContent =
-        "Update Menu Item";
-
-    document.getElementById("menuForm").scrollIntoView({
-        behavior: "smooth"
-    });
-
+    document.getElementById("saveBtn").textContent = "Update Menu Item";
+    document.getElementById("menuForm").scrollIntoView({behavior:"smooth"});
 }
 
 /* DELETE MENU ITEM */
 
 async function deleteItem(id) {
-
-    if (!confirm("Are you sure you want to delete this food item?")) {
-        return;
-    }
+    if (!confirm("Are you sure you want to delete this food item?")) return;
 
     try {
-
-        const response = await fetch(
-            `${API_URL}/api/menu/${id}`,
-            { method: "DELETE" }
-        );
+        const response = await fetch(`${API_URL}/api/menu/${id}`, {
+            method: "DELETE"
+        });
 
         const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.error || "Delete failed");
-        }
+        if (!response.ok) throw new Error(result.error || "Delete failed");
 
         document.getElementById("menuMessage").textContent =
             result.message || "Item deleted successfully";
@@ -836,365 +542,234 @@ async function deleteItem(id) {
         await loadMenu();
 
     } catch (error) {
-
         document.getElementById("menuMessage").textContent =
             "Error: " + error.message;
-
     }
-
 }
 
 /* RESET MENU FORM */
 
 function resetForm() {
-
     document.getElementById("menuForm").reset();
-
     document.getElementById("itemId").value = "";
-
-    document.getElementById("saveBtn").textContent =
-        "Add Menu Item";
-
+    document.getElementById("saveBtn").textContent = "Add Menu Item";
 }
 
 /* LOAD TABLES */
 
 async function loadTables() {
-
     const list = document.getElementById("tablesList");
 
     try {
-
         const response = await fetch(`${API_URL}/api/tables`);
-
-        if (!response.ok) {
-            throw new Error("Tables could not load");
-        }
+        if (!response.ok) throw new Error("Tables could not load");
 
         const tables = await response.json();
-
         list.innerHTML = "";
 
         if (tables.length === 0) {
-
             list.textContent = "No restaurant tables found.";
-
             return;
-
         }
 
         tables.forEach(table => {
-
             const card = document.createElement("div");
-
             card.className = "table-card";
 
             const info = document.createElement("span");
-
             info.textContent =
                 `${table.table_number} - Capacity: ${table.capacity}`;
 
             const actions = document.createElement("div");
-
             actions.className = "table-actions";
 
             const editButton = document.createElement("button");
-
             editButton.textContent = "Edit";
-
             editButton.className = "table-edit";
-
-            editButton.onclick = () => editTable(
-                table.id,
-                table.table_number,
-                table.capacity
-            );
+            editButton.onclick = () =>
+                editTable(table.id, table.table_number, table.capacity);
 
             const deleteButton = document.createElement("button");
-
             deleteButton.textContent = "Delete";
-
             deleteButton.className = "table-delete";
-
             deleteButton.onclick = () => deleteTable(table.id);
 
             actions.append(editButton, deleteButton);
-
             card.append(info, actions);
-
             list.appendChild(card);
-
         });
 
         document.getElementById("tableMessage").textContent = "";
 
     } catch (error) {
-
         document.getElementById("tableMessage").textContent =
             "Table Error: " + error.message;
-
     }
-
 }
 
 /* ADD OR UPDATE TABLE */
 
 document.getElementById("tableForm").addEventListener("submit", async function(e) {
-
     e.preventDefault();
 
     const id = document.getElementById("tableId").value;
 
     const data = {
-
-        table_number:
-            document.getElementById("tableNumber").value.trim(),
-
-        capacity:
-            Number(document.getElementById("tableCapacity").value)
-
+        table_number: document.getElementById("tableNumber").value.trim(),
+        capacity: Number(document.getElementById("tableCapacity").value)
     };
 
     if (!data.table_number ||
         !Number.isInteger(data.capacity) ||
         data.capacity <= 0) {
-
         alert("Enter a valid table number and capacity.");
-
         return;
-
     }
 
     try {
-
         const response = await fetch(
-
-            id
-                ? `${API_URL}/api/tables/${id}`
-                : `${API_URL}/api/tables`,
-
+            id ? `${API_URL}/api/tables/${id}` : `${API_URL}/api/tables`,
             {
-
                 method: id ? "PUT" : "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
+                headers: {"Content-Type": "application/json"},
                 body: JSON.stringify(data)
-
             }
-
         );
 
         const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.error || "Table operation failed");
-        }
+        if (!response.ok) throw new Error(result.error || "Table operation failed");
 
         document.getElementById("tableMessage").textContent =
             result.message || "Table saved successfully";
 
         resetTableForm();
-
         await loadTables();
-
         await loadQRCodes();
 
     } catch (error) {
-
         document.getElementById("tableMessage").textContent =
             "Error: " + error.message;
-
     }
-
 });
 
 /* EDIT TABLE */
 
 function editTable(id, number, capacity) {
-
     document.getElementById("tableId").value = id;
-
     document.getElementById("tableNumber").value = number;
-
     document.getElementById("tableCapacity").value = capacity;
+    document.getElementById("tableSubmitBtn").textContent = "Update Table";
 
-    document.getElementById("tableSubmitBtn").textContent =
-        "Update Table";
-
-    document.getElementById("tableForm").scrollIntoView({
-        behavior: "smooth"
-    });
-
+    document.getElementById("tableForm").scrollIntoView({behavior:"smooth"});
 }
 
 /* DELETE TABLE */
 
 async function deleteTable(id) {
-
-    if (!confirm("Are you sure you want to delete this table?")) {
-        return;
-    }
+    if (!confirm("Are you sure you want to delete this table?")) return;
 
     try {
-
-        const response = await fetch(
-            `${API_URL}/api/tables/${id}`,
-            { method: "DELETE" }
-        );
+        const response = await fetch(`${API_URL}/api/tables/${id}`, {
+            method: "DELETE"
+        });
 
         const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.error || "Delete failed");
-        }
+        if (!response.ok) throw new Error(result.error || "Delete failed");
 
         document.getElementById("tableMessage").textContent =
             result.message || "Table deleted successfully";
 
         await loadTables();
-
         await loadQRCodes();
 
     } catch (error) {
-
         document.getElementById("tableMessage").textContent =
             "Error: " + error.message;
-
     }
-
 }
 
 /* RESET TABLE FORM */
 
 function resetTableForm() {
-
     document.getElementById("tableForm").reset();
-
     document.getElementById("tableId").value = "";
-
-    document.getElementById("tableSubmitBtn").textContent =
-        "Add Table";
-
+    document.getElementById("tableSubmitBtn").textContent = "Add Table";
 }
 
 /* LOAD QR CODES */
 
 async function loadQRCodes() {
-
     const container = document.getElementById("qrCodeList");
 
     try {
-
         const response = await fetch(`${API_URL}/api/tables`);
-
-        if (!response.ok) {
-            throw new Error("Tables could not load");
-        }
+        if (!response.ok) throw new Error("Tables could not load");
 
         const tables = await response.json();
-
         container.innerHTML = "";
 
         if (tables.length === 0) {
-
-            container.textContent =
-                "No restaurant tables available.";
-
+            container.textContent = "No restaurant tables available.";
             return;
-
         }
 
         tables.forEach(table => {
-
             const qrURL =
                 `${API_URL}/qrcodes/${encodeURIComponent(table.table_number)}.png`;
 
             const card = document.createElement("div");
-
             card.className = "qr-card";
 
             const heading = document.createElement("h3");
-
             heading.textContent = table.table_number;
 
             const img = document.createElement("img");
-
             img.src = qrURL;
-
             img.alt = "QR Code " + table.table_number;
 
             const capacity = document.createElement("p");
-
             capacity.textContent = "Capacity: " + table.capacity;
 
             img.onerror = () => {
-
                 img.style.display = "none";
-
-                capacity.textContent =
-                    "QR image not generated for this table.";
-
+                capacity.textContent = "QR image not generated for this table.";
             };
 
             const actions = document.createElement("div");
-
             actions.className = "qr-actions";
 
             const downloadLink = document.createElement("a");
-
             downloadLink.href = qrURL;
-
             downloadLink.download = table.table_number + ".png";
 
             const downloadButton = document.createElement("button");
-
             downloadButton.textContent = "Download";
-
             downloadButton.className = "qr-download";
-
             downloadLink.appendChild(downloadButton);
 
             const printButton = document.createElement("button");
-
             printButton.textContent = "Print";
-
             printButton.className = "qr-print";
-
-            printButton.onclick = () =>
-                printQR(qrURL, table.table_number);
+            printButton.onclick = () => printQR(qrURL, table.table_number);
 
             actions.append(downloadLink, printButton);
-
             card.append(heading, img, capacity, actions);
-
             container.appendChild(card);
-
         });
 
     } catch (error) {
-
-        container.textContent =
-            "QR Error: " + error.message;
-
+        container.textContent = "QR Error: " + error.message;
     }
-
 }
 
 /* PRINT QR CODE */
 
 function printQR(url, tableNumber) {
-
     const printWindow = window.open("", "_blank");
 
     if (!printWindow) {
-
         alert("Please allow pop-ups to print QR codes.");
-
         return;
-
     }
 
     printWindow.document.write(`
@@ -1202,21 +777,11 @@ function printQR(url, tableNumber) {
         <html>
         <head>
             <title>${tableNumber} QR Code</title>
-
             <style>
-                body {
-                    text-align: center;
-                    font-family: Arial, sans-serif;
-                    padding: 30px;
-                }
-
-                img {
-                    width: 300px;
-                    height: 300px;
-                }
+                body{text-align:center;font-family:Arial;padding:30px}
+                img{width:300px;height:300px}
             </style>
         </head>
-
         <body>
             <h2>GRANDVISTA</h2>
             <h3>${tableNumber}</h3>
@@ -1227,23 +792,17 @@ function printQR(url, tableNumber) {
     `);
 
     printWindow.document.close();
-
 }
 
 /* INITIAL LOADING */
 
 loadDashboard();
-
 loadMenu();
-
 loadTables();
-
 loadQRCodes();
 
-// Refresh dashboard every 5 seconds
 setInterval(loadDashboard, 5000);
 
 </script>
-
 </body>
 </html>
