@@ -278,6 +278,128 @@ footer {
     grid-column: 1/-1;
 }
 
+/* BILL MODAL */
+
+.bill-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.bill-content {
+    background: white;
+    color: #25231f;
+    width: 100%;
+    max-width: 600px;
+    max-height: 95vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.bill-header {
+    text-align: center;
+    border-bottom: 2px dashed #b69a66;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.bill-header h2 {
+    font-family: Georgia, serif;
+    color: #9b783c;
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+.bill-header p {
+    margin-top: 8px;
+    color: #777;
+}
+
+.bill-details {
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.bill-items {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.bill-items th,
+.bill-items td {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 5px;
+    text-align: left;
+}
+
+.bill-items th {
+    background: #f5f0e6;
+    color: #765d34;
+}
+
+.bill-items td:last-child,
+.bill-items th:last-child {
+    text-align: right;
+}
+
+.bill-total {
+    text-align: right;
+    font-size: 21px;
+    font-weight: bold;
+    color: #9b783c;
+    border-top: 2px dashed #b69a66;
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+.bill-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 13px;
+}
+
+.bill-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.bill-actions button {
+    border: none;
+    padding: 13px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.print-btn {
+    background: #25231f;
+    color: #e4c78e;
+}
+
+.download-btn {
+    background: #9b783c;
+    color: white;
+}
+
+.close-btn {
+    background: #eee;
+    color: #25231f;
+}
+
 @media(max-width:650px) {
     header {
         padding: 18px;
@@ -305,6 +427,51 @@ footer {
     .food img {
         width: 100px;
         height: 105px;
+    }
+
+    .bill-content {
+        padding: 18px;
+    }
+
+    .bill-items {
+        font-size: 11px;
+    }
+
+    .bill-items th,
+    .bill-items td {
+        padding: 8px 3px;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #billModal,
+    #billModal * {
+        visibility: visible;
+    }
+
+    #billModal {
+        display: block !important;
+        position: absolute;
+        inset: 0;
+        background: white;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .bill-content {
+        max-width: 100%;
+        max-height: none;
+        overflow: visible;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .bill-actions {
+        display: none !important;
     }
 }
 </style>
@@ -412,6 +579,43 @@ footer {
 
 </main>
 
+<!-- CUSTOMER BILL -->
+
+<div class="bill-modal" id="billModal">
+
+    <div class="bill-content" id="billContent">
+
+        <div class="bill-header">
+            <h2>GRANDVISTA</h2>
+            <p>Restaurant Order Bill</p>
+            <p>Thank you for dining with us!</p>
+        </div>
+
+        <div id="billDetails"></div>
+
+        <div class="bill-footer">
+            <p>Thank you for choosing GrandVista.</p>
+            <p>We hope to serve you again!</p>
+        </div>
+
+        <div class="bill-actions">
+            <button class="print-btn" onclick="printBill()">
+                PRINT BILL
+            </button>
+
+            <button class="download-btn" onclick="downloadBill()">
+                DOWNLOAD BILL
+            </button>
+
+            <button class="close-btn" onclick="closeBill()">
+                CLOSE
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
 <footer>
     <h3 class="logo">GRANDVISTA</h3>
     <p>Luxury Hospitality • Fine Dining • Memorable Experiences</p>
@@ -433,6 +637,8 @@ let selectedCategory = "All";
 // Replace this with your real hotel UPI ID later
 const HOTEL_UPI_ID = "YOUR_UPI_ID";
 const HOTEL_NAME = "GrandVista Hotel";
+
+let currentBill = null;
 
 function getTotal() {
     return cart.reduce(
@@ -555,7 +761,7 @@ function showCategory(category, button) {
 
 function escapeHTML(value) {
 
-    return String(value).replace(/[&<>"']/g, char => ({
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
@@ -643,7 +849,7 @@ function updateUPILink() {
         return;
     }
 
-    const params = new URLSearchParams({
+    const upiParams = new URLSearchParams({
         pa: HOTEL_UPI_ID,
         pn: HOTEL_NAME,
         am: amount.toFixed(2),
@@ -651,7 +857,7 @@ function updateUPILink() {
         tn: "GrandVista Food Order"
     });
 
-    upiLink.href = "upi://pay?" + params.toString();
+    upiLink.href = "upi://pay?" + upiParams.toString();
     upiLink.textContent = "Open UPI App";
 }
 
@@ -683,6 +889,15 @@ async function placeOrder() {
 
     orderButton.disabled = true;
     orderButton.textContent = "PLACING ORDER...";
+
+    // Save cart details before clearing it
+    const orderedItems = cart.map(item => ({
+        name: item.name,
+        price: Number(item.price),
+        quantity: Number(item.quantity)
+    }));
+
+    const orderTotal = getTotal();
 
     try {
 
@@ -717,19 +932,37 @@ async function placeOrder() {
             throw new Error(result.error || "Order failed");
         }
 
-        const orderId = result.order.id;
-        const amount = Number(result.order.total_amount);
+        const savedOrder = result.order || result;
 
-        alert(
-            "Order placed successfully!\n" +
-            "Order ID: " + orderId +
-            "\nTotal: ₹" + amount.toFixed(2) +
-            "\nPayment: " + paymentMethod +
-            "\nStatus: Payment Pending"
+        const orderId =
+            savedOrder.id ||
+            savedOrder.order_id;
+
+        const amount = Number(
+            savedOrder.total_amount ??
+            savedOrder.total ??
+            orderTotal
         );
 
+        // Prepare customer bill
+        currentBill = {
+            order_id: orderId,
+            table_number: table,
+            customer_name: "Guest",
+            created_at: new Date().toISOString(),
+            items: orderedItems,
+            total_amount: amount,
+            payment_method: paymentMethod,
+            payment_status: savedOrder.payment_status || "Pending",
+            status: savedOrder.status || "Received"
+        };
+
+        // Clear cart
         cart = [];
         updateCart();
+
+        // Show bill automatically
+        showBill(currentBill);
 
     } catch (error) {
 
@@ -743,6 +976,223 @@ async function placeOrder() {
         orderButton.textContent = "PLACE ORDER";
 
     }
+}
+
+// SHOW CUSTOMER BILL
+
+function showBill(order) {
+
+    const details = document.getElementById("billDetails");
+
+    const date = new Date(order.created_at);
+
+    const formattedDate = isNaN(date.getTime())
+        ? "Not available"
+        : date.toLocaleString("en-IN");
+
+    const items = Array.isArray(order.items)
+        ? order.items
+        : [];
+
+    details.innerHTML = `
+
+        <div class="bill-details">
+
+            <p><strong>Bill / Order ID:</strong> #${escapeHTML(order.order_id)}</p>
+
+            <p><strong>Table:</strong> ${escapeHTML(order.table_number)}</p>
+
+            <p><strong>Customer:</strong> ${escapeHTML(order.customer_name)}</p>
+
+            <p><strong>Date:</strong> ${escapeHTML(formattedDate)}</p>
+
+            <p><strong>Order Status:</strong> ${escapeHTML(order.status)}</p>
+
+            <p><strong>Payment Method:</strong> ${escapeHTML(order.payment_method)}</p>
+
+            <p><strong>Payment Status:</strong> ${escapeHTML(order.payment_status)}</p>
+
+        </div>
+
+        <table class="bill-items">
+
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                ${items.map(item => `
+
+                    <tr>
+                        <td>${escapeHTML(item.name)}</td>
+                        <td>${Number(item.quantity)}</td>
+                        <td>₹${Number(item.price).toFixed(2)}</td>
+                        <td>₹${(Number(item.price) * Number(item.quantity)).toFixed(2)}</td>
+                    </tr>
+
+                `).join("")}
+
+            </tbody>
+
+        </table>
+
+        <div class="bill-total">
+            Grand Total: ₹${Number(order.total_amount).toFixed(2)}
+        </div>
+
+    `;
+
+    document.getElementById("billModal").style.display = "flex";
+}
+
+// CLOSE BILL
+
+function closeBill() {
+
+    document.getElementById("billModal").style.display = "none";
+
+}
+
+// PRINT BILL
+
+function printBill() {
+
+    if (!currentBill) return;
+
+    window.print();
+
+}
+
+// DOWNLOAD BILL
+
+function downloadBill() {
+
+    if (!currentBill) return;
+
+    const order = currentBill;
+
+    const date = new Date(order.created_at).toLocaleString("en-IN");
+
+    const rows = order.items.map(item => `
+        <tr>
+            <td>${escapeHTML(item.name)}</td>
+            <td>${Number(item.quantity)}</td>
+            <td>₹${Number(item.price).toFixed(2)}</td>
+            <td>₹${(Number(item.price) * Number(item.quantity)).toFixed(2)}</td>
+        </tr>
+    `).join("");
+
+    const billHTML = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>GrandVista Bill #${escapeHTML(order.order_id)}</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    color: #25231f;
+}
+h1 {
+    text-align: center;
+    color: #9b783c;
+    letter-spacing: 3px;
+}
+.subtitle {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.details p {
+    margin: 10px 0;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+th, td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+th {
+    background: #f5f0e6;
+}
+.total {
+    text-align: right;
+    margin-top: 25px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #9b783c;
+}
+.footer {
+    text-align: center;
+    margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<h1>GRANDVISTA</h1>
+<p class="subtitle">Restaurant Order Bill</p>
+
+<div class="details">
+    <p><strong>Order ID:</strong> #${escapeHTML(order.order_id)}</p>
+    <p><strong>Table:</strong> ${escapeHTML(order.table_number)}</p>
+    <p><strong>Customer:</strong> ${escapeHTML(order.customer_name)}</p>
+    <p><strong>Date:</strong> ${escapeHTML(date)}</p>
+    <p><strong>Payment Method:</strong> ${escapeHTML(order.payment_method)}</p>
+    <p><strong>Payment Status:</strong> ${escapeHTML(order.payment_status)}</p>
+</div>
+
+<table>
+<thead>
+<tr>
+    <th>Item</th>
+    <th>Qty</th>
+    <th>Price</th>
+    <th>Total</th>
+</tr>
+</thead>
+<tbody>
+${rows}
+</tbody>
+</table>
+
+<div class="total">
+    Grand Total: ₹${Number(order.total_amount).toFixed(2)}
+</div>
+
+<div class="footer">
+    <p>Thank you for choosing GrandVista!</p>
+</div>
+
+</body>
+</html>`;
+
+    const blob = new Blob([billHTML], {
+        type: "text/html;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = `GrandVista-Bill-${order.order_id || "Order"}.html`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
 }
 
 // INITIALIZE
