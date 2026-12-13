@@ -172,19 +172,19 @@ header{padding:18px}
 <!-- DASHBOARD STATISTICS -->
 <div class="stats">
     <div class="stat-card">
-        <p>Total Orders</p>
+        <p>Total Orders Today</p>
         <h2 id="totalOrders">0</h2>
     </div>
     <div class="stat-card">
-        <p>Total Revenue</p>
+        <p>Total Revenue Today</p>
         <h2 id="totalRevenue">₹0.00</h2>
     </div>
     <div class="stat-card">
-        <p>Paid Revenue</p>
+        <p>Paid Revenue Today</p>
         <h2 id="paidRevenue">₹0.00</h2>
     </div>
     <div class="stat-card">
-        <p>Pending Payments</p>
+        <p>Pending Payments Today</p>
         <h2 id="pendingPayments">0</h2>
     </div>
     <div class="stat-card">
@@ -192,7 +192,7 @@ header{padding:18px}
         <h2 id="pendingOrders">0</h2>
     </div>
     <div class="stat-card">
-        <p>Served Orders</p>
+        <p>Served Orders Today</p>
         <h2 id="servedOrders">0</h2>
     </div>
 </div>
@@ -358,6 +358,17 @@ const API_URL = "";
 let menuItems = [];
 let allOrders = [];
 
+/* INDIA DATE */
+
+function getIndiaDate(value = new Date()) {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date(value));
+}
+
 function formatMoney(amount) {
     return "₹" + Number(amount || 0).toLocaleString("en-IN", {
         minimumFractionDigits:2,
@@ -383,13 +394,32 @@ async function loadDashboard() {
         if (!response.ok) throw new Error("Orders could not load");
 
         const orders = await response.json();
+
+        // Keep all orders in memory for bill lookup.
         allOrders = orders;
 
-        const totalRevenue = orders.reduce((sum, order) =>
+        const today = getIndiaDate();
+
+        // Today's orders for daily statistics.
+        const todayOrders = orders.filter(order =>
+            getIndiaDate(order.created_at) === today
+        );
+
+        // Show active orders from previous days too.
+        // Hide old Served/Completed orders from Recent Orders.
+        const visibleOrders = orders.filter(order => {
+            const isActive =
+                !["Served", "Completed"].includes(order.status);
+
+            return isActive ||
+                getIndiaDate(order.created_at) === today;
+        });
+
+        const totalRevenue = todayOrders.reduce((sum, order) =>
             sum + Number(order.total_amount ?? order.total ?? 0), 0
         );
 
-        const paidOrders = orders.filter(order =>
+        const paidOrders = todayOrders.filter(order =>
             String(order.payment_status || "Pending").toLowerCase() === "paid"
         );
 
@@ -397,29 +427,34 @@ async function loadDashboard() {
             sum + Number(order.total_amount ?? order.total ?? 0), 0
         );
 
-        document.getElementById("totalOrders").textContent = orders.length;
-        document.getElementById("totalRevenue").textContent = formatMoney(totalRevenue);
-        document.getElementById("paidRevenue").textContent = formatMoney(paidTotal);
+        document.getElementById("totalOrders").textContent =
+            todayOrders.length;
+
+        document.getElementById("totalRevenue").textContent =
+            formatMoney(totalRevenue);
+
+        document.getElementById("paidRevenue").textContent =
+            formatMoney(paidTotal);
 
         document.getElementById("pendingPayments").textContent =
-            orders.filter(order =>
+            todayOrders.filter(order =>
                 String(order.payment_status || "Pending").toLowerCase() !== "paid"
             ).length;
 
         document.getElementById("pendingOrders").textContent =
             orders.filter(order =>
-                ["Pending","Received"].includes(order.status)
+                ["Pending", "Received", "Preparing", "Ready"].includes(order.status)
             ).length;
 
         document.getElementById("servedOrders").textContent =
-            orders.filter(order =>
-                ["Served","Completed"].includes(order.status)
+            todayOrders.filter(order =>
+                ["Served", "Completed"].includes(order.status)
             ).length;
 
         const tbody = document.getElementById("ordersTable");
         tbody.innerHTML = "";
 
-        orders.forEach(order => {
+        visibleOrders.forEach(order => {
             const tr = document.createElement("tr");
 
             const amount = Number(order.total_amount ?? order.total ?? 0);
@@ -490,9 +525,9 @@ async function loadDashboard() {
             tbody.appendChild(tr);
         });
 
-        if(orders.length === 0) {
+        if(visibleOrders.length === 0) {
             tbody.innerHTML =
-                '<tr><td colspan="8">No orders found.</td></tr>';
+                '<tr><td colspan="8">No orders for today.</td></tr>';
         }
 
     } catch(error) {
@@ -1023,6 +1058,9 @@ loadMenu();
 loadTables();
 loadQRCodes();
 
+// Automatically refresh dashboard every 5 seconds.
+// India date is checked on every refresh.
+// Daily statistics automatically change at midnight.
 setInterval(loadDashboard,5000);
 
 </script>
