@@ -144,47 +144,42 @@ body *{visibility:hidden}
 <!-- ORDER HISTORY -->
 <div class="section">
 <h2>Order History</h2>
-<p class="subtitle">All previous and current restaurant orders.</p>
+<p class="subtitle">Search previous invoices by date or invoice number.</p>
 
 <div class="form-grid">
 <div class="field">
-<label>Search Order / Table / Customer</label>
-<input type="text" id="historySearch" placeholder="Enter order ID, table or customer name" oninput="renderOrderHistory()">
+<label>Select Date</label>
+<input type="date" id="historyDate">
 </div>
+
 <div class="field">
-<label>Payment Status</label>
-<select id="historyPayment" onchange="renderOrderHistory()">
-<option value="">All Payments</option>
-<option value="Paid">Paid</option>
-<option value="Pending">Pending</option>
-</select>
-</div>
-<div class="field">
-<label>From Date</label>
-<input type="date" id="historyFrom" onchange="renderOrderHistory()">
-</div>
-<div class="field">
-<label>To Date</label>
-<input type="date" id="historyTo" onchange="renderOrderHistory()">
+<label>Invoice Number</label>
+<input type="text" id="historyInvoice" placeholder="Enter invoice number">
 </div>
 </div>
 
 <div class="form-actions">
-<button class="edit-btn" onclick="clearHistoryFilters()">Clear Filters</button>
+<button class="gold-btn" onclick="searchOrderHistory()">Search History</button>
+<button class="edit-btn" onclick="clearHistoryFilters()">Clear</button>
 </div>
 
-<p class="message" id="historyCount">Loading history...</p>
+<p class="message" id="historyCount">Enter a date or invoice number to search.</p>
 
 <div class="table-wrap">
 <table>
 <thead>
 <tr>
-<th>Order ID</th><th>Date</th><th>Table</th><th>Customer</th>
-<th>Amount</th><th>Order Status</th><th>Payment</th><th>Action</th>
+<th>Invoice Number</th>
+<th>Date</th>
+<th>Table</th>
+<th>Customer</th>
+<th>Amount</th>
+<th>Payment</th>
+<th>Action</th>
 </tr>
 </thead>
 <tbody id="historyTable">
-<tr><td colspan="8">Loading order history...</td></tr>
+<tr><td colspan="7">Search invoices to view history.</td></tr>
 </tbody>
 </table>
 </div>
@@ -286,6 +281,7 @@ body *{visibility:hidden}
 const API_URL = "";
 let menuItems = [];
 let allOrders = [];
+let historySearched = false;
 
 /* DATE AND MONEY HELPERS */
 
@@ -325,8 +321,10 @@ async function loadDashboard() {
         const orders = await response.json();
         allOrders = orders;
 
-        // Refresh complete order history too.
-        renderOrderHistory();
+        // Refresh history after searching when new data arrives.
+        if(historySearched) {
+            searchOrderHistory();
+        }
 
         const today = getIndiaDate();
 
@@ -445,49 +443,58 @@ async function loadDashboard() {
     }
 }
 
-/* ORDER HISTORY */
+/* ORDER HISTORY SEARCH */
 
-function renderOrderHistory() {
+function searchOrderHistory() {
+    const date = document.getElementById("historyDate").value;
+    const invoiceInput = document.getElementById("historyInvoice").value.trim();
+
     const tbody = document.getElementById("historyTable");
     const count = document.getElementById("historyCount");
-    if(!tbody || !count) return;
 
-    const search = document.getElementById("historySearch").value.trim().toLowerCase();
-    const paymentFilter = document.getElementById("historyPayment").value.toLowerCase();
-    const fromDate = document.getElementById("historyFrom").value;
-    const toDate = document.getElementById("historyTo").value;
+    if(!date && !invoiceInput) {
+        historySearched = false;
+        count.textContent = "Please select a date or enter an invoice number.";
+        tbody.innerHTML = '<tr><td colspan="7">Enter search details above.</td></tr>';
+        return;
+    }
+
+    historySearched = true;
+
+    // Accept invoice numbers with or without #.
+    const invoiceNumber = invoiceInput.replace(/^#/, "");
 
     const filteredOrders = allOrders.filter(order => {
         const orderDate = getIndiaDate(order.created_at);
 
-        const matchesSearch =
-            String(order.order_id).toLowerCase().includes(search) ||
-            String(order.table_number || "").toLowerCase().includes(search) ||
-            String(order.customer_name || "").toLowerCase().includes(search);
+        const matchesDate = !date || orderDate === date;
 
-        const matchesPayment = !paymentFilter ||
-            String(order.payment_status || "Pending").toLowerCase() === paymentFilter;
+        const matchesInvoice = !invoiceNumber ||
+            String(order.order_id).toLowerCase() === invoiceNumber.toLowerCase();
 
-        const matchesFrom = !fromDate || orderDate >= fromDate;
-        const matchesTo = !toDate || orderDate <= toDate;
-
-        return matchesSearch && matchesPayment && matchesFrom && matchesTo;
+        return matchesDate && matchesInvoice;
     });
 
     tbody.innerHTML = "";
-    count.textContent = "Showing " + filteredOrders.length +
-        " of " + allOrders.length + " orders";
+
+    count.textContent = "Found " + filteredOrders.length + " invoice(s).";
 
     if(filteredOrders.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8">No matching order history found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7">No invoice found for the entered details.</td></tr>';
         return;
     }
+
+    filteredOrders.sort((a,b) =>
+        new Date(b.created_at) - new Date(a.created_at)
+    );
 
     filteredOrders.forEach(order => {
         const tr = document.createElement("tr");
 
         const date = order.created_at
-            ? new Date(order.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})
+            ? new Date(order.created_at).toLocaleString("en-IN", {
+                timeZone:"Asia/Kolkata"
+            })
             : "N/A";
 
         const paymentStatus = order.payment_status || "Pending";
@@ -497,22 +504,12 @@ function renderOrderHistory() {
             date,
             order.table_number || "N/A",
             order.customer_name || "Guest",
-            formatMoney(order.total_amount ?? order.total ?? 0),
-            order.status || "Received"
+            formatMoney(order.total_amount ?? order.total ?? 0)
         ];
 
-        values.forEach((value,index) => {
+        values.forEach(value => {
             const td = document.createElement("td");
-
-            if(index === 5) {
-                const badge = document.createElement("span");
-                badge.className = "status";
-                badge.textContent = value;
-                td.appendChild(badge);
-            } else {
-                td.textContent = value;
-            }
-
+            td.textContent = value;
             tr.appendChild(td);
         });
 
@@ -525,23 +522,30 @@ function renderOrderHistory() {
         tr.appendChild(paymentTd);
 
         const actionTd = document.createElement("td");
+
         const billButton = document.createElement("button");
         billButton.textContent = "View Bill";
         billButton.className = "bill-btn";
         billButton.onclick = () => showBill(order.order_id);
-        actionTd.appendChild(billButton);
 
+        actionTd.appendChild(billButton);
         tr.appendChild(actionTd);
+
         tbody.appendChild(tr);
     });
 }
 
 function clearHistoryFilters() {
-    document.getElementById("historySearch").value = "";
-    document.getElementById("historyPayment").value = "";
-    document.getElementById("historyFrom").value = "";
-    document.getElementById("historyTo").value = "";
-    renderOrderHistory();
+    document.getElementById("historyDate").value = "";
+    document.getElementById("historyInvoice").value = "";
+
+    historySearched = false;
+
+    document.getElementById("historyCount").textContent =
+        "Enter a date or invoice number to search.";
+
+    document.getElementById("historyTable").innerHTML =
+        '<tr><td colspan="7">Search invoices to view history.</td></tr>';
 }
 
 /* CUSTOMER BILL */
