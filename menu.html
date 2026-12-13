@@ -207,6 +207,62 @@ nav a {
     cursor: not-allowed;
 }
 
+.payment-box {
+    margin-top: 25px;
+    padding: 18px;
+    background: #302d25;
+    border: 1px solid #8d754e;
+    border-radius: 8px;
+}
+
+.payment-box h3 {
+    color: #e4c78e;
+    margin-bottom: 15px;
+}
+
+.payment-option {
+    display: block;
+    background: #fff;
+    color: #25231f;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.payment-option input {
+    margin-right: 10px;
+    accent-color: #a27a39;
+}
+
+.payment-note {
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+#upiBox {
+    display: none;
+    background: #fff;
+    color: #25231f;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 12px;
+}
+
+#upiBox a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #755522;
+    font-weight: bold;
+}
+
+#upiBox p {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
 footer {
     text-align: center;
     background: #171713;
@@ -258,7 +314,6 @@ footer {
 
 <header>
     <div class="logo">GRANDVISTA</div>
-
     <nav>
         <a href="#">HOME</a>
         <a href="#menu">MENU</a>
@@ -269,9 +324,7 @@ footer {
 <section class="hero">
     <div>
         <span class="gold">THE GRANDVISTA EXPERIENCE</span>
-
         <h1>Exceptional Taste.<br>Elegant Dining.</h1>
-
         <p>
             Discover delicious flavours, carefully prepared by our chefs,
             and enjoy an unforgettable dining experience.
@@ -293,9 +346,7 @@ footer {
     </div>
 
     <div class="categories" id="categories">
-        <button class="active" onclick="showCategory('All',this)">
-            All
-        </button>
+        <button class="active">All</button>
     </div>
 
     <div class="menu-grid" id="menuGrid">
@@ -303,6 +354,7 @@ footer {
     </div>
 
     <section class="cart" id="cart">
+
         <h2>Your Order</h2>
 
         <div id="cartItems">
@@ -311,9 +363,51 @@ footer {
 
         <h3 id="total">Total: ₹0.00</h3>
 
+        <div class="payment-box">
+
+            <h3>Select Payment Method</h3>
+
+            <label class="payment-option">
+                <input
+                    type="radio"
+                    name="payment"
+                    value="Cash"
+                    checked
+                    onchange="selectPayment()">
+                Cash at Hotel Counter
+            </label>
+
+            <label class="payment-option">
+                <input
+                    type="radio"
+                    name="payment"
+                    value="UPI"
+                    onchange="selectPayment()">
+                UPI Payment
+            </label>
+
+            <div id="upiBox">
+                <strong>Pay using UPI</strong>
+                <p id="upiAmount">Amount: ₹0.00</p>
+                <p>UPI ID: YOUR_UPI_ID</p>
+                <p>UPI payment will be verified by hotel staff.</p>
+                <a id="upiLink" href="#" target="_blank">
+                    Open UPI App
+                </a>
+            </div>
+
+            <p class="payment-note">
+                Cash: Pay at the hotel counter.<br>
+                UPI: Complete payment and show confirmation to hotel staff.
+                Order remains payment pending until verified.
+            </p>
+
+        </div>
+
         <button id="orderButton" onclick="placeOrder()">
             PLACE ORDER
         </button>
+
     </section>
 
 </main>
@@ -336,14 +430,24 @@ let foods = [];
 let cart = [];
 let selectedCategory = "All";
 
-// LOAD MENU FROM DATABASE
+// Replace this with your real hotel UPI ID later
+const HOTEL_UPI_ID = "YOUR_UPI_ID";
+const HOTEL_NAME = "GrandVista Hotel";
+
+function getTotal() {
+    return cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+}
+
+// LOAD MENU
 
 async function loadMenu() {
 
     const grid = document.getElementById("menuGrid");
 
     try {
-
         const response = await fetch("/api/menu");
 
         if (!response.ok) {
@@ -362,7 +466,6 @@ async function loadMenu() {
         showCategory("All");
 
     } catch (error) {
-
         console.error(error);
 
         grid.innerHTML =
@@ -392,7 +495,7 @@ function createCategories() {
     `).join("");
 }
 
-// DISPLAY MENU ITEMS
+// DISPLAY MENU
 
 function showCategory(category, button) {
 
@@ -448,7 +551,7 @@ function showCategory(category, button) {
         '<p class="message">No items in this category.</p>';
 }
 
-// ESCAPE DATABASE TEXT
+// ESCAPE HTML
 
 function escapeHTML(value) {
 
@@ -462,29 +565,25 @@ function escapeHTML(value) {
 
 }
 
-// ADD ITEM TO CART
+// ADD TO CART
 
 function addItem(id) {
 
-    const food = foods.find(item => item.id === id);
+    const food = foods.find(item => Number(item.id) === id);
 
     if (!food) return;
 
     const item = cart.find(item => item.id === id);
 
     if (item) {
-
         item.quantity++;
-
     } else {
-
         cart.push({
-            id: food.id,
+            id: Number(food.id),
             name: food.name,
             price: Number(food.price),
             quantity: 1
         });
-
     }
 
     updateCart();
@@ -505,16 +604,58 @@ function updateCart() {
         `).join("")
         : "Your cart is empty.";
 
-    const total = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-    );
+    const total = getTotal();
 
     document.getElementById("total").textContent =
         "Total: ₹" + total.toFixed(2);
+
+    document.getElementById("upiAmount").textContent =
+        "Amount: ₹" + total.toFixed(2);
+
+    updateUPILink();
 }
 
-// PLACE ORDER AND SAVE IN POSTGRESQL
+// PAYMENT SELECTION
+
+function selectPayment() {
+
+    const method = document.querySelector(
+        'input[name="payment"]:checked'
+    ).value;
+
+    document.getElementById("upiBox").style.display =
+        method === "UPI" ? "block" : "none";
+
+    updateUPILink();
+}
+
+// UPI PAYMENT LINK
+
+function updateUPILink() {
+
+    const amount = getTotal();
+
+    const upiLink = document.getElementById("upiLink");
+
+    if (HOTEL_UPI_ID === "YOUR_UPI_ID") {
+        upiLink.removeAttribute("href");
+        upiLink.textContent = "UPI ID not configured yet";
+        return;
+    }
+
+    const params = new URLSearchParams({
+        pa: HOTEL_UPI_ID,
+        pn: HOTEL_NAME,
+        am: amount.toFixed(2),
+        cu: "INR",
+        tn: "GrandVista Food Order"
+    });
+
+    upiLink.href = "upi://pay?" + params.toString();
+    upiLink.textContent = "Open UPI App";
+}
+
+// PLACE ORDER
 
 async function placeOrder() {
 
@@ -525,6 +666,16 @@ async function placeOrder() {
 
     if (!cart.length) {
         alert("Please add food to your cart.");
+        return;
+    }
+
+    const paymentMethod = document.querySelector(
+        'input[name="payment"]:checked'
+    ).value;
+
+    if (paymentMethod === "UPI" &&
+        HOTEL_UPI_ID === "YOUR_UPI_ID") {
+        alert("Hotel UPI ID is not configured yet. Please select Cash.");
         return;
     }
 
@@ -549,6 +700,8 @@ async function placeOrder() {
 
                 customer_name: "Guest",
 
+                payment_method: paymentMethod,
+
                 items: cart.map(item => ({
                     menu_item_id: item.id,
                     quantity: item.quantity
@@ -564,10 +717,15 @@ async function placeOrder() {
             throw new Error(result.error || "Order failed");
         }
 
+        const orderId = result.order.id;
+        const amount = Number(result.order.total_amount);
+
         alert(
             "Order placed successfully!\n" +
-            "Order ID: " + result.order.id +
-            "\nTotal: ₹" + result.order.total_amount
+            "Order ID: " + orderId +
+            "\nTotal: ₹" + amount.toFixed(2) +
+            "\nPayment: " + paymentMethod +
+            "\nStatus: Payment Pending"
         );
 
         cart = [];
