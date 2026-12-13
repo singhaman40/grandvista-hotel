@@ -13,7 +13,7 @@ router.get("/", async (req, res) => {
                 description,
                 category,
                 price,
-                image_url
+                image AS image_url
             FROM menu_items
             WHERE is_available = true
             ORDER BY id
