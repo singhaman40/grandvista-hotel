@@ -15,14 +15,23 @@ router.post("/", async (req, res) => {
             review
         } = req.body;
 
-        if (
-            !order_id ||
-            !food_rating ||
-            !service_rating ||
-            !overall_rating
-        ) {
+        const orderId = Number(order_id);
+
+        if (!Number.isInteger(orderId) || orderId <= 0) {
             return res.status(400).json({
-                error: "Please provide all required ratings and order ID."
+                error: "Valid order ID is required."
+            });
+        }
+
+        const ratings = [
+            Number(food_rating),
+            Number(service_rating),
+            Number(overall_rating)
+        ];
+
+        if (ratings.some(r => !Number.isInteger(r) || r < 1 || r > 5)) {
+            return res.status(400).json({
+                error: "Ratings must be between 1 and 5."
             });
         }
 
@@ -33,11 +42,11 @@ router.post("/", async (req, res) => {
             VALUES ($1, $2, $3, $4, $5, $6)
             RETURNING *`,
             [
-                order_id,
+                orderId,
                 customer_name || "Guest",
-                food_rating,
-                service_rating,
-                overall_rating,
+                ratings[0],
+                ratings[1],
+                ratings[2],
                 review || ""
             ]
         );
@@ -49,6 +58,7 @@ router.post("/", async (req, res) => {
 
     } catch (error) {
         console.error("Feedback Error:", error.message);
+
         res.status(500).json({
             error: "Unable to submit feedback."
         });
@@ -67,6 +77,7 @@ router.get("/", async (req, res) => {
 
     } catch (error) {
         console.error("Feedback Fetch Error:", error.message);
+
         res.status(500).json({
             error: "Unable to fetch feedback."
         });
