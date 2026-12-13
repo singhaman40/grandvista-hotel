@@ -49,9 +49,13 @@ router.get("/orders", async (req, res) => {
 
     } catch (error) {
         console.error("Kitchen API Error:", error.message);
-        res.status(500).json({ error: error.message });
+
+        res.status(500).json({
+            error: error.message
+        });
     }
 });
+
 
 // UPDATE ORDER STATUS
 router.patch("/orders/:id/status", async (req, res) => {
@@ -71,23 +75,34 @@ router.patch("/orders/:id/status", async (req, res) => {
             });
         }
 
+        const orderId = Number(req.params.id);
+
+        if (!Number.isInteger(orderId) || orderId <= 0) {
+            return res.status(400).json({
+                error: "Invalid order ID"
+            });
+        }
+
         const result = await db.query(
             `UPDATE orders
              SET
-                status = $1,
+                status = $1::varchar,
+
                 served_at = CASE
-                    WHEN $1 = 'Served'
+                    WHEN $1::varchar = 'Served'
                          AND status <> 'Served'
                     THEN CURRENT_TIMESTAMP
 
-                    WHEN $1 <> 'Served'
+                    WHEN $1::varchar <> 'Served'
                     THEN NULL
 
                     ELSE served_at
                 END
-             WHERE id = $2
+
+             WHERE id = $2::integer
+
              RETURNING *`,
-            [status, req.params.id]
+            [status, orderId]
         );
 
         if (result.rowCount === 0) {
@@ -97,13 +112,16 @@ router.patch("/orders/:id/status", async (req, res) => {
         }
 
         res.json({
-            message: "Order status updated",
+            message: "Order status updated successfully",
             order: result.rows[0]
         });
 
     } catch (error) {
         console.error("Status Update Error:", error.message);
-        res.status(500).json({ error: error.message });
+
+        res.status(500).json({
+            error: error.message
+        });
     }
 });
 
