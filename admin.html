@@ -31,6 +31,7 @@ button:hover{opacity:.85}
 .edit-btn,#tableCancelBtn,.table-edit,.qr-print{background:#eee5d5;color:#72572e}
 .delete-btn,.table-delete{background:#f8e2e0;color:#a12b25}
 .paid-btn{background:#277443}
+.bill-btn{background:#25231f;color:#e4c78e;margin-right:5px}
 button:disabled{opacity:.5;cursor:not-allowed}
 table{width:100%;border-collapse:collapse;min-width:950px}
 th,td{padding:14px;text-align:left;border-bottom:1px solid #eee}
@@ -58,11 +59,100 @@ textarea{resize:vertical;min-height:75px}
 .qr-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .qr-card a{text-decoration:none}
 .empty-message{color:#777;padding:15px 0}
+
+/* CUSTOMER BILL MODAL */
+.bill-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+.bill-content{
+    background:white;
+    width:100%;
+    max-width:550px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:30px;
+    border-radius:10px;
+}
+.bill-content h2{
+    text-align:center;
+    color:var(--gold);
+    letter-spacing:2px;
+    margin-bottom:6px;
+}
+.bill-subtitle{text-align:center;color:#777;font-size:13px}
+.bill-divider{border:0;border-top:1px dashed #bbb;margin:18px 0}
+.bill-details{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin:10px 0;
+    font-size:14px;
+}
+.bill-items{
+    width:100%;
+    min-width:0;
+    margin:18px 0;
+}
+.bill-items th,.bill-items td{
+    padding:10px 5px;
+    font-size:13px;
+}
+.bill-items th{background:#f7f4ee}
+.bill-total{
+    text-align:right;
+    font-size:21px;
+    font-weight:bold;
+    margin:18px 0;
+}
+.bill-footer{text-align:center;color:#777;font-size:13px;margin-top:20px}
+.bill-actions{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+.print-bill-btn{background:var(--gold);color:white}
+.close-bill-btn{background:#eee5d5;color:#72572e}
+
 @media(max-width:650px){
 .container{padding:15px}
 header{padding:18px}
 .form-grid,#tableForm{grid-template-columns:1fr}
 .stat-card h2{font-size:23px}
+.bill-content{padding:20px}
+}
+
+@media print{
+    @page{margin:15mm}
+    body *{visibility:hidden}
+    #billContent,#billContent *{visibility:visible}
+    #billContent{
+        position:absolute;
+        left:0;
+        top:0;
+        width:100%;
+        max-width:none;
+        max-height:none;
+        overflow:visible;
+        padding:10px;
+        border:none;
+        border-radius:0;
+    }
+    .bill-actions{display:none!important}
+    .bill-modal{
+        display:block!important;
+        position:absolute;
+        background:white;
+        padding:0;
+    }
 }
 </style>
 </head>
@@ -81,43 +171,35 @@ header{padding:18px}
 
 <!-- DASHBOARD STATISTICS -->
 <div class="stats">
-
     <div class="stat-card">
         <p>Total Orders</p>
         <h2 id="totalOrders">0</h2>
     </div>
-
     <div class="stat-card">
         <p>Total Revenue</p>
         <h2 id="totalRevenue">₹0.00</h2>
     </div>
-
     <div class="stat-card">
         <p>Paid Revenue</p>
         <h2 id="paidRevenue">₹0.00</h2>
     </div>
-
     <div class="stat-card">
         <p>Pending Payments</p>
         <h2 id="pendingPayments">0</h2>
     </div>
-
     <div class="stat-card">
         <p>Pending Orders</p>
         <h2 id="pendingOrders">0</h2>
     </div>
-
     <div class="stat-card">
         <p>Served Orders</p>
         <h2 id="servedOrders">0</h2>
     </div>
-
 </div>
 
 <!-- RECENT ORDERS -->
 <div class="section">
-<h2>Recent Orders</h2>
-
+<h2>Recent Orders & Customer Bills</h2>
 <div class="table-wrap">
 <table>
 <thead>
@@ -132,7 +214,6 @@ header{padding:18px}
     <th>Action</th>
 </tr>
 </thead>
-
 <tbody id="ordersTable">
 <tr><td colspan="8">Loading orders...</td></tr>
 </tbody>
@@ -143,7 +224,6 @@ header{padding:18px}
 <!-- MENU MANAGEMENT -->
 <div class="section">
 <h2>Menu Management</h2>
-
 <form id="menuForm">
 <input type="hidden" id="itemId">
 
@@ -152,17 +232,14 @@ header{padding:18px}
         <label>Food Name</label>
         <input type="text" id="name" required>
     </div>
-
     <div class="field">
         <label>Category</label>
         <input type="text" id="category" required>
     </div>
-
     <div class="field">
         <label>Price (₹)</label>
         <input type="number" id="price" min="0.01" step="0.01" required>
     </div>
-
     <div class="field">
         <label>Image URL</label>
         <input type="url" id="image">
@@ -187,14 +264,12 @@ header{padding:18px}
     <button type="button" class="edit-btn" onclick="resetForm()">Clear</button>
 </div>
 </form>
-
 <p class="message" id="menuMessage"></p>
 </div>
 
 <!-- ALL FOOD ITEMS -->
 <div class="section">
 <h2>All Food Items</h2>
-
 <div class="table-wrap">
 <table>
 <thead>
@@ -215,18 +290,15 @@ header{padding:18px}
 <!-- TABLE MANAGEMENT -->
 <section class="table-management">
 <h2>Restaurant Table Management</h2>
-
 <form id="tableForm">
     <input type="hidden" id="tableId">
     <input type="text" id="tableNumber" placeholder="TABLE-09" required>
     <input type="number" id="tableCapacity" placeholder="Capacity" min="1" required>
-
     <div class="form-actions">
         <button type="submit" id="tableSubmitBtn">Add Table</button>
         <button type="button" id="tableCancelBtn" onclick="resetTableForm()">Clear</button>
     </div>
 </form>
-
 <p class="message" id="tableMessage"></p>
 <div id="tablesList"></div>
 </section>
@@ -240,28 +312,78 @@ header{padding:18px}
 
 </div>
 
+<!-- CUSTOMER BILL MODAL -->
+<div class="bill-modal" id="billModal" onclick="closeBillOutside(event)">
+    <div class="bill-content" id="billContent">
+
+        <h2>GRANDVISTA</h2>
+        <p class="bill-subtitle">RESTAURANT TAX INVOICE</p>
+        <hr class="bill-divider">
+
+        <div id="billDetails"></div>
+
+        <table class="bill-items">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="billItems"></tbody>
+        </table>
+
+        <hr class="bill-divider">
+
+        <div class="bill-total" id="billTotal">Total: ₹0.00</div>
+        <div id="billPaymentDetails"></div>
+
+        <div class="bill-footer">
+            <p>Thank you for visiting GrandVista!</p>
+            <p>We hope to serve you again.</p>
+        </div>
+
+        <div class="bill-actions">
+            <button class="print-bill-btn" onclick="printBill()">Print / Save PDF</button>
+            <button class="close-bill-btn" onclick="closeBill()">Close</button>
+        </div>
+    </div>
+</div>
+
 <script>
 "use strict";
 
 const API_URL = "";
 let menuItems = [];
+let allOrders = [];
 
 function formatMoney(amount) {
     return "₹" + Number(amount || 0).toLocaleString("en-IN", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
     });
 }
 
-/* DASHBOARD */
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+/* DASHBOARD AND ORDERS */
 
 async function loadDashboard() {
     try {
         const response = await fetch(`${API_URL}/api/kitchen/orders`);
-
         if (!response.ok) throw new Error("Orders could not load");
 
         const orders = await response.json();
+        allOrders = orders;
 
         const totalRevenue = orders.reduce((sum, order) =>
             sum + Number(order.total_amount ?? order.total ?? 0), 0
@@ -286,12 +408,12 @@ async function loadDashboard() {
 
         document.getElementById("pendingOrders").textContent =
             orders.filter(order =>
-                ["Pending", "Received"].includes(order.status)
+                ["Pending","Received"].includes(order.status)
             ).length;
 
         document.getElementById("servedOrders").textContent =
             orders.filter(order =>
-                ["Served", "Completed"].includes(order.status)
+                ["Served","Completed"].includes(order.status)
             ).length;
 
         const tbody = document.getElementById("ordersTable");
@@ -313,10 +435,10 @@ async function loadDashboard() {
                 paymentMethod
             ];
 
-            values.forEach((value, index) => {
+            values.forEach((value,index) => {
                 const td = document.createElement("td");
 
-                if (index === 4) {
+                if(index === 4) {
                     const badge = document.createElement("span");
                     badge.className = "status";
                     badge.textContent = value;
@@ -342,11 +464,20 @@ async function loadDashboard() {
             paymentTd.appendChild(paymentBadge);
             tr.appendChild(paymentTd);
 
-            // ACTION
+            // ACTION BUTTONS
             const actionTd = document.createElement("td");
 
-            if (paymentStatus.toLowerCase() === "paid") {
-                actionTd.textContent = "Payment Complete";
+            const billButton = document.createElement("button");
+            billButton.textContent = "View Bill";
+            billButton.className = "bill-btn";
+            billButton.onclick = () => showBill(order.order_id);
+            actionTd.appendChild(billButton);
+
+            if(paymentStatus.toLowerCase() === "paid") {
+                const complete = document.createElement("span");
+                complete.textContent = "Paid";
+                complete.className = "status paid-status";
+                actionTd.appendChild(complete);
             } else {
                 const paidButton = document.createElement("button");
                 paidButton.textContent = "Mark as Paid";
@@ -359,22 +490,124 @@ async function loadDashboard() {
             tbody.appendChild(tr);
         });
 
-        if (orders.length === 0) {
+        if(orders.length === 0) {
             tbody.innerHTML =
                 '<tr><td colspan="8">No orders found.</td></tr>';
         }
 
-    } catch (error) {
-        console.error("Dashboard Error:", error);
+    } catch(error) {
+        console.error("Dashboard Error:",error);
         document.getElementById("ordersTable").innerHTML =
             '<tr><td colspan="8">Unable to load orders.</td></tr>';
     }
 }
 
+/* VIEW CUSTOMER BILL */
+
+function showBill(orderId) {
+    const order = allOrders.find(o =>
+        Number(o.order_id) === Number(orderId)
+    );
+
+    if(!order) {
+        alert("Order details not found.");
+        return;
+    }
+
+    const items = Array.isArray(order.items) ? order.items : [];
+
+    const date = order.created_at
+        ? new Date(order.created_at).toLocaleString("en-IN")
+        : "N/A";
+
+    document.getElementById("billDetails").innerHTML = `
+        <div class="bill-details">
+            <span>Invoice / Order ID:</span>
+            <strong>#${escapeHTML(order.order_id)}</strong>
+        </div>
+        <div class="bill-details">
+            <span>Table Number:</span>
+            <strong>${escapeHTML(order.table_number || "N/A")}</strong>
+        </div>
+        <div class="bill-details">
+            <span>Customer:</span>
+            <strong>${escapeHTML(order.customer_name || "Guest")}</strong>
+        </div>
+        <div class="bill-details">
+            <span>Date & Time:</span>
+            <strong>${escapeHTML(date)}</strong>
+        </div>
+        <div class="bill-details">
+            <span>Order Status:</span>
+            <strong>${escapeHTML(order.status || "Received")}</strong>
+        </div>
+    `;
+
+    const tbody = document.getElementById("billItems");
+    tbody.innerHTML = "";
+
+    items.forEach(item => {
+        const quantity = Number(item.quantity || 0);
+        const price = Number(item.price || 0);
+        const lineTotal = quantity * price;
+
+        const tr = document.createElement("tr");
+
+        [
+            item.name || "Food Item",
+            quantity,
+            formatMoney(price),
+            formatMoney(lineTotal)
+        ].forEach(value => {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+    });
+
+    if(items.length === 0) {
+        tbody.innerHTML =
+            '<tr><td colspan="4">No items found.</td></tr>';
+    }
+
+    const total = Number(order.total_amount ?? order.total ?? 0);
+    document.getElementById("billTotal").textContent =
+        "Total Amount: " + formatMoney(total);
+
+    document.getElementById("billPaymentDetails").innerHTML = `
+        <div class="bill-details">
+            <span>Payment Method:</span>
+            <strong>${escapeHTML(order.payment_method || "Cash")}</strong>
+        </div>
+        <div class="bill-details">
+            <span>Payment Status:</span>
+            <strong>${escapeHTML(order.payment_status || "Pending")}</strong>
+        </div>
+    `;
+
+    document.getElementById("billModal").style.display = "flex";
+}
+
+function closeBill() {
+    document.getElementById("billModal").style.display = "none";
+}
+
+function closeBillOutside(event) {
+    if(event.target.id === "billModal") {
+        closeBill();
+    }
+}
+
+function printBill() {
+    window.print();
+}
+
 /* MARK PAYMENT AS PAID */
 
 async function markAsPaid(orderId) {
-    if (!confirm("Have you verified the payment? Mark this order as Paid?")) {
+    if(!confirm("Have you verified the actual payment? Mark this order as Paid?")) {
         return;
     }
 
@@ -382,26 +615,22 @@ async function markAsPaid(orderId) {
         const response = await fetch(
             `${API_URL}/api/orders/${orderId}/payment`,
             {
-                method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    payment_status: "Paid"
-                })
+                method:"PATCH",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({payment_status:"Paid"})
             }
         );
 
         const result = await response.json();
 
-        if (!response.ok) {
+        if(!response.ok) {
             throw new Error(result.error || "Payment update failed");
         }
 
         alert("Payment status updated successfully.");
         await loadDashboard();
 
-    } catch (error) {
+    } catch(error) {
         alert("Payment update error: " + error.message);
     }
 }
@@ -413,7 +642,7 @@ async function loadMenu() {
 
     try {
         const response = await fetch(`${API_URL}/api/menu`);
-        if (!response.ok) throw new Error("Menu could not load");
+        if(!response.ok) throw new Error("Menu could not load");
 
         menuItems = await response.json();
 
@@ -447,51 +676,51 @@ async function loadMenu() {
             deleteButton.className = "delete-btn";
             deleteButton.onclick = () => deleteItem(item.id);
 
-            actions.append(editButton, deleteButton);
+            actions.append(editButton,deleteButton);
             tr.appendChild(actions);
             tbody.appendChild(tr);
         });
 
-        if (menuItems.length === 0) {
+        if(menuItems.length === 0) {
             tbody.innerHTML =
                 '<tr><td colspan="6">No menu items found.</td></tr>';
         }
 
         message.textContent = "";
 
-    } catch (error) {
+    } catch(error) {
         message.textContent = "Menu Error: " + error.message;
     }
 }
 
 /* ADD OR UPDATE MENU ITEM */
 
-document.getElementById("menuForm").addEventListener("submit", async function(e) {
+document.getElementById("menuForm").addEventListener("submit",async function(e) {
     e.preventDefault();
 
     const id = document.getElementById("itemId").value;
 
     const data = {
-        name: document.getElementById("name").value.trim(),
-        category: document.getElementById("category").value.trim(),
-        price: Number(document.getElementById("price").value),
-        image_url: document.getElementById("image").value.trim(),
-        description: document.getElementById("description").value.trim(),
-        is_available: document.getElementById("availability").value === "true"
+        name:document.getElementById("name").value.trim(),
+        category:document.getElementById("category").value.trim(),
+        price:Number(document.getElementById("price").value),
+        image_url:document.getElementById("image").value.trim(),
+        description:document.getElementById("description").value.trim(),
+        is_available:document.getElementById("availability").value === "true"
     };
 
     try {
         const response = await fetch(
             id ? `${API_URL}/api/menu/${id}` : `${API_URL}/api/menu`,
             {
-                method: id ? "PUT" : "POST",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify(data)
+                method:id ? "PUT" : "POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(data)
             }
         );
 
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Operation failed");
+        if(!response.ok) throw new Error(result.error || "Operation failed");
 
         document.getElementById("menuMessage").textContent =
             result.message || "Menu saved successfully";
@@ -499,7 +728,7 @@ document.getElementById("menuForm").addEventListener("submit", async function(e)
         resetForm();
         await loadMenu();
 
-    } catch (error) {
+    } catch(error) {
         document.getElementById("menuMessage").textContent =
             "Error: " + error.message;
     }
@@ -509,7 +738,7 @@ document.getElementById("menuForm").addEventListener("submit", async function(e)
 
 function editItem(id) {
     const item = menuItems.find(i => Number(i.id) === Number(id));
-    if (!item) return;
+    if(!item) return;
 
     document.getElementById("itemId").value = item.id;
     document.getElementById("name").value = item.name;
@@ -526,28 +755,26 @@ function editItem(id) {
 /* DELETE MENU ITEM */
 
 async function deleteItem(id) {
-    if (!confirm("Are you sure you want to delete this food item?")) return;
+    if(!confirm("Are you sure you want to delete this food item?")) return;
 
     try {
-        const response = await fetch(`${API_URL}/api/menu/${id}`, {
-            method: "DELETE"
+        const response = await fetch(`${API_URL}/api/menu/${id}`,{
+            method:"DELETE"
         });
 
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Delete failed");
+        if(!response.ok) throw new Error(result.error || "Delete failed");
 
         document.getElementById("menuMessage").textContent =
             result.message || "Item deleted successfully";
 
         await loadMenu();
 
-    } catch (error) {
+    } catch(error) {
         document.getElementById("menuMessage").textContent =
             "Error: " + error.message;
     }
 }
-
-/* RESET MENU FORM */
 
 function resetForm() {
     document.getElementById("menuForm").reset();
@@ -562,12 +789,12 @@ async function loadTables() {
 
     try {
         const response = await fetch(`${API_URL}/api/tables`);
-        if (!response.ok) throw new Error("Tables could not load");
+        if(!response.ok) throw new Error("Tables could not load");
 
         const tables = await response.json();
         list.innerHTML = "";
 
-        if (tables.length === 0) {
+        if(tables.length === 0) {
             list.textContent = "No restaurant tables found.";
             return;
         }
@@ -587,21 +814,21 @@ async function loadTables() {
             editButton.textContent = "Edit";
             editButton.className = "table-edit";
             editButton.onclick = () =>
-                editTable(table.id, table.table_number, table.capacity);
+                editTable(table.id,table.table_number,table.capacity);
 
             const deleteButton = document.createElement("button");
             deleteButton.textContent = "Delete";
             deleteButton.className = "table-delete";
             deleteButton.onclick = () => deleteTable(table.id);
 
-            actions.append(editButton, deleteButton);
-            card.append(info, actions);
+            actions.append(editButton,deleteButton);
+            card.append(info,actions);
             list.appendChild(card);
         });
 
         document.getElementById("tableMessage").textContent = "";
 
-    } catch (error) {
+    } catch(error) {
         document.getElementById("tableMessage").textContent =
             "Table Error: " + error.message;
     }
@@ -609,19 +836,17 @@ async function loadTables() {
 
 /* ADD OR UPDATE TABLE */
 
-document.getElementById("tableForm").addEventListener("submit", async function(e) {
+document.getElementById("tableForm").addEventListener("submit",async function(e) {
     e.preventDefault();
 
     const id = document.getElementById("tableId").value;
 
     const data = {
-        table_number: document.getElementById("tableNumber").value.trim(),
-        capacity: Number(document.getElementById("tableCapacity").value)
+        table_number:document.getElementById("tableNumber").value.trim(),
+        capacity:Number(document.getElementById("tableCapacity").value)
     };
 
-    if (!data.table_number ||
-        !Number.isInteger(data.capacity) ||
-        data.capacity <= 0) {
+    if(!data.table_number || !Number.isInteger(data.capacity) || data.capacity <= 0) {
         alert("Enter a valid table number and capacity.");
         return;
     }
@@ -630,14 +855,14 @@ document.getElementById("tableForm").addEventListener("submit", async function(e
         const response = await fetch(
             id ? `${API_URL}/api/tables/${id}` : `${API_URL}/api/tables`,
             {
-                method: id ? "PUT" : "POST",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify(data)
+                method:id ? "PUT" : "POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(data)
             }
         );
 
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Table operation failed");
+        if(!response.ok) throw new Error(result.error || "Table operation failed");
 
         document.getElementById("tableMessage").textContent =
             result.message || "Table saved successfully";
@@ -646,7 +871,7 @@ document.getElementById("tableForm").addEventListener("submit", async function(e
         await loadTables();
         await loadQRCodes();
 
-    } catch (error) {
+    } catch(error) {
         document.getElementById("tableMessage").textContent =
             "Error: " + error.message;
     }
@@ -654,27 +879,26 @@ document.getElementById("tableForm").addEventListener("submit", async function(e
 
 /* EDIT TABLE */
 
-function editTable(id, number, capacity) {
+function editTable(id,number,capacity) {
     document.getElementById("tableId").value = id;
     document.getElementById("tableNumber").value = number;
     document.getElementById("tableCapacity").value = capacity;
     document.getElementById("tableSubmitBtn").textContent = "Update Table";
-
     document.getElementById("tableForm").scrollIntoView({behavior:"smooth"});
 }
 
 /* DELETE TABLE */
 
 async function deleteTable(id) {
-    if (!confirm("Are you sure you want to delete this table?")) return;
+    if(!confirm("Are you sure you want to delete this table?")) return;
 
     try {
-        const response = await fetch(`${API_URL}/api/tables/${id}`, {
-            method: "DELETE"
+        const response = await fetch(`${API_URL}/api/tables/${id}`,{
+            method:"DELETE"
         });
 
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Delete failed");
+        if(!response.ok) throw new Error(result.error || "Delete failed");
 
         document.getElementById("tableMessage").textContent =
             result.message || "Table deleted successfully";
@@ -682,13 +906,11 @@ async function deleteTable(id) {
         await loadTables();
         await loadQRCodes();
 
-    } catch (error) {
+    } catch(error) {
         document.getElementById("tableMessage").textContent =
             "Error: " + error.message;
     }
 }
-
-/* RESET TABLE FORM */
 
 function resetTableForm() {
     document.getElementById("tableForm").reset();
@@ -703,12 +925,12 @@ async function loadQRCodes() {
 
     try {
         const response = await fetch(`${API_URL}/api/tables`);
-        if (!response.ok) throw new Error("Tables could not load");
+        if(!response.ok) throw new Error("Tables could not load");
 
         const tables = await response.json();
         container.innerHTML = "";
 
-        if (tables.length === 0) {
+        if(tables.length === 0) {
             container.textContent = "No restaurant tables available.";
             return;
         }
@@ -750,24 +972,24 @@ async function loadQRCodes() {
             const printButton = document.createElement("button");
             printButton.textContent = "Print";
             printButton.className = "qr-print";
-            printButton.onclick = () => printQR(qrURL, table.table_number);
+            printButton.onclick = () => printQR(qrURL,table.table_number);
 
-            actions.append(downloadLink, printButton);
-            card.append(heading, img, capacity, actions);
+            actions.append(downloadLink,printButton);
+            card.append(heading,img,capacity,actions);
             container.appendChild(card);
         });
 
-    } catch (error) {
+    } catch(error) {
         container.textContent = "QR Error: " + error.message;
     }
 }
 
 /* PRINT QR CODE */
 
-function printQR(url, tableNumber) {
-    const printWindow = window.open("", "_blank");
+function printQR(url,tableNumber) {
+    const printWindow = window.open("","_blank");
 
-    if (!printWindow) {
+    if(!printWindow) {
         alert("Please allow pop-ups to print QR codes.");
         return;
     }
@@ -776,7 +998,7 @@ function printQR(url, tableNumber) {
         <!DOCTYPE html>
         <html>
         <head>
-            <title>${tableNumber} QR Code</title>
+            <title>${escapeHTML(tableNumber)} QR Code</title>
             <style>
                 body{text-align:center;font-family:Arial;padding:30px}
                 img{width:300px;height:300px}
@@ -784,7 +1006,7 @@ function printQR(url, tableNumber) {
         </head>
         <body>
             <h2>GRANDVISTA</h2>
-            <h3>${tableNumber}</h3>
+            <h3>${escapeHTML(tableNumber)}</h3>
             <img src="${url}" onload="window.print()">
             <p>Scan to View Restaurant Menu</p>
         </body>
@@ -801,7 +1023,7 @@ loadMenu();
 loadTables();
 loadQRCodes();
 
-setInterval(loadDashboard, 5000);
+setInterval(loadDashboard,5000);
 
 </script>
 </body>
