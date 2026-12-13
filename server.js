@@ -11,6 +11,7 @@ const menuRoutes = require("./menu");
 const orderRoutes = require("./orders");
 const kitchenRoutes = require("./kitchen");
 const tableRoutes = require("./tables");
+const feedbackRoutes = require("./feedback");
 
 // Initialize Express
 const app = express();
@@ -49,6 +50,9 @@ app.use("/api/kitchen", kitchenRoutes);
 
 // Restaurant Tables API
 app.use("/api/tables", tableRoutes);
+
+// Customer Feedback API
+app.use("/api/feedback", feedbackRoutes);
 
 // Database test
 app.get("/api/test-db", async (req, res) => {
