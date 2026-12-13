@@ -60,65 +60,25 @@ textarea{resize:vertical;min-height:75px}
 .qr-card a{text-decoration:none}
 .empty-message{color:#777;padding:15px 0}
 
-/* CUSTOMER BILL MODAL */
+/* BILL MODAL */
 .bill-modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.65);
-    z-index:9999;
-    justify-content:center;
-    align-items:center;
-    padding:15px;
+display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);
+z-index:9999;justify-content:center;align-items:center;padding:15px
 }
 .bill-content{
-    background:white;
-    width:100%;
-    max-width:550px;
-    max-height:90vh;
-    overflow-y:auto;
-    padding:30px;
-    border-radius:10px;
+background:white;width:100%;max-width:550px;max-height:90vh;
+overflow-y:auto;padding:30px;border-radius:10px
 }
-.bill-content h2{
-    text-align:center;
-    color:var(--gold);
-    letter-spacing:2px;
-    margin-bottom:6px;
-}
+.bill-content h2{text-align:center;color:var(--gold);letter-spacing:2px;margin-bottom:6px}
 .bill-subtitle{text-align:center;color:#777;font-size:13px}
 .bill-divider{border:0;border-top:1px dashed #bbb;margin:18px 0}
-.bill-details{
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    margin:10px 0;
-    font-size:14px;
-}
-.bill-items{
-    width:100%;
-    min-width:0;
-    margin:18px 0;
-}
-.bill-items th,.bill-items td{
-    padding:10px 5px;
-    font-size:13px;
-}
+.bill-details{display:flex;justify-content:space-between;gap:10px;margin:10px 0;font-size:14px}
+.bill-items{width:100%;min-width:0;margin:18px 0}
+.bill-items th,.bill-items td{padding:10px 5px;font-size:13px}
 .bill-items th{background:#f7f4ee}
-.bill-total{
-    text-align:right;
-    font-size:21px;
-    font-weight:bold;
-    margin:18px 0;
-}
+.bill-total{text-align:right;font-size:21px;font-weight:bold;margin:18px 0}
 .bill-footer{text-align:center;color:#777;font-size:13px;margin-top:20px}
-.bill-actions{
-    display:flex;
-    justify-content:center;
-    gap:10px;
-    margin-top:20px;
-    flex-wrap:wrap;
-}
+.bill-actions{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
 .print-bill-btn{background:var(--gold);color:white}
 .close-bill-btn{background:#eee5d5;color:#72572e}
 
@@ -131,28 +91,12 @@ header{padding:18px}
 }
 
 @media print{
-    @page{margin:15mm}
-    body *{visibility:hidden}
-    #billContent,#billContent *{visibility:visible}
-    #billContent{
-        position:absolute;
-        left:0;
-        top:0;
-        width:100%;
-        max-width:none;
-        max-height:none;
-        overflow:visible;
-        padding:10px;
-        border:none;
-        border-radius:0;
-    }
-    .bill-actions{display:none!important}
-    .bill-modal{
-        display:block!important;
-        position:absolute;
-        background:white;
-        padding:0;
-    }
+@page{margin:15mm}
+body *{visibility:hidden}
+#billContent,#billContent *{visibility:visible}
+#billContent{position:absolute;left:0;top:0;width:100%;max-width:none;max-height:none;overflow:visible;padding:10px;border:none;border-radius:0}
+.bill-actions{display:none!important}
+.bill-modal{display:block!important;position:absolute;background:white;padding:0}
 }
 </style>
 </head>
@@ -160,8 +104,8 @@ header{padding:18px}
 <body>
 
 <header>
-    <h2>GRANDVISTA</h2>
-    <span>HOTEL ADMIN PANEL</span>
+<h2>GRANDVISTA</h2>
+<span>HOTEL ADMIN PANEL</span>
 </header>
 
 <div class="container">
@@ -171,30 +115,12 @@ header{padding:18px}
 
 <!-- DASHBOARD STATISTICS -->
 <div class="stats">
-    <div class="stat-card">
-        <p>Total Orders Today</p>
-        <h2 id="totalOrders">0</h2>
-    </div>
-    <div class="stat-card">
-        <p>Total Revenue Today</p>
-        <h2 id="totalRevenue">₹0.00</h2>
-    </div>
-    <div class="stat-card">
-        <p>Paid Revenue Today</p>
-        <h2 id="paidRevenue">₹0.00</h2>
-    </div>
-    <div class="stat-card">
-        <p>Pending Payments Today</p>
-        <h2 id="pendingPayments">0</h2>
-    </div>
-    <div class="stat-card">
-        <p>Pending Orders</p>
-        <h2 id="pendingOrders">0</h2>
-    </div>
-    <div class="stat-card">
-        <p>Served Orders Today</p>
-        <h2 id="servedOrders">0</h2>
-    </div>
+<div class="stat-card"><p>Total Orders Today</p><h2 id="totalOrders">0</h2></div>
+<div class="stat-card"><p>Total Revenue Today</p><h2 id="totalRevenue">₹0.00</h2></div>
+<div class="stat-card"><p>Paid Revenue Today</p><h2 id="paidRevenue">₹0.00</h2></div>
+<div class="stat-card"><p>Pending Payments Today</p><h2 id="pendingPayments">0</h2></div>
+<div class="stat-card"><p>Pending Orders</p><h2 id="pendingOrders">0</h2></div>
+<div class="stat-card"><p>Served Orders Today</p><h2 id="servedOrders">0</h2></div>
 </div>
 
 <!-- RECENT ORDERS -->
@@ -204,18 +130,61 @@ header{padding:18px}
 <table>
 <thead>
 <tr>
-    <th>Order ID</th>
-    <th>Table</th>
-    <th>Customer</th>
-    <th>Amount</th>
-    <th>Order Status</th>
-    <th>Payment Method</th>
-    <th>Payment Status</th>
-    <th>Action</th>
+<th>Order ID</th><th>Table</th><th>Customer</th><th>Amount</th>
+<th>Order Status</th><th>Payment Method</th><th>Payment Status</th><th>Action</th>
 </tr>
 </thead>
 <tbody id="ordersTable">
 <tr><td colspan="8">Loading orders...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- ORDER HISTORY -->
+<div class="section">
+<h2>Order History</h2>
+<p class="subtitle">All previous and current restaurant orders.</p>
+
+<div class="form-grid">
+<div class="field">
+<label>Search Order / Table / Customer</label>
+<input type="text" id="historySearch" placeholder="Enter order ID, table or customer name" oninput="renderOrderHistory()">
+</div>
+<div class="field">
+<label>Payment Status</label>
+<select id="historyPayment" onchange="renderOrderHistory()">
+<option value="">All Payments</option>
+<option value="Paid">Paid</option>
+<option value="Pending">Pending</option>
+</select>
+</div>
+<div class="field">
+<label>From Date</label>
+<input type="date" id="historyFrom" onchange="renderOrderHistory()">
+</div>
+<div class="field">
+<label>To Date</label>
+<input type="date" id="historyTo" onchange="renderOrderHistory()">
+</div>
+</div>
+
+<div class="form-actions">
+<button class="edit-btn" onclick="clearHistoryFilters()">Clear Filters</button>
+</div>
+
+<p class="message" id="historyCount">Loading history...</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Order ID</th><th>Date</th><th>Table</th><th>Customer</th>
+<th>Amount</th><th>Order Status</th><th>Payment</th><th>Action</th>
+</tr>
+</thead>
+<tbody id="historyTable">
+<tr><td colspan="8">Loading order history...</td></tr>
 </tbody>
 </table>
 </div>
@@ -226,42 +195,23 @@ header{padding:18px}
 <h2>Menu Management</h2>
 <form id="menuForm">
 <input type="hidden" id="itemId">
-
 <div class="form-grid">
-    <div class="field">
-        <label>Food Name</label>
-        <input type="text" id="name" required>
-    </div>
-    <div class="field">
-        <label>Category</label>
-        <input type="text" id="category" required>
-    </div>
-    <div class="field">
-        <label>Price (₹)</label>
-        <input type="number" id="price" min="0.01" step="0.01" required>
-    </div>
-    <div class="field">
-        <label>Image URL</label>
-        <input type="url" id="image">
-    </div>
+<div class="field"><label>Food Name</label><input type="text" id="name" required></div>
+<div class="field"><label>Category</label><input type="text" id="category" required></div>
+<div class="field"><label>Price (₹)</label><input type="number" id="price" min="0.01" step="0.01" required></div>
+<div class="field"><label>Image URL</label><input type="url" id="image"></div>
 </div>
-
+<div class="field"><label>Description</label><textarea id="description"></textarea></div>
 <div class="field">
-    <label>Description</label>
-    <textarea id="description"></textarea>
+<label>Availability</label>
+<select id="availability">
+<option value="true">Available</option>
+<option value="false">Unavailable</option>
+</select>
 </div>
-
-<div class="field">
-    <label>Availability</label>
-    <select id="availability">
-        <option value="true">Available</option>
-        <option value="false">Unavailable</option>
-    </select>
-</div>
-
 <div class="form-actions">
-    <button type="submit" class="gold-btn" id="saveBtn">Add Menu Item</button>
-    <button type="button" class="edit-btn" onclick="resetForm()">Clear</button>
+<button type="submit" class="gold-btn" id="saveBtn">Add Menu Item</button>
+<button type="button" class="edit-btn" onclick="resetForm()">Clear</button>
 </div>
 </form>
 <p class="message" id="menuMessage"></p>
@@ -273,14 +223,7 @@ header{padding:18px}
 <div class="table-wrap">
 <table>
 <thead>
-<tr>
-    <th>ID</th>
-    <th>Name</th>
-    <th>Category</th>
-    <th>Price</th>
-    <th>Availability</th>
-    <th>Actions</th>
-</tr>
+<tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Availability</th><th>Actions</th></tr>
 </thead>
 <tbody id="menuTable"></tbody>
 </table>
@@ -291,19 +234,19 @@ header{padding:18px}
 <section class="table-management">
 <h2>Restaurant Table Management</h2>
 <form id="tableForm">
-    <input type="hidden" id="tableId">
-    <input type="text" id="tableNumber" placeholder="TABLE-09" required>
-    <input type="number" id="tableCapacity" placeholder="Capacity" min="1" required>
-    <div class="form-actions">
-        <button type="submit" id="tableSubmitBtn">Add Table</button>
-        <button type="button" id="tableCancelBtn" onclick="resetTableForm()">Clear</button>
-    </div>
+<input type="hidden" id="tableId">
+<input type="text" id="tableNumber" placeholder="TABLE-09" required>
+<input type="number" id="tableCapacity" placeholder="Capacity" min="1" required>
+<div class="form-actions">
+<button type="submit" id="tableSubmitBtn">Add Table</button>
+<button type="button" id="tableCancelBtn" onclick="resetTableForm()">Clear</button>
+</div>
 </form>
 <p class="message" id="tableMessage"></p>
 <div id="tablesList"></div>
 </section>
 
-<!-- QR CODE MANAGEMENT -->
+<!-- QR MANAGEMENT -->
 <div class="section">
 <h2>QR Code Management</h2>
 <p class="subtitle">Download or print QR codes for restaurant tables.</p>
@@ -312,43 +255,29 @@ header{padding:18px}
 
 </div>
 
-<!-- CUSTOMER BILL MODAL -->
+<!-- BILL MODAL -->
 <div class="bill-modal" id="billModal" onclick="closeBillOutside(event)">
-    <div class="bill-content" id="billContent">
-
-        <h2>GRANDVISTA</h2>
-        <p class="bill-subtitle">RESTAURANT TAX INVOICE</p>
-        <hr class="bill-divider">
-
-        <div id="billDetails"></div>
-
-        <table class="bill-items">
-            <thead>
-                <tr>
-                    <th>Item</th>
-                    <th>Qty</th>
-                    <th>Price</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-            <tbody id="billItems"></tbody>
-        </table>
-
-        <hr class="bill-divider">
-
-        <div class="bill-total" id="billTotal">Total: ₹0.00</div>
-        <div id="billPaymentDetails"></div>
-
-        <div class="bill-footer">
-            <p>Thank you for visiting GrandVista!</p>
-            <p>We hope to serve you again.</p>
-        </div>
-
-        <div class="bill-actions">
-            <button class="print-bill-btn" onclick="printBill()">Print / Save PDF</button>
-            <button class="close-bill-btn" onclick="closeBill()">Close</button>
-        </div>
-    </div>
+<div class="bill-content" id="billContent">
+<h2>GRANDVISTA</h2>
+<p class="bill-subtitle">RESTAURANT TAX INVOICE</p>
+<hr class="bill-divider">
+<div id="billDetails"></div>
+<table class="bill-items">
+<thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+<tbody id="billItems"></tbody>
+</table>
+<hr class="bill-divider">
+<div class="bill-total" id="billTotal">Total: ₹0.00</div>
+<div id="billPaymentDetails"></div>
+<div class="bill-footer">
+<p>Thank you for visiting GrandVista!</p>
+<p>We hope to serve you again.</p>
+</div>
+<div class="bill-actions">
+<button class="print-bill-btn" onclick="printBill()">Print / Save PDF</button>
+<button class="close-bill-btn" onclick="closeBill()">Close</button>
+</div>
+</div>
 </div>
 
 <script>
@@ -358,14 +287,14 @@ const API_URL = "";
 let menuItems = [];
 let allOrders = [];
 
-/* INDIA DATE */
+/* DATE AND MONEY HELPERS */
 
 function getIndiaDate(value = new Date()) {
     return new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Kolkata",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
+        timeZone:"Asia/Kolkata",
+        year:"numeric",
+        month:"2-digit",
+        day:"2-digit"
     }).format(new Date(value));
 }
 
@@ -386,7 +315,7 @@ function escapeHTML(value) {
     })[char]);
 }
 
-/* DASHBOARD AND ORDERS */
+/* DASHBOARD */
 
 async function loadDashboard() {
     try {
@@ -394,47 +323,37 @@ async function loadDashboard() {
         if (!response.ok) throw new Error("Orders could not load");
 
         const orders = await response.json();
-
-        // Keep all orders in memory for bill lookup.
         allOrders = orders;
+
+        // Refresh complete order history too.
+        renderOrderHistory();
 
         const today = getIndiaDate();
 
-        // Today's orders for daily statistics.
         const todayOrders = orders.filter(order =>
             getIndiaDate(order.created_at) === today
         );
 
-        // Show active orders from previous days too.
-        // Hide old Served/Completed orders from Recent Orders.
         const visibleOrders = orders.filter(order => {
-            const isActive =
-                !["Served", "Completed"].includes(order.status);
-
-            return isActive ||
-                getIndiaDate(order.created_at) === today;
+            const isActive = !["Served","Completed"].includes(order.status);
+            return isActive || getIndiaDate(order.created_at) === today;
         });
 
-        const totalRevenue = todayOrders.reduce((sum, order) =>
-            sum + Number(order.total_amount ?? order.total ?? 0), 0
+        const totalRevenue = todayOrders.reduce((sum,order) =>
+            sum + Number(order.total_amount ?? order.total ?? 0),0
         );
 
         const paidOrders = todayOrders.filter(order =>
             String(order.payment_status || "Pending").toLowerCase() === "paid"
         );
 
-        const paidTotal = paidOrders.reduce((sum, order) =>
-            sum + Number(order.total_amount ?? order.total ?? 0), 0
+        const paidTotal = paidOrders.reduce((sum,order) =>
+            sum + Number(order.total_amount ?? order.total ?? 0),0
         );
 
-        document.getElementById("totalOrders").textContent =
-            todayOrders.length;
-
-        document.getElementById("totalRevenue").textContent =
-            formatMoney(totalRevenue);
-
-        document.getElementById("paidRevenue").textContent =
-            formatMoney(paidTotal);
+        document.getElementById("totalOrders").textContent = todayOrders.length;
+        document.getElementById("totalRevenue").textContent = formatMoney(totalRevenue);
+        document.getElementById("paidRevenue").textContent = formatMoney(paidTotal);
 
         document.getElementById("pendingPayments").textContent =
             todayOrders.filter(order =>
@@ -443,12 +362,12 @@ async function loadDashboard() {
 
         document.getElementById("pendingOrders").textContent =
             orders.filter(order =>
-                ["Pending", "Received", "Preparing", "Ready"].includes(order.status)
+                ["Pending","Received","Preparing","Ready"].includes(order.status)
             ).length;
 
         document.getElementById("servedOrders").textContent =
             todayOrders.filter(order =>
-                ["Served", "Completed"].includes(order.status)
+                ["Served","Completed"].includes(order.status)
             ).length;
 
         const tbody = document.getElementById("ordersTable");
@@ -456,13 +375,12 @@ async function loadDashboard() {
 
         visibleOrders.forEach(order => {
             const tr = document.createElement("tr");
-
             const amount = Number(order.total_amount ?? order.total ?? 0);
             const paymentMethod = order.payment_method || "Cash";
             const paymentStatus = order.payment_status || "Pending";
 
             const values = [
-                "#" + order.order_id,
+                "#"+order.order_id,
                 order.table_number || "N/A",
                 order.customer_name || "Guest",
                 formatMoney(amount),
@@ -472,7 +390,6 @@ async function loadDashboard() {
 
             values.forEach((value,index) => {
                 const td = document.createElement("td");
-
                 if(index === 4) {
                     const badge = document.createElement("span");
                     badge.className = "status";
@@ -481,25 +398,17 @@ async function loadDashboard() {
                 } else {
                     td.textContent = value;
                 }
-
                 tr.appendChild(td);
             });
 
-            // PAYMENT STATUS
             const paymentTd = document.createElement("td");
             const paymentBadge = document.createElement("span");
-
-            paymentBadge.className =
-                "status " +
-                (paymentStatus.toLowerCase() === "paid"
-                    ? "paid-status"
-                    : "pending-status");
-
+            paymentBadge.className = "status " +
+                (paymentStatus.toLowerCase() === "paid" ? "paid-status":"pending-status");
             paymentBadge.textContent = paymentStatus;
             paymentTd.appendChild(paymentBadge);
             tr.appendChild(paymentTd);
 
-            // ACTION BUTTONS
             const actionTd = document.createElement("td");
 
             const billButton = document.createElement("button");
@@ -526,8 +435,7 @@ async function loadDashboard() {
         });
 
         if(visibleOrders.length === 0) {
-            tbody.innerHTML =
-                '<tr><td colspan="8">No orders for today.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="8">No orders for today.</td></tr>';
         }
 
     } catch(error) {
@@ -537,7 +445,106 @@ async function loadDashboard() {
     }
 }
 
-/* VIEW CUSTOMER BILL */
+/* ORDER HISTORY */
+
+function renderOrderHistory() {
+    const tbody = document.getElementById("historyTable");
+    const count = document.getElementById("historyCount");
+    if(!tbody || !count) return;
+
+    const search = document.getElementById("historySearch").value.trim().toLowerCase();
+    const paymentFilter = document.getElementById("historyPayment").value.toLowerCase();
+    const fromDate = document.getElementById("historyFrom").value;
+    const toDate = document.getElementById("historyTo").value;
+
+    const filteredOrders = allOrders.filter(order => {
+        const orderDate = getIndiaDate(order.created_at);
+
+        const matchesSearch =
+            String(order.order_id).toLowerCase().includes(search) ||
+            String(order.table_number || "").toLowerCase().includes(search) ||
+            String(order.customer_name || "").toLowerCase().includes(search);
+
+        const matchesPayment = !paymentFilter ||
+            String(order.payment_status || "Pending").toLowerCase() === paymentFilter;
+
+        const matchesFrom = !fromDate || orderDate >= fromDate;
+        const matchesTo = !toDate || orderDate <= toDate;
+
+        return matchesSearch && matchesPayment && matchesFrom && matchesTo;
+    });
+
+    tbody.innerHTML = "";
+    count.textContent = "Showing " + filteredOrders.length +
+        " of " + allOrders.length + " orders";
+
+    if(filteredOrders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8">No matching order history found.</td></tr>';
+        return;
+    }
+
+    filteredOrders.forEach(order => {
+        const tr = document.createElement("tr");
+
+        const date = order.created_at
+            ? new Date(order.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})
+            : "N/A";
+
+        const paymentStatus = order.payment_status || "Pending";
+
+        const values = [
+            "#"+order.order_id,
+            date,
+            order.table_number || "N/A",
+            order.customer_name || "Guest",
+            formatMoney(order.total_amount ?? order.total ?? 0),
+            order.status || "Received"
+        ];
+
+        values.forEach((value,index) => {
+            const td = document.createElement("td");
+
+            if(index === 5) {
+                const badge = document.createElement("span");
+                badge.className = "status";
+                badge.textContent = value;
+                td.appendChild(badge);
+            } else {
+                td.textContent = value;
+            }
+
+            tr.appendChild(td);
+        });
+
+        const paymentTd = document.createElement("td");
+        const paymentBadge = document.createElement("span");
+        paymentBadge.className = "status " +
+            (paymentStatus.toLowerCase() === "paid" ? "paid-status":"pending-status");
+        paymentBadge.textContent = paymentStatus;
+        paymentTd.appendChild(paymentBadge);
+        tr.appendChild(paymentTd);
+
+        const actionTd = document.createElement("td");
+        const billButton = document.createElement("button");
+        billButton.textContent = "View Bill";
+        billButton.className = "bill-btn";
+        billButton.onclick = () => showBill(order.order_id);
+        actionTd.appendChild(billButton);
+
+        tr.appendChild(actionTd);
+        tbody.appendChild(tr);
+    });
+}
+
+function clearHistoryFilters() {
+    document.getElementById("historySearch").value = "";
+    document.getElementById("historyPayment").value = "";
+    document.getElementById("historyFrom").value = "";
+    document.getElementById("historyTo").value = "";
+    renderOrderHistory();
+}
+
+/* CUSTOMER BILL */
 
 function showBill(orderId) {
     const order = allOrders.find(o =>
@@ -552,30 +559,15 @@ function showBill(orderId) {
     const items = Array.isArray(order.items) ? order.items : [];
 
     const date = order.created_at
-        ? new Date(order.created_at).toLocaleString("en-IN")
+        ? new Date(order.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})
         : "N/A";
 
     document.getElementById("billDetails").innerHTML = `
-        <div class="bill-details">
-            <span>Invoice / Order ID:</span>
-            <strong>#${escapeHTML(order.order_id)}</strong>
-        </div>
-        <div class="bill-details">
-            <span>Table Number:</span>
-            <strong>${escapeHTML(order.table_number || "N/A")}</strong>
-        </div>
-        <div class="bill-details">
-            <span>Customer:</span>
-            <strong>${escapeHTML(order.customer_name || "Guest")}</strong>
-        </div>
-        <div class="bill-details">
-            <span>Date & Time:</span>
-            <strong>${escapeHTML(date)}</strong>
-        </div>
-        <div class="bill-details">
-            <span>Order Status:</span>
-            <strong>${escapeHTML(order.status || "Received")}</strong>
-        </div>
+        <div class="bill-details"><span>Invoice / Order ID:</span><strong>#${escapeHTML(order.order_id)}</strong></div>
+        <div class="bill-details"><span>Table Number:</span><strong>${escapeHTML(order.table_number || "N/A")}</strong></div>
+        <div class="bill-details"><span>Customer:</span><strong>${escapeHTML(order.customer_name || "Guest")}</strong></div>
+        <div class="bill-details"><span>Date & Time:</span><strong>${escapeHTML(date)}</strong></div>
+        <div class="bill-details"><span>Order Status:</span><strong>${escapeHTML(order.status || "Received")}</strong></div>
     `;
 
     const tbody = document.getElementById("billItems");
@@ -584,15 +576,13 @@ function showBill(orderId) {
     items.forEach(item => {
         const quantity = Number(item.quantity || 0);
         const price = Number(item.price || 0);
-        const lineTotal = quantity * price;
-
         const tr = document.createElement("tr");
 
         [
             item.name || "Food Item",
             quantity,
             formatMoney(price),
-            formatMoney(lineTotal)
+            formatMoney(quantity * price)
         ].forEach(value => {
             const td = document.createElement("td");
             td.textContent = value;
@@ -603,23 +593,15 @@ function showBill(orderId) {
     });
 
     if(items.length === 0) {
-        tbody.innerHTML =
-            '<tr><td colspan="4">No items found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4">No items found.</td></tr>';
     }
 
-    const total = Number(order.total_amount ?? order.total ?? 0);
     document.getElementById("billTotal").textContent =
-        "Total Amount: " + formatMoney(total);
+        "Total Amount: " + formatMoney(order.total_amount ?? order.total ?? 0);
 
     document.getElementById("billPaymentDetails").innerHTML = `
-        <div class="bill-details">
-            <span>Payment Method:</span>
-            <strong>${escapeHTML(order.payment_method || "Cash")}</strong>
-        </div>
-        <div class="bill-details">
-            <span>Payment Status:</span>
-            <strong>${escapeHTML(order.payment_status || "Pending")}</strong>
-        </div>
+        <div class="bill-details"><span>Payment Method:</span><strong>${escapeHTML(order.payment_method || "Cash")}</strong></div>
+        <div class="bill-details"><span>Payment Status:</span><strong>${escapeHTML(order.payment_status || "Pending")}</strong></div>
     `;
 
     document.getElementById("billModal").style.display = "flex";
@@ -630,47 +612,37 @@ function closeBill() {
 }
 
 function closeBillOutside(event) {
-    if(event.target.id === "billModal") {
-        closeBill();
-    }
+    if(event.target.id === "billModal") closeBill();
 }
 
 function printBill() {
     window.print();
 }
 
-/* MARK PAYMENT AS PAID */
+/* PAYMENT UPDATE */
 
 async function markAsPaid(orderId) {
-    if(!confirm("Have you verified the actual payment? Mark this order as Paid?")) {
-        return;
-    }
+    if(!confirm("Have you verified the actual payment? Mark this order as Paid?")) return;
 
     try {
-        const response = await fetch(
-            `${API_URL}/api/orders/${orderId}/payment`,
-            {
-                method:"PATCH",
-                headers:{"Content-Type":"application/json"},
-                body:JSON.stringify({payment_status:"Paid"})
-            }
-        );
+        const response = await fetch(`${API_URL}/api/orders/${orderId}/payment`,{
+            method:"PATCH",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({payment_status:"Paid"})
+        });
 
         const result = await response.json();
-
-        if(!response.ok) {
-            throw new Error(result.error || "Payment update failed");
-        }
+        if(!response.ok) throw new Error(result.error || "Payment update failed");
 
         alert("Payment status updated successfully.");
         await loadDashboard();
 
     } catch(error) {
-        alert("Payment update error: " + error.message);
+        alert("Payment update error: "+error.message);
     }
 }
 
-/* LOAD MENU */
+/* MENU MANAGEMENT */
 
 async function loadMenu() {
     const message = document.getElementById("menuMessage");
@@ -680,7 +652,6 @@ async function loadMenu() {
         if(!response.ok) throw new Error("Menu could not load");
 
         menuItems = await response.json();
-
         const tbody = document.getElementById("menuTable");
         tbody.innerHTML = "";
 
@@ -688,11 +659,9 @@ async function loadMenu() {
             const tr = document.createElement("tr");
 
             [
-                item.id,
-                item.name,
-                item.category,
+                item.id,item.name,item.category,
                 formatMoney(item.price),
-                item.is_available ? "Available" : "Unavailable"
+                item.is_available ? "Available":"Unavailable"
             ].forEach(value => {
                 const td = document.createElement("td");
                 td.textContent = value;
@@ -717,18 +686,15 @@ async function loadMenu() {
         });
 
         if(menuItems.length === 0) {
-            tbody.innerHTML =
-                '<tr><td colspan="6">No menu items found.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6">No menu items found.</td></tr>';
         }
 
         message.textContent = "";
 
     } catch(error) {
-        message.textContent = "Menu Error: " + error.message;
+        message.textContent = "Menu Error: "+error.message;
     }
 }
-
-/* ADD OR UPDATE MENU ITEM */
 
 document.getElementById("menuForm").addEventListener("submit",async function(e) {
     e.preventDefault();
@@ -748,7 +714,7 @@ document.getElementById("menuForm").addEventListener("submit",async function(e) 
         const response = await fetch(
             id ? `${API_URL}/api/menu/${id}` : `${API_URL}/api/menu`,
             {
-                method:id ? "PUT" : "POST",
+                method:id ? "PUT":"POST",
                 headers:{"Content-Type":"application/json"},
                 body:JSON.stringify(data)
             }
@@ -764,12 +730,9 @@ document.getElementById("menuForm").addEventListener("submit",async function(e) 
         await loadMenu();
 
     } catch(error) {
-        document.getElementById("menuMessage").textContent =
-            "Error: " + error.message;
+        document.getElementById("menuMessage").textContent = "Error: "+error.message;
     }
 });
-
-/* EDIT MENU ITEM */
 
 function editItem(id) {
     const item = menuItems.find(i => Number(i.id) === Number(id));
@@ -787,17 +750,13 @@ function editItem(id) {
     document.getElementById("menuForm").scrollIntoView({behavior:"smooth"});
 }
 
-/* DELETE MENU ITEM */
-
 async function deleteItem(id) {
     if(!confirm("Are you sure you want to delete this food item?")) return;
 
     try {
-        const response = await fetch(`${API_URL}/api/menu/${id}`,{
-            method:"DELETE"
-        });
-
+        const response = await fetch(`${API_URL}/api/menu/${id}`,{method:"DELETE"});
         const result = await response.json();
+
         if(!response.ok) throw new Error(result.error || "Delete failed");
 
         document.getElementById("menuMessage").textContent =
@@ -806,8 +765,7 @@ async function deleteItem(id) {
         await loadMenu();
 
     } catch(error) {
-        document.getElementById("menuMessage").textContent =
-            "Error: " + error.message;
+        document.getElementById("menuMessage").textContent = "Error: "+error.message;
     }
 }
 
@@ -817,7 +775,7 @@ function resetForm() {
     document.getElementById("saveBtn").textContent = "Add Menu Item";
 }
 
-/* LOAD TABLES */
+/* TABLE MANAGEMENT */
 
 async function loadTables() {
     const list = document.getElementById("tablesList");
@@ -839,8 +797,7 @@ async function loadTables() {
             card.className = "table-card";
 
             const info = document.createElement("span");
-            info.textContent =
-                `${table.table_number} - Capacity: ${table.capacity}`;
+            info.textContent = `${table.table_number} - Capacity: ${table.capacity}`;
 
             const actions = document.createElement("div");
             actions.className = "table-actions";
@@ -848,8 +805,7 @@ async function loadTables() {
             const editButton = document.createElement("button");
             editButton.textContent = "Edit";
             editButton.className = "table-edit";
-            editButton.onclick = () =>
-                editTable(table.id,table.table_number,table.capacity);
+            editButton.onclick = () => editTable(table.id,table.table_number,table.capacity);
 
             const deleteButton = document.createElement("button");
             deleteButton.textContent = "Delete";
@@ -864,18 +820,14 @@ async function loadTables() {
         document.getElementById("tableMessage").textContent = "";
 
     } catch(error) {
-        document.getElementById("tableMessage").textContent =
-            "Table Error: " + error.message;
+        document.getElementById("tableMessage").textContent = "Table Error: "+error.message;
     }
 }
-
-/* ADD OR UPDATE TABLE */
 
 document.getElementById("tableForm").addEventListener("submit",async function(e) {
     e.preventDefault();
 
     const id = document.getElementById("tableId").value;
-
     const data = {
         table_number:document.getElementById("tableNumber").value.trim(),
         capacity:Number(document.getElementById("tableCapacity").value)
@@ -890,7 +842,7 @@ document.getElementById("tableForm").addEventListener("submit",async function(e)
         const response = await fetch(
             id ? `${API_URL}/api/tables/${id}` : `${API_URL}/api/tables`,
             {
-                method:id ? "PUT" : "POST",
+                method:id ? "PUT":"POST",
                 headers:{"Content-Type":"application/json"},
                 body:JSON.stringify(data)
             }
@@ -907,12 +859,9 @@ document.getElementById("tableForm").addEventListener("submit",async function(e)
         await loadQRCodes();
 
     } catch(error) {
-        document.getElementById("tableMessage").textContent =
-            "Error: " + error.message;
+        document.getElementById("tableMessage").textContent = "Error: "+error.message;
     }
 });
-
-/* EDIT TABLE */
 
 function editTable(id,number,capacity) {
     document.getElementById("tableId").value = id;
@@ -922,17 +871,13 @@ function editTable(id,number,capacity) {
     document.getElementById("tableForm").scrollIntoView({behavior:"smooth"});
 }
 
-/* DELETE TABLE */
-
 async function deleteTable(id) {
     if(!confirm("Are you sure you want to delete this table?")) return;
 
     try {
-        const response = await fetch(`${API_URL}/api/tables/${id}`,{
-            method:"DELETE"
-        });
-
+        const response = await fetch(`${API_URL}/api/tables/${id}`,{method:"DELETE"});
         const result = await response.json();
+
         if(!response.ok) throw new Error(result.error || "Delete failed");
 
         document.getElementById("tableMessage").textContent =
@@ -942,8 +887,7 @@ async function deleteTable(id) {
         await loadQRCodes();
 
     } catch(error) {
-        document.getElementById("tableMessage").textContent =
-            "Error: " + error.message;
+        document.getElementById("tableMessage").textContent = "Error: "+error.message;
     }
 }
 
@@ -953,7 +897,7 @@ function resetTableForm() {
     document.getElementById("tableSubmitBtn").textContent = "Add Table";
 }
 
-/* LOAD QR CODES */
+/* QR CODE MANAGEMENT */
 
 async function loadQRCodes() {
     const container = document.getElementById("qrCodeList");
@@ -971,8 +915,7 @@ async function loadQRCodes() {
         }
 
         tables.forEach(table => {
-            const qrURL =
-                `${API_URL}/qrcodes/${encodeURIComponent(table.table_number)}.png`;
+            const qrURL = `${API_URL}/qrcodes/${encodeURIComponent(table.table_number)}.png`;
 
             const card = document.createElement("div");
             card.className = "qr-card";
@@ -982,10 +925,10 @@ async function loadQRCodes() {
 
             const img = document.createElement("img");
             img.src = qrURL;
-            img.alt = "QR Code " + table.table_number;
+            img.alt = "QR Code "+table.table_number;
 
             const capacity = document.createElement("p");
-            capacity.textContent = "Capacity: " + table.capacity;
+            capacity.textContent = "Capacity: "+table.capacity;
 
             img.onerror = () => {
                 img.style.display = "none";
@@ -997,7 +940,7 @@ async function loadQRCodes() {
 
             const downloadLink = document.createElement("a");
             downloadLink.href = qrURL;
-            downloadLink.download = table.table_number + ".png";
+            downloadLink.download = table.table_number+".png";
 
             const downloadButton = document.createElement("button");
             downloadButton.textContent = "Download";
@@ -1015,11 +958,9 @@ async function loadQRCodes() {
         });
 
     } catch(error) {
-        container.textContent = "QR Error: " + error.message;
+        container.textContent = "QR Error: "+error.message;
     }
 }
-
-/* PRINT QR CODE */
 
 function printQR(url,tableNumber) {
     const printWindow = window.open("","_blank");
@@ -1058,9 +999,6 @@ loadMenu();
 loadTables();
 loadQRCodes();
 
-// Automatically refresh dashboard every 5 seconds.
-// India date is checked on every refresh.
-// Daily statistics automatically change at midnight.
 setInterval(loadDashboard,5000);
 
 </script>
