@@ -3,7 +3,7 @@ const express = require("express");
 const router = express.Router();
 const db = require("./db");
 
-// Get all restaurant orders
+// GET ALL RESTAURANT ORDERS
 router.get("/orders", async (req, res) => {
     try {
         const result = await db.query(`
@@ -12,8 +12,11 @@ router.get("/orders", async (req, res) => {
                 o.customer_name,
                 o.total_amount,
                 o.status,
+                o.payment_method,
+                o.payment_status,
                 o.created_at,
                 rt.table_number,
+
                 COALESCE(
                     json_agg(
                         json_build_object(
@@ -24,14 +27,20 @@ router.get("/orders", async (req, res) => {
                     ) FILTER (WHERE oi.id IS NOT NULL),
                     '[]'
                 ) AS items
+
             FROM orders o
+
             JOIN restaurant_tables rt
                 ON o.table_id = rt.id
+
             LEFT JOIN order_items oi
                 ON o.id = oi.order_id
+
             LEFT JOIN menu_items m
                 ON oi.menu_item_id = m.id
+
             GROUP BY o.id, rt.table_number
+
             ORDER BY o.created_at DESC
         `);
 
@@ -43,7 +52,7 @@ router.get("/orders", async (req, res) => {
     }
 });
 
-// Update order status
+// UPDATE ORDER STATUS
 router.patch("/orders/:id/status", async (req, res) => {
     try {
         const { status } = req.body;
@@ -81,7 +90,7 @@ router.patch("/orders/:id/status", async (req, res) => {
         });
 
     } catch (error) {
-        console.error(error);
+        console.error("Status Update Error:", error.message);
         res.status(500).json({ error: error.message });
     }
 });
