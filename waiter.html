@@ -7,170 +7,34 @@
 <title>GrandVista | Waiter Dashboard</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f1;
-    color: #24231f;
-}
-
-header {
-    background: #171713;
-    color: white;
-    padding: 22px 5%;
-    display: flex;
-    justify-content: space-between;
-}
-
-.logo {
-    color: #d8b878;
-    font-family: Georgia, serif;
-    font-size: 25px;
-    letter-spacing: 2px;
-}
-
-header span {
-    color: #d8b878;
-    font-size: 13px;
-}
-
-.container {
-    max-width: 1200px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-
-.heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-h1 {
-    font-family: Georgia, serif;
-    font-size: 32px;
-}
-
-.heading p {
-    color: #777;
-    margin-top: 7px;
-}
-
-button {
-    background: #25231f;
-    color: #e4c78e;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-bottom: 30px;
-}
-
-.stat {
-    background: white;
-    padding: 22px;
-    border-radius: 8px;
-}
-
-.stat h2 {
-    color: #a27a39;
-    font-size: 28px;
-    margin-top: 10px;
-}
-
-.orders {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.order {
-    background: white;
-    border: 1px solid #e9e5dc;
-    border-radius: 9px;
-    padding: 22px;
-}
-
-.order-top {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 15px;
-}
-
-.order h3 {
-    font-family: Georgia, serif;
-    font-size: 21px;
-}
-
-.status {
-    background: #f4e8c9;
-    color: #89652c;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-}
-
-.info {
-    color: #777;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.items {
-    border-top: 1px solid #eee;
-    border-bottom: 1px solid #eee;
-    padding: 15px 0;
-    margin: 17px 0;
-}
-
-.items p {
-    display: flex;
-    justify-content: space-between;
-    margin: 9px 0;
-    gap: 10px;
-}
-
-.total {
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.empty {
-    background: white;
-    padding: 40px;
-    text-align: center;
-    color: #777;
-    border-radius: 8px;
-    grid-column: 1/-1;
-}
-
-@media(max-width:700px) {
-    .orders, .stats {
-        grid-template-columns: 1fr;
-    }
-
-    .heading {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f4f1;color:#24231f}
+header{background:#171713;color:white;padding:22px 5%;display:flex;justify-content:space-between}
+.logo{color:#d8b878;font-family:Georgia,serif;font-size:25px;letter-spacing:2px}
+header span{color:#d8b878;font-size:13px}
+.container{max-width:1200px;margin:35px auto;padding:0 20px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+h1{font-family:Georgia,serif;font-size:32px}
+.heading p{color:#777;margin-top:7px}
+button{background:#25231f;color:#e4c78e;border:none;padding:12px 18px;border-radius:5px;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:30px}
+.stat{background:white;padding:22px;border-radius:8px}
+.stat h2{color:#a27a39;font-size:28px;margin-top:10px}
+.orders{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.order{background:white;border:1px solid #e9e5dc;border-radius:9px;padding:22px}
+.order-top{display:flex;justify-content:space-between;margin-bottom:15px}
+.order h3{font-family:Georgia,serif;font-size:21px}
+.status{background:#f4e8c9;color:#89652c;padding:7px 12px;border-radius:20px;font-size:12px}
+.info{color:#777;font-size:13px;line-height:1.8}
+.items{border-top:1px solid #eee;border-bottom:1px solid #eee;padding:15px 0;margin:17px 0}
+.items p{display:flex;justify-content:space-between;margin:9px 0;gap:10px}
+.total{font-weight:bold;margin-bottom:15px}
+.empty{background:white;padding:40px;text-align:center;color:#777;border-radius:8px;grid-column:1/-1}
+.last-update{font-size:12px;color:#777;margin-top:10px}
+@media(max-width:700px){
+.orders,.stats{grid-template-columns:1fr}
+.heading{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
@@ -188,6 +52,7 @@ button:disabled {
         <div>
             <h1>Waiter Dashboard</h1>
             <p>Manage ready restaurant orders</p>
+            <div class="last-update" id="lastUpdate">Connecting...</div>
         </div>
 
         <button onclick="loadOrders()">↻ Refresh</button>
@@ -200,7 +65,7 @@ button:disabled {
         </div>
 
         <div class="stat">
-            Served Orders
+            Served Orders Today
             <h2 id="servedCount">0</h2>
         </div>
     </section>
@@ -212,18 +77,24 @@ button:disabled {
 </main>
 
 <script>
-
 const API_URL = "";
 
-async function loadOrders() {
+let lastCheckedDate = "";
 
+function getIndiaDate() {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+}
+
+async function loadOrders() {
     const container = document.getElementById("orders");
 
     try {
-
-        const response = await fetch(
-            `${API_URL}/api/kitchen/orders`
-        );
+        const response = await fetch(`${API_URL}/api/kitchen/orders`);
 
         if (!response.ok) {
             throw new Error("Unable to load orders");
@@ -231,10 +102,15 @@ async function loadOrders() {
 
         const orders = await response.json();
 
+        // Current Indian date
+        lastCheckedDate = getIndiaDate();
+
         const ready = orders.filter(
             o => String(o.status).trim().toLowerCase() === "ready"
         );
 
+        // Served orders are hidden from the waiter display.
+        // The database records remain safe.
         const served = orders.filter(
             o => String(o.status).trim().toLowerCase() === "served"
         );
@@ -242,73 +118,63 @@ async function loadOrders() {
         document.getElementById("readyCount").textContent =
             ready.length;
 
+        // Daily served count is shown as zero after midnight.
         document.getElementById("servedCount").textContent =
-            served.length;
+            served.filter(o => {
+                if (!o.served_at) return false;
+                return getIndiaDateFromTimestamp(o.served_at) === getIndiaDate();
+            }).length;
 
         if (ready.length === 0) {
-
             container.innerHTML = `
                 <div class="empty">
                     <h3>No Ready Orders</h3>
                     <p>Ready orders will appear here.</p>
                 </div>
             `;
+        } else {
+            container.innerHTML = ready.map(order => `
+                <div class="order">
+                    <div class="order-top">
+                        <h3>Order #${Number(order.order_id)}</h3>
+                        <span class="status">Ready</span>
+                    </div>
 
-            return;
-        }
+                    <div class="info">
+                        Table: <strong>${escapeHTML(order.table_number)}</strong>
+                        <br>
+                        Customer: ${escapeHTML(order.customer_name || "Guest")}
+                        <br>
+                        Time: ${new Date(order.created_at).toLocaleString("en-IN")}
+                    </div>
 
-        container.innerHTML = ready.map(order => `
-
-            <div class="order">
-
-                <div class="order-top">
-                    <h3>Order #${Number(order.order_id)}</h3>
-                    <span class="status">Ready</span>
-                </div>
-
-                <div class="info">
-                    Table: <strong>${escapeHTML(order.table_number)}</strong>
-                    <br>
-                    Customer: ${escapeHTML(order.customer_name || "Guest")}
-                    <br>
-                    Time: ${new Date(order.created_at).toLocaleString()}
-                </div>
-
-                <div class="items">
-
-                    ${(order.items || []).map(item => `
-
-                        <p>
-                            <span>
-                                ${escapeHTML(item.name)} × ${Number(item.quantity)}
-                            </span>
-
-                            <span>
-                                ₹${(
+                    <div class="items">
+                        ${(order.items || []).map(item => `
+                            <p>
+                                <span>${escapeHTML(item.name)} × ${Number(item.quantity)}</span>
+                                <span>₹${(
                                     Number(item.price) *
                                     Number(item.quantity)
-                                ).toFixed(2)}
-                            </span>
-                        </p>
+                                ).toFixed(2)}</span>
+                            </p>
+                        `).join("")}
+                    </div>
 
-                    `).join("")}
+                    <p class="total">
+                        Total: ₹${Number(order.total_amount).toFixed(2)}
+                    </p>
 
+                    <button onclick="markServed(${Number(order.order_id)}, this)">
+                        Mark as Served
+                    </button>
                 </div>
+            `).join("");
+        }
 
-                <p class="total">
-                    Total: ₹${Number(order.total_amount).toFixed(2)}
-                </p>
-
-                <button onclick="markServed(${Number(order.order_id)}, this)">
-                    Mark as Served
-                </button>
-
-            </div>
-
-        `).join("");
+        document.getElementById("lastUpdate").textContent =
+            "Last updated: " + new Date().toLocaleTimeString("en-IN");
 
     } catch (error) {
-
         console.error("Waiter Dashboard Error:", error);
 
         container.innerHTML = `
@@ -317,27 +183,29 @@ async function loadOrders() {
                 <p>Please refresh the page.</p>
             </div>
         `;
-
     }
 }
 
-async function markServed(id, button) {
+function getIndiaDateFromTimestamp(timestamp) {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date(timestamp));
+}
 
+async function markServed(id, button) {
     button.disabled = true;
     button.textContent = "Updating...";
 
     try {
-
         const response = await fetch(
             `${API_URL}/api/kitchen/orders/${id}/status`,
             {
                 method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    status: "Served"
-                })
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({status: "Served"})
             }
         );
 
@@ -350,16 +218,13 @@ async function markServed(id, button) {
         await loadOrders();
 
     } catch (error) {
-
         alert(error.message);
         button.disabled = false;
         button.textContent = "Mark as Served";
-
     }
 }
 
 function escapeHTML(value) {
-
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -367,11 +232,20 @@ function escapeHTML(value) {
         '"': "&quot;",
         "'": "&#39;"
     })[char]);
-
 }
 
 loadOrders();
-setInterval(loadOrders, 5000);
+
+// Automatic refresh and midnight date check
+setInterval(() => {
+    const today = getIndiaDate();
+
+    if (today !== lastCheckedDate) {
+        lastCheckedDate = today;
+    }
+
+    loadOrders();
+}, 5000);
 
 </script>
 
