@@ -22,7 +22,7 @@ router.get("/", async (req, res) => {
         res.json(result.rows);
 
     } catch (error) {
-        console.error("Menu API Error:", error.message);
+        console.error("Menu API Error:", error);
 
         res.status(500).json({
             error: error.message
