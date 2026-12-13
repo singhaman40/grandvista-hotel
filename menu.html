@@ -7,498 +7,572 @@
 <title>GrandVista | Fine Dining</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f8f6f1;
+    color:#25231f;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f8f6f1;
-    color: #25231f;
+header{
+    background:#171713;
+    color:white;
+    padding:22px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
 
-header {
-    background: #171713;
-    color: white;
-    padding: 22px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.logo{
+    font-family:Georgia,serif;
+    font-size:27px;
+    color:#d8b878;
+    letter-spacing:2px;
 }
 
-.logo {
-    font-family: Georgia, serif;
-    font-size: 27px;
-    color: #d8b878;
-    letter-spacing: 2px;
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:13px;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: 13px;
-}
-
-.hero {
-    min-height: 330px;
+.hero{
+    min-height:330px;
     background:
-        linear-gradient(90deg,#171713ed,#17171366),
-        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600')
-        center/cover;
-    display: flex;
-    align-items: center;
-    padding: 55px 8%;
-    color: white;
+    linear-gradient(90deg,#171713ed,#17171366),
+    url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600')
+    center/cover;
+    display:flex;
+    align-items:center;
+    padding:55px 8%;
+    color:white;
 }
 
-.hero h1 {
-    font-family: Georgia, serif;
-    font-size: 48px;
-    margin: 15px 0;
-    color: #e4c78e;
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:48px;
+    margin:15px 0;
+    color:#e4c78e;
 }
 
-.hero p {
-    max-width: 430px;
-    line-height: 1.7;
-    color: #eee;
+.hero p{
+    max-width:430px;
+    line-height:1.7;
+    color:#eee;
 }
 
-.gold {
-    color: #d8b878;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 12px;
+.gold{
+    color:#d8b878;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:12px;
 }
 
-.table {
-    background: #25231f;
-    color: #e4c78e;
-    text-align: center;
-    padding: 15px;
+.table{
+    background:#25231f;
+    color:#e4c78e;
+    text-align:center;
+    padding:15px;
 }
 
-.container {
-    max-width: 1100px;
-    margin: 45px auto;
-    padding: 0 20px;
+.container{
+    max-width:1100px;
+    margin:45px auto;
+    padding:0 20px;
 }
 
-.heading {
-    text-align: center;
-    margin-bottom: 30px;
+.heading{
+    text-align:center;
+    margin-bottom:30px;
 }
 
-.heading h2 {
-    font-family: Georgia, serif;
-    font-size: 34px;
-    margin: 10px;
+.heading h2{
+    font-family:Georgia,serif;
+    font-size:34px;
+    margin:10px;
 }
 
-.categories {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
+.categories{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
 }
 
-.categories button {
-    padding: 11px 20px;
-    border: 1px solid #c5a56b;
-    background: transparent;
-    color: #302b23;
-    border-radius: 25px;
-    cursor: pointer;
+.categories button{
+    padding:11px 20px;
+    border:1px solid #c5a56b;
+    background:transparent;
+    color:#302b23;
+    border-radius:25px;
+    cursor:pointer;
 }
 
 .categories button.active,
-.categories button:hover {
-    background: #25231f;
-    color: #e4c78e;
+.categories button:hover{
+    background:#25231f;
+    color:#e4c78e;
 }
 
-.menu-grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 22px;
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
 }
 
-.food {
-    background: white;
-    border: 1px solid #eee8dc;
-    display: flex;
-    gap: 16px;
-    padding: 15px;
-    border-radius: 8px;
-    align-items: center;
+.food{
+    background:white;
+    border:1px solid #eee8dc;
+    display:flex;
+    gap:16px;
+    padding:15px;
+    border-radius:8px;
+    align-items:center;
 }
 
-.food img {
-    width: 125px;
-    height: 115px;
-    object-fit: cover;
-    border-radius: 6px;
+.food img{
+    width:125px;
+    height:115px;
+    object-fit:cover;
+    border-radius:6px;
 }
 
-.food-info {
-    flex: 1;
+.food-info{flex:1}
+
+.food h3{
+    font-family:Georgia,serif;
+    margin-bottom:8px;
 }
 
-.food h3 {
-    font-family: Georgia, serif;
-    margin-bottom: 8px;
+.food p{
+    font-size:13px;
+    color:#777;
+    line-height:1.5;
 }
 
-.food p {
-    font-size: 13px;
-    color: #777;
-    line-height: 1.5;
+.price{
+    color:#a27a39;
+    font-weight:bold;
+    margin-top:10px;
 }
 
-.price {
-    color: #a27a39;
-    font-weight: bold;
-    margin-top: 10px;
+.add{
+    background:#25231f;
+    color:#e4c78e;
+    border:0;
+    padding:10px 16px;
+    cursor:pointer;
+    border-radius:4px;
+    margin-top:10px;
 }
 
-.add {
-    background: #25231f;
-    color: #e4c78e;
-    border: 0;
-    padding: 10px 16px;
-    cursor: pointer;
-    border-radius: 4px;
-    margin-top: 10px;
+.cart{
+    background:#201e19;
+    color:white;
+    padding:24px;
+    border-radius:8px;
+    margin-top:40px;
 }
 
-.cart {
-    background: #201e19;
-    color: white;
-    padding: 24px;
-    border-radius: 8px;
-    margin-top: 40px;
+.cart h2{
+    color:#e4c78e;
+    font-family:Georgia,serif;
+    margin-bottom:15px;
 }
 
-.cart h2 {
-    color: #e4c78e;
-    font-family: Georgia, serif;
-    margin-bottom: 15px;
+.cart p{margin-bottom:10px}
+
+.cart button{
+    background:#d8b878;
+    color:#171713;
+    border:0;
+    padding:12px 20px;
+    cursor:pointer;
+    margin-top:15px;
 }
 
-.cart p {
-    margin-bottom: 10px;
+.cart button:disabled{
+    opacity:.6;
+    cursor:not-allowed;
 }
 
-.cart button {
-    background: #d8b878;
-    color: #171713;
-    border: 0;
-    padding: 12px 20px;
-    cursor: pointer;
-    margin-top: 15px;
+.payment-box{
+    margin-top:25px;
+    padding:18px;
+    background:#302d25;
+    border:1px solid #8d754e;
+    border-radius:8px;
 }
 
-.cart button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+.payment-box h3{
+    color:#e4c78e;
+    margin-bottom:15px;
 }
 
-.payment-box {
-    margin-top: 25px;
-    padding: 18px;
-    background: #302d25;
-    border: 1px solid #8d754e;
-    border-radius: 8px;
+.payment-option{
+    display:block;
+    background:#fff;
+    color:#25231f;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:5px;
+    cursor:pointer;
 }
 
-.payment-box h3 {
-    color: #e4c78e;
-    margin-bottom: 15px;
+.payment-option input{
+    margin-right:10px;
+    accent-color:#a27a39;
 }
 
-.payment-option {
-    display: block;
-    background: #fff;
-    color: #25231f;
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 5px;
-    cursor: pointer;
+.payment-note{
+    color:#ddd;
+    font-size:13px;
+    line-height:1.6;
+    margin-top:12px;
 }
 
-.payment-option input {
-    margin-right: 10px;
-    accent-color: #a27a39;
+#upiBox{
+    display:none;
+    background:#fff;
+    color:#25231f;
+    padding:18px;
+    border-radius:5px;
+    margin-top:12px;
+    text-align:center;
 }
 
-.payment-note {
-    color: #ddd;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-top: 12px;
+#upiBox h3{
+    color:#765522;
+    margin-bottom:12px;
 }
 
-#upiBox {
-    display: none;
-    background: #fff;
-    color: #25231f;
-    padding: 18px;
-    border-radius: 5px;
-    margin-top: 12px;
-    text-align: center;
+#upiBox p{
+    margin-top:10px;
+    font-size:13px;
 }
 
-#upiBox h3 {
-    color: #765522;
-    margin-bottom: 12px;
+#upiLink{
+    display:inline-block;
+    margin-top:15px;
+    color:#755522;
+    font-weight:bold;
 }
 
-#upiBox p {
-    margin-top: 10px;
-    font-size: 13px;
+#upiQrCode{
+    display:flex;
+    justify-content:center;
+    margin:20px auto;
+    min-height:10px;
 }
 
-#upiLink {
-    display: inline-block;
-    margin-top: 15px;
-    color: #755522;
-    font-weight: bold;
+#upiQrCode img{
+    padding:10px;
+    background:white;
+    border:1px solid #ddd;
+    border-radius:8px;
 }
 
-#upiQrCode {
-    display: flex;
-    justify-content: center;
-    margin: 20px auto;
-    min-height: 10px;
+#upiMessage{
+    color:#9b783c;
+    font-weight:bold;
+    text-align:center;
 }
 
-#upiQrCode img {
-    padding: 10px;
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-}
-
-#upiMessage {
-    color: #9b783c;
-    font-weight: bold;
-    text-align: center;
-}
-
-footer {
-    text-align: center;
-    background: #171713;
-    color: #aaa;
-    padding: 30px;
-    margin-top: 50px;
-}
-
-.message {
-    text-align: center;
-    padding: 30px;
-    color: #777;
-    grid-column: 1/-1;
+.message{
+    text-align:center;
+    padding:30px;
+    color:#777;
+    grid-column:1/-1;
 }
 
 /* BILL */
 
-.bill-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(0,0,0,0.75);
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-    overflow-y: auto;
+.bill-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:rgba(0,0,0,.75);
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+    overflow-y:auto;
 }
 
-.bill-content {
-    background: white;
-    color: #25231f;
-    width: 100%;
-    max-width: 600px;
-    max-height: 95vh;
-    overflow-y: auto;
-    padding: 30px;
-    border-radius: 8px;
+.bill-content{
+    background:white;
+    color:#25231f;
+    width:100%;
+    max-width:600px;
+    max-height:95vh;
+    overflow-y:auto;
+    padding:30px;
+    border-radius:8px;
 }
 
-.bill-header {
-    text-align: center;
-    border-bottom: 2px dashed #b69a66;
-    padding-bottom: 18px;
-    margin-bottom: 20px;
+.bill-header{
+    text-align:center;
+    border-bottom:2px dashed #b69a66;
+    padding-bottom:18px;
+    margin-bottom:20px;
 }
 
-.bill-header h2 {
-    font-family: Georgia, serif;
-    color: #9b783c;
-    font-size: 30px;
-    letter-spacing: 3px;
+.bill-header h2{
+    font-family:Georgia,serif;
+    color:#9b783c;
+    font-size:30px;
+    letter-spacing:3px;
 }
 
-.bill-header p {
-    margin-top: 8px;
-    color: #777;
+.bill-header p{
+    margin-top:8px;
+    color:#777;
 }
 
-.bill-details {
-    line-height: 1.9;
-    font-size: 14px;
-    margin-bottom: 20px;
+.bill-details{
+    line-height:1.9;
+    font-size:14px;
+    margin-bottom:20px;
 }
 
-.bill-items {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    margin-top: 15px;
+.bill-items{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    margin-top:15px;
 }
 
-.bill-items th,
-.bill-items td {
-    border-bottom: 1px solid #ddd;
-    padding: 10px 5px;
-    text-align: left;
+.bill-items th,.bill-items td{
+    border-bottom:1px solid #ddd;
+    padding:10px 5px;
+    text-align:left;
 }
 
-.bill-items th {
-    background: #f5f0e6;
-    color: #765d34;
+.bill-items th{
+    background:#f5f0e6;
+    color:#765d34;
 }
 
 .bill-items td:last-child,
-.bill-items th:last-child {
-    text-align: right;
+.bill-items th:last-child{
+    text-align:right;
 }
 
-.bill-total {
-    text-align: right;
-    font-size: 21px;
-    font-weight: bold;
-    color: #9b783c;
-    border-top: 2px dashed #b69a66;
-    padding-top: 18px;
-    margin-top: 20px;
+.bill-total{
+    text-align:right;
+    font-size:21px;
+    font-weight:bold;
+    color:#9b783c;
+    border-top:2px dashed #b69a66;
+    padding-top:18px;
+    margin-top:20px;
 }
 
-.bill-footer {
-    text-align: center;
-    margin-top: 25px;
-    color: #777;
-    font-size: 13px;
+.bill-footer{
+    text-align:center;
+    margin-top:25px;
+    color:#777;
+    font-size:13px;
 }
 
-.bill-actions {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 25px;
+.bill-actions{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:25px;
 }
 
-.bill-actions button {
-    border: none;
-    padding: 13px 20px;
-    cursor: pointer;
-    border-radius: 4px;
-    font-weight: bold;
+.bill-actions button{
+    border:none;
+    padding:13px 20px;
+    cursor:pointer;
+    border-radius:4px;
+    font-weight:bold;
 }
 
-.print-btn {
-    background: #25231f;
-    color: #e4c78e;
+.print-btn{
+    background:#25231f;
+    color:#e4c78e;
 }
 
-.download-btn {
-    background: #9b783c;
-    color: white;
+.download-btn{
+    background:#9b783c;
+    color:white;
 }
 
-.close-btn {
-    background: #eee;
-    color: #25231f;
+.close-btn{
+    background:#eee;
+    color:#25231f;
 }
 
-@media(max-width:650px) {
-    header {
-        padding: 18px;
-        flex-direction: column;
-        gap: 15px;
+/* CUSTOMER FEEDBACK */
+
+.feedback-section{
+    display:none;
+    background:white;
+    border:1px solid #e9e4da;
+    border-radius:10px;
+    padding:25px;
+    margin-top:30px;
+}
+
+.feedback-section h2{
+    font-family:Georgia,serif;
+    color:#9b783c;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.feedback-intro{
+    text-align:center;
+    color:#777;
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+.rating-group{
+    margin-bottom:20px;
+}
+
+.rating-group label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.stars{
+    display:flex;
+    gap:8px;
+}
+
+.stars button{
+    background:transparent;
+    border:0;
+    color:#ccc;
+    font-size:32px;
+    cursor:pointer;
+    padding:0;
+    margin:0;
+    line-height:1;
+}
+
+.stars button.selected{
+    color:#d2a449;
+}
+
+.feedback-section textarea{
+    width:100%;
+    min-height:100px;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    resize:vertical;
+    font-family:Arial,sans-serif;
+    margin-top:10px;
+}
+
+.feedback-submit{
+    width:100%;
+    background:#9b783c;
+    color:white;
+    border:0;
+    padding:14px;
+    border-radius:5px;
+    margin-top:15px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.feedback-submit:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+#feedbackMessage{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.feedback-success{
+    color:green;
+}
+
+.feedback-error{
+    color:#c0392b;
+}
+
+footer{
+    text-align:center;
+    background:#171713;
+    color:#aaa;
+    padding:30px;
+    margin-top:50px;
+}
+
+@media(max-width:650px){
+
+    header{
+        padding:18px;
+        flex-direction:column;
+        gap:15px;
     }
 
-    nav a {
-        margin: 0 8px;
+    nav a{margin:0 8px}
+
+    .hero{
+        min-height:280px;
+        padding:30px 22px;
     }
 
-    .hero {
-        min-height: 280px;
-        padding: 30px 22px;
+    .hero h1{font-size:36px}
+
+    .menu-grid{grid-template-columns:1fr}
+
+    .food img{
+        width:100px;
+        height:105px;
     }
 
-    .hero h1 {
-        font-size: 36px;
-    }
+    .bill-content{padding:18px}
 
-    .menu-grid {
-        grid-template-columns: 1fr;
-    }
+    .bill-items{font-size:11px}
 
-    .food img {
-        width: 100px;
-        height: 105px;
-    }
-
-    .bill-content {
-        padding: 18px;
-    }
-
-    .bill-items {
-        font-size: 11px;
-    }
-
-    .bill-items th,
-    .bill-items td {
-        padding: 8px 3px;
+    .bill-items th,.bill-items td{
+        padding:8px 3px;
     }
 }
 
-@media print {
-    body * {
-        visibility: hidden;
+@media print{
+
+    body *{visibility:hidden}
+
+    #billModal,#billModal *{
+        visibility:visible;
     }
 
-    #billModal,
-    #billModal * {
-        visibility: visible;
+    #billModal{
+        display:block!important;
+        position:absolute;
+        inset:0;
+        background:white;
+        padding:0;
+        overflow:visible;
     }
 
-    #billModal {
-        display: block !important;
-        position: absolute;
-        inset: 0;
-        background: white;
-        padding: 0;
-        overflow: visible;
+    .bill-content{
+        max-width:100%;
+        max-height:none;
+        overflow:visible;
+        box-shadow:none;
+        border-radius:0;
     }
 
-    .bill-content {
-        max-width: 100%;
-        max-height: none;
-        overflow: visible;
-        box-shadow: none;
-        border-radius: 0;
-    }
-
-    .bill-actions {
-        display: none !important;
-    }
+    .bill-actions{display:none!important}
 }
 </style>
 </head>
@@ -550,9 +624,7 @@ footer {
 
         <h2>Your Order</h2>
 
-        <div id="cartItems">
-            Your cart is empty.
-        </div>
+        <div id="cartItems">Your cart is empty.</div>
 
         <h3 id="total">Total: ₹0.00</h3>
 
@@ -633,23 +705,61 @@ footer {
 
         <div class="bill-actions">
 
-            <button class="print-btn" onclick="printBill()">
-                PRINT BILL
-            </button>
+            <button class="print-btn" onclick="printBill()">PRINT BILL</button>
 
-            <button class="download-btn" onclick="downloadBill()">
-                DOWNLOAD BILL
-            </button>
+            <button class="download-btn" onclick="downloadBill()">DOWNLOAD BILL</button>
 
-            <button class="close-btn" onclick="closeBill()">
-                CLOSE
-            </button>
+            <button class="close-btn" onclick="closeBill()">CLOSE</button>
 
         </div>
 
     </div>
 
 </div>
+
+<!-- CUSTOMER FEEDBACK -->
+
+<section class="container feedback-section" id="feedbackSection">
+
+    <h2>How Was Your Experience?</h2>
+
+    <p class="feedback-intro">
+        Your feedback helps us improve our food and service.
+    </p>
+
+    <div class="rating-group">
+        <label>Food Quality</label>
+        <div class="stars" data-rating="food"></div>
+    </div>
+
+    <div class="rating-group">
+        <label>Service Quality</label>
+        <div class="stars" data-rating="service"></div>
+    </div>
+
+    <div class="rating-group">
+        <label>Overall Experience</label>
+        <div class="stars" data-rating="overall"></div>
+    </div>
+
+    <div class="rating-group">
+        <label>Write Your Review</label>
+        <textarea
+            id="feedbackReview"
+            maxlength="1000"
+            placeholder="Tell us about your dining experience..."></textarea>
+    </div>
+
+    <button
+        class="feedback-submit"
+        id="feedbackSubmit"
+        onclick="submitFeedback()">
+        SUBMIT FEEDBACK
+    </button>
+
+    <p id="feedbackMessage"></p>
+
+</section>
 
 <footer>
     <h3 class="logo">GRANDVISTA</h3>
@@ -661,6 +771,8 @@ footer {
 
 <script>
 
+"use strict";
+
 const params = new URLSearchParams(location.search);
 const table = params.get("table");
 
@@ -671,69 +783,82 @@ let foods = [];
 let cart = [];
 let selectedCategory = "All";
 let currentBill = null;
+let feedbackRatings = {
+    food:0,
+    service:0,
+    overall:0
+};
+let feedbackSubmitted = false;
 
 // IMPORTANT: Replace with hotel's real UPI ID
 const HOTEL_UPI_ID = "YOUR_UPI_ID";
 const HOTEL_NAME = "GrandVista Hotel";
 
-function getTotal() {
+function getTotal(){
     return cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
+        (sum,item)=>sum+item.price*item.quantity,0
     );
+}
+
+// ESCAPE HTML
+
+function escapeHTML(value){
+    return String(value??"").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
 }
 
 // LOAD MENU
 
-async function loadMenu() {
+async function loadMenu(){
 
-    const grid = document.getElementById("menuGrid");
+    const grid=document.getElementById("menuGrid");
 
-    try {
+    try{
 
-        const response = await fetch("/api/menu");
+        const response=await fetch("/api/menu");
 
-        if (!response.ok) {
+        if(!response.ok){
             throw new Error("Unable to load menu");
         }
 
-        foods = await response.json();
+        foods=await response.json();
 
-        if (!foods.length) {
-            grid.innerHTML =
-                '<p class="message">No menu items available.</p>';
+        if(!foods.length){
+            grid.innerHTML='<p class="message">No menu items available.</p>';
             return;
         }
 
         createCategories();
         showCategory("All");
 
-    } catch (error) {
+    }catch(error){
 
         console.error(error);
 
-        grid.innerHTML =
+        grid.innerHTML=
             '<p class="message">Menu could not load. Please refresh.</p>';
-
     }
 }
 
 // CREATE CATEGORIES
 
-function createCategories() {
+function createCategories(){
 
-    const container = document.getElementById("categories");
+    const container=document.getElementById("categories");
 
-    const categories = [
+    const categories=[
         "All",
-        ...new Set(
-            foods.map(food => food.category).filter(Boolean)
-        )
+        ...new Set(foods.map(food=>food.category).filter(Boolean))
     ];
 
-    container.innerHTML = categories.map(category => `
+    container.innerHTML=categories.map(category=>`
         <button
-            class="${category === selectedCategory ? "active" : ""}"
+            class="${category===selectedCategory?"active":""}"
             onclick="showCategory('${escapeHTML(category)}',this)">
             ${escapeHTML(category)}
         </button>
@@ -742,35 +867,35 @@ function createCategories() {
 
 // DISPLAY MENU
 
-function showCategory(category, button) {
+function showCategory(category,button){
 
-    selectedCategory = category;
+    selectedCategory=category;
 
-    const list = category === "All"
-        ? foods
-        : foods.filter(food => food.category === category);
+    const list=category==="All"
+        ?foods
+        :foods.filter(food=>food.category===category);
 
     document.querySelectorAll(".categories button")
-        .forEach(btn => btn.classList.remove("active"));
+        .forEach(btn=>btn.classList.remove("active"));
 
-    if (button) {
+    if(button){
         button.classList.add("active");
-    } else {
+    }else{
         document.querySelectorAll(".categories button")
-            .forEach(btn => {
-                if (btn.textContent.trim() === category) {
+            .forEach(btn=>{
+                if(btn.textContent.trim()===category){
                     btn.classList.add("active");
                 }
             });
     }
 
-    document.getElementById("menuGrid").innerHTML =
-        list.map(food => `
+    document.getElementById("menuGrid").innerHTML=
+        list.map(food=>`
 
         <div class="food">
 
             <img
-                src="${escapeHTML(food.image_url || '')}"
+                src="${escapeHTML(food.image_url||'')}"
                 alt="${escapeHTML(food.name)}"
                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500'">
 
@@ -778,7 +903,7 @@ function showCategory(category, button) {
 
                 <h3>${escapeHTML(food.name)}</h3>
 
-                <p>${escapeHTML(food.description || "")}</p>
+                <p>${escapeHTML(food.description||"")}</p>
 
                 <div class="price">
                     ₹${Number(food.price).toFixed(2)}
@@ -792,42 +917,28 @@ function showCategory(category, button) {
 
         </div>
 
-    `).join("") ||
-        '<p class="message">No items in this category.</p>';
-}
-
-// ESCAPE HTML
-
-function escapeHTML(value) {
-
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-
+    `).join("")||
+    '<p class="message">No items in this category.</p>';
 }
 
 // ADD TO CART
 
-function addItem(id) {
+function addItem(id){
 
-    const food = foods.find(item => Number(item.id) === id);
+    const food=foods.find(item=>Number(item.id)===id);
 
-    if (!food) return;
+    if(!food)return;
 
-    const item = cart.find(item => item.id === id);
+    const item=cart.find(item=>item.id===id);
 
-    if (item) {
+    if(item){
         item.quantity++;
-    } else {
+    }else{
         cart.push({
-            id: Number(food.id),
-            name: food.name,
-            price: Number(food.price),
-            quantity: 1
+            id:Number(food.id),
+            name:food.name,
+            price:Number(food.price),
+            quantity:1
         });
     }
 
@@ -836,259 +947,258 @@ function addItem(id) {
 
 // UPDATE CART
 
-function updateCart() {
+function updateCart(){
 
-    document.getElementById("cartItems").innerHTML =
+    document.getElementById("cartItems").innerHTML=
         cart.length
-        ? cart.map(item => `
+        ?cart.map(item=>`
             <p>
                 ${escapeHTML(item.name)}
                 × ${item.quantity}
-                — ₹${(item.price * item.quantity).toFixed(2)}
+                — ₹${(item.price*item.quantity).toFixed(2)}
             </p>
         `).join("")
-        : "Your cart is empty.";
+        :"Your cart is empty.";
 
-    const total = getTotal();
+    const total=getTotal();
 
-    document.getElementById("total").textContent =
-        "Total: ₹" + total.toFixed(2);
+    document.getElementById("total").textContent=
+        "Total: ₹"+total.toFixed(2);
 
-    document.getElementById("upiAmount").textContent =
-        "Amount: ₹" + total.toFixed(2);
+    document.getElementById("upiAmount").textContent=
+        "Amount: ₹"+total.toFixed(2);
 
     updateUPILink();
 }
 
 // PAYMENT SELECTION
 
-function selectPayment() {
+function selectPayment(){
 
-    const method = document.querySelector(
+    const method=document.querySelector(
         'input[name="payment"]:checked'
     ).value;
 
-    document.getElementById("upiBox").style.display =
-        method === "UPI" ? "block" : "none";
+    document.getElementById("upiBox").style.display=
+        method==="UPI"?"block":"none";
 
     updateUPILink();
 }
 
-// UPI QR AND PAYMENT LINK
+// UPI PAYMENT
 
-function updateUPILink() {
+function updateUPILink(){
 
-    const amount = getTotal();
+    const amount=getTotal();
 
-    const upiLink = document.getElementById("upiLink");
-    const qrBox = document.getElementById("upiQrCode");
-    const message = document.getElementById("upiMessage");
+    const upiLink=document.getElementById("upiLink");
+    const qrBox=document.getElementById("upiQrCode");
+    const message=document.getElementById("upiMessage");
 
-    qrBox.innerHTML = "";
+    qrBox.innerHTML="";
 
-    document.getElementById("upiDisplay").textContent =
+    document.getElementById("upiDisplay").textContent=
         HOTEL_UPI_ID;
 
-    if (HOTEL_UPI_ID === "YOUR_UPI_ID") {
+    if(HOTEL_UPI_ID==="YOUR_UPI_ID"){
 
         upiLink.removeAttribute("href");
-        upiLink.textContent = "UPI ID not configured";
+        upiLink.textContent="UPI ID not configured";
 
-        message.textContent =
+        message.textContent=
             "Please configure the hotel's real UPI ID.";
 
         return;
     }
 
-    if (amount <= 0) {
+    if(amount<=0){
 
         upiLink.removeAttribute("href");
-        upiLink.textContent = "Add food first";
+        upiLink.textContent="Add food first";
 
-        message.textContent =
+        message.textContent=
             "Add food to generate payment QR.";
 
         return;
     }
 
-    if (typeof QRCode === "undefined") {
+    if(typeof QRCode==="undefined"){
 
-        message.textContent =
+        message.textContent=
             "QR Code library could not load. Please refresh.";
 
         return;
     }
 
-    const upiParams = new URLSearchParams({
-        pa: HOTEL_UPI_ID,
-        pn: HOTEL_NAME,
-        am: amount.toFixed(2),
-        cu: "INR",
-        tn: "GrandVista Food Order"
+    const upiParams=new URLSearchParams({
+        pa:HOTEL_UPI_ID,
+        pn:HOTEL_NAME,
+        am:amount.toFixed(2),
+        cu:"INR",
+        tn:"GrandVista Food Order"
     });
 
-    const paymentURL = "upi://pay?" + upiParams.toString();
+    const paymentURL="upi://pay?"+upiParams.toString();
 
-    upiLink.href = paymentURL;
-    upiLink.textContent = "Open UPI App";
+    upiLink.href=paymentURL;
+    upiLink.textContent="Open UPI App";
 
-    message.textContent =
+    message.textContent=
         "Scan this QR Code using Google Pay, PhonePe or Paytm.";
 
-    new QRCode(qrBox, {
-        text: paymentURL,
-        width: 200,
-        height: 200,
-        correctLevel: QRCode.CorrectLevel.H
+    new QRCode(qrBox,{
+        text:paymentURL,
+        width:200,
+        height:200,
+        correctLevel:QRCode.CorrectLevel.H
     });
 }
 
 // PLACE ORDER
 
-async function placeOrder() {
+async function placeOrder(){
 
-    if (!table) {
+    if(!table){
         alert("Please scan a valid table QR code.");
         return;
     }
 
-    if (!cart.length) {
+    if(!cart.length){
         alert("Please add food to your cart.");
         return;
     }
 
-    const paymentMethod = document.querySelector(
+    const paymentMethod=document.querySelector(
         'input[name="payment"]:checked'
     ).value;
 
-    if (paymentMethod === "UPI" &&
-        HOTEL_UPI_ID === "YOUR_UPI_ID") {
-
+    if(paymentMethod==="UPI"&&HOTEL_UPI_ID==="YOUR_UPI_ID"){
         alert("Hotel UPI ID is not configured yet. Please select Cash.");
         return;
     }
 
-    const orderButton = document.getElementById("orderButton");
+    const orderButton=document.getElementById("orderButton");
 
-    orderButton.disabled = true;
-    orderButton.textContent = "PLACING ORDER...";
+    orderButton.disabled=true;
+    orderButton.textContent="PLACING ORDER...";
 
-    const orderedItems = cart.map(item => ({
-        name: item.name,
-        price: Number(item.price),
-        quantity: Number(item.quantity)
+    const orderedItems=cart.map(item=>({
+        name:item.name,
+        price:Number(item.price),
+        quantity:Number(item.quantity)
     }));
 
-    const orderTotal = getTotal();
+    const orderTotal=getTotal();
 
-    try {
+    try{
 
-        const response = await fetch("/api/orders", {
+        const response=await fetch("/api/orders",{
 
-            method: "POST",
+            method:"POST",
 
-            headers: {
-                "Content-Type": "application/json"
+            headers:{
+                "Content-Type":"application/json"
             },
 
-            body: JSON.stringify({
+            body:JSON.stringify({
 
-                table_number: table,
+                table_number:table,
+                customer_name:"Guest",
+                payment_method:paymentMethod,
 
-                customer_name: "Guest",
-
-                payment_method: paymentMethod,
-
-                items: cart.map(item => ({
-                    menu_item_id: item.id,
-                    quantity: item.quantity
+                items:cart.map(item=>({
+                    menu_item_id:item.id,
+                    quantity:item.quantity
                 }))
 
             })
 
         });
 
-        const result = await response.json();
+        const result=await response.json();
 
-        if (!response.ok) {
-            throw new Error(result.error || "Order failed");
+        if(!response.ok){
+            throw new Error(result.error||"Order failed");
         }
 
-        const savedOrder = result.order || result;
+        const savedOrder=result.order||result;
 
-        const orderId =
-            savedOrder.id ||
-            savedOrder.order_id;
+        const orderId=savedOrder.id??savedOrder.order_id;
 
-        const amount = Number(
-            savedOrder.total_amount ??
-            savedOrder.total ??
-            orderTotal
+        if(!orderId){
+            throw new Error("Order was placed, but its ID was not returned. Please contact hotel staff before placing another order.");
+        }
+
+        const amount=Number(
+            savedOrder.total_amount??savedOrder.total??orderTotal
         );
 
-        currentBill = {
-            order_id: orderId,
-            table_number: table,
-            customer_name: "Guest",
-            created_at: new Date().toISOString(),
-            items: orderedItems,
-            total_amount: amount,
-            payment_method: paymentMethod,
-            payment_status: savedOrder.payment_status || "Pending",
-            status: savedOrder.status || "Received"
+        currentBill={
+            order_id:orderId,
+            table_number:table,
+            customer_name:"Guest",
+            created_at:savedOrder.created_at||new Date().toISOString(),
+            items:orderedItems,
+            total_amount:amount,
+            payment_method:paymentMethod,
+            payment_status:savedOrder.payment_status||"Pending",
+            status:savedOrder.status||"Received"
         };
 
-        cart = [];
+        cart=[];
         updateCart();
 
+        feedbackRatings={food:0,service:0,overall:0};
+        feedbackSubmitted=false;
+
+        document.getElementById("feedbackReview").value="";
+        document.getElementById("feedbackMessage").textContent="";
+        document.getElementById("feedbackSection").style.display="block";
+        document.getElementById("feedbackSubmit").disabled=false;
+        document.getElementById("feedbackSubmit").textContent="SUBMIT FEEDBACK";
+
+        renderStars();
         showBill(currentBill);
 
-    } catch (error) {
+        document.getElementById("feedbackSection")
+            .scrollIntoView({behavior:"smooth",block:"start"});
 
-        console.error("Order Error:", error);
+    }catch(error){
 
-        alert("Could not place order: " + error.message);
+        console.error("Order Error:",error);
+        alert("Order Error: "+error.message);
 
-    } finally {
+    }finally{
 
-        orderButton.disabled = false;
-        orderButton.textContent = "PLACE ORDER";
-
+        orderButton.disabled=false;
+        orderButton.textContent="PLACE ORDER";
     }
 }
 
 // SHOW BILL
 
-function showBill(order) {
+function showBill(order){
 
-    const details = document.getElementById("billDetails");
+    const details=document.getElementById("billDetails");
 
-    const date = new Date(order.created_at);
+    const date=new Date(order.created_at);
 
-    const formattedDate = isNaN(date.getTime())
-        ? "Not available"
-        : date.toLocaleString("en-IN");
+    const formattedDate=isNaN(date.getTime())
+        ?"Not available"
+        :date.toLocaleString("en-IN");
 
-    const items = Array.isArray(order.items)
-        ? order.items
-        : [];
+    const items=Array.isArray(order.items)?order.items:[];
 
-    details.innerHTML = `
+    details.innerHTML=`
 
         <div class="bill-details">
 
             <p><strong>Bill / Order ID:</strong> #${escapeHTML(order.order_id)}</p>
-
             <p><strong>Table:</strong> ${escapeHTML(order.table_number)}</p>
-
             <p><strong>Customer:</strong> ${escapeHTML(order.customer_name)}</p>
-
             <p><strong>Date:</strong> ${escapeHTML(formattedDate)}</p>
-
             <p><strong>Order Status:</strong> ${escapeHTML(order.status)}</p>
-
             <p><strong>Payment Method:</strong> ${escapeHTML(order.payment_method)}</p>
-
             <p><strong>Payment Status:</strong> ${escapeHTML(order.payment_status)}</p>
 
         </div>
@@ -1106,13 +1216,13 @@ function showBill(order) {
 
             <tbody>
 
-                ${items.map(item => `
+                ${items.map(item=>`
 
                     <tr>
                         <td>${escapeHTML(item.name)}</td>
                         <td>${Number(item.quantity)}</td>
                         <td>₹${Number(item.price).toFixed(2)}</td>
-                        <td>₹${(Number(item.price) * Number(item.quantity)).toFixed(2)}</td>
+                        <td>₹${(Number(item.price)*Number(item.quantity)).toFixed(2)}</td>
                     </tr>
 
                 `).join("")}
@@ -1127,93 +1237,56 @@ function showBill(order) {
 
     `;
 
-    document.getElementById("billModal").style.display = "flex";
+    document.getElementById("billModal").style.display="flex";
 }
 
 // CLOSE BILL
 
-function closeBill() {
-
-    document.getElementById("billModal").style.display = "none";
-
+function closeBill(){
+    document.getElementById("billModal").style.display="none";
 }
 
 // PRINT BILL
 
-function printBill() {
-
-    if (!currentBill) return;
-
+function printBill(){
+    if(!currentBill)return;
     window.print();
-
 }
 
 // DOWNLOAD BILL
 
-function downloadBill() {
+function downloadBill(){
 
-    if (!currentBill) return;
+    if(!currentBill)return;
 
-    const order = currentBill;
+    const order=currentBill;
 
-    const date = new Date(order.created_at).toLocaleString("en-IN");
+    const date=new Date(order.created_at).toLocaleString("en-IN");
 
-    const rows = order.items.map(item => `
+    const rows=order.items.map(item=>`
         <tr>
             <td>${escapeHTML(item.name)}</td>
             <td>${Number(item.quantity)}</td>
             <td>₹${Number(item.price).toFixed(2)}</td>
-            <td>₹${(Number(item.price) * Number(item.quantity)).toFixed(2)}</td>
+            <td>₹${(Number(item.price)*Number(item.quantity)).toFixed(2)}</td>
         </tr>
     `).join("");
 
-    const billHTML = `<!DOCTYPE html>
+    const billHTML=`<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>GrandVista Bill #${escapeHTML(order.order_id)}</title>
 <style>
-body {
-    font-family: Arial, sans-serif;
-    padding: 30px;
-    color: #25231f;
-}
-h1 {
-    text-align: center;
-    color: #9b783c;
-    letter-spacing: 3px;
-}
-.subtitle {
-    text-align: center;
-    margin-bottom: 25px;
-}
-.details p {
-    margin: 10px 0;
-}
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 25px;
-}
-th, td {
-    padding: 12px 8px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-}
-th {
-    background: #f5f0e6;
-}
-.total {
-    text-align: right;
-    margin-top: 25px;
-    font-size: 22px;
-    font-weight: bold;
-    color: #9b783c;
-}
-.footer {
-    text-align: center;
-    margin-top: 40px;
-}
+body{font-family:Arial,sans-serif;padding:30px;color:#25231f}
+h1{text-align:center;color:#9b783c;letter-spacing:3px}
+.subtitle{text-align:center;margin-bottom:25px}
+.details p{margin:10px 0}
+table{width:100%;border-collapse:collapse;margin-top:25px}
+th,td{padding:12px 8px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#f5f0e6}
+.total{text-align:right;margin-top:25px;font-size:22px;font-weight:bold;color:#9b783c}
+.footer{text-align:center;margin-top:40px}
 </style>
 </head>
 <body>
@@ -1222,60 +1295,189 @@ th {
 <p class="subtitle">Restaurant Order Bill</p>
 
 <div class="details">
-    <p><strong>Order ID:</strong> #${escapeHTML(order.order_id)}</p>
-    <p><strong>Table:</strong> ${escapeHTML(order.table_number)}</p>
-    <p><strong>Customer:</strong> ${escapeHTML(order.customer_name)}</p>
-    <p><strong>Date:</strong> ${escapeHTML(date)}</p>
-    <p><strong>Payment Method:</strong> ${escapeHTML(order.payment_method)}</p>
-    <p><strong>Payment Status:</strong> ${escapeHTML(order.payment_status)}</p>
+<p><strong>Order ID:</strong> #${escapeHTML(order.order_id)}</p>
+<p><strong>Table:</strong> ${escapeHTML(order.table_number)}</p>
+<p><strong>Customer:</strong> ${escapeHTML(order.customer_name)}</p>
+<p><strong>Date:</strong> ${escapeHTML(date)}</p>
+<p><strong>Payment Method:</strong> ${escapeHTML(order.payment_method)}</p>
+<p><strong>Payment Status:</strong> ${escapeHTML(order.payment_status)}</p>
 </div>
 
 <table>
 <thead>
 <tr>
-    <th>Item</th>
-    <th>Qty</th>
-    <th>Price</th>
-    <th>Total</th>
+<th>Item</th><th>Qty</th><th>Price</th><th>Total</th>
 </tr>
 </thead>
-<tbody>
-${rows}
-</tbody>
+<tbody>${rows}</tbody>
 </table>
 
 <div class="total">
-    Grand Total: ₹${Number(order.total_amount).toFixed(2)}
+Grand Total: ₹${Number(order.total_amount).toFixed(2)}
 </div>
 
 <div class="footer">
-    <p>Thank you for choosing GrandVista!</p>
+<p>Thank you for choosing GrandVista!</p>
 </div>
 
 </body>
 </html>`;
 
-    const blob = new Blob([billHTML], {
-        type: "text/html;charset=utf-8"
+    const blob=new Blob([billHTML],{
+        type:"text/html;charset=utf-8"
     });
 
-    const url = URL.createObjectURL(blob);
+    const url=URL.createObjectURL(blob);
 
-    const link = document.createElement("a");
+    const link=document.createElement("a");
 
-    link.href = url;
-    link.download = `GrandVista-Bill-${order.order_id || "Order"}.html`;
+    link.href=url;
+    link.download=`GrandVista-Bill-${order.order_id||"Order"}.html`;
 
     document.body.appendChild(link);
     link.click();
     link.remove();
 
     URL.revokeObjectURL(url);
+}
 
+// CUSTOMER FEEDBACK SYSTEM
+
+function renderStars(){
+
+    document.querySelectorAll(".stars").forEach(group=>{
+
+        const type=group.dataset.rating;
+
+        group.innerHTML=[1,2,3,4,5].map(number=>`
+
+            <button
+                type="button"
+                class="${number<=feedbackRatings[type]?"selected":""}"
+                aria-label="${number} stars"
+                onclick="setRating('${type}',${number})">
+                ★
+            </button>
+
+        `).join("");
+
+    });
+}
+
+function setRating(type,value){
+
+    if(feedbackSubmitted)return;
+
+    feedbackRatings[type]=value;
+
+    renderStars();
+}
+
+// SUBMIT FEEDBACK
+
+async function submitFeedback(){
+
+    if(!currentBill||!currentBill.order_id){
+        showFeedbackMessage(
+            "Order information not found.",
+            false
+        );
+        return;
+    }
+
+    if(feedbackSubmitted){
+        showFeedbackMessage(
+            "Feedback has already been submitted.",
+            false
+        );
+        return;
+    }
+
+    if(
+        !feedbackRatings.food||
+        !feedbackRatings.service||
+        !feedbackRatings.overall
+    ){
+        showFeedbackMessage(
+            "Please select all three ratings.",
+            false
+        );
+        return;
+    }
+
+    const button=document.getElementById("feedbackSubmit");
+
+    button.disabled=true;
+    button.textContent="SUBMITTING...";
+
+    try{
+
+        const response=await fetch("/api/feedback",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+
+                order_id:currentBill.order_id,
+                customer_name:currentBill.customer_name,
+
+                food_rating:feedbackRatings.food,
+                service_rating:feedbackRatings.service,
+                overall_rating:feedbackRatings.overall,
+
+                review:document.getElementById("feedbackReview").value.trim()
+
+            })
+
+        });
+
+        const result=await response.json();
+
+        if(!response.ok){
+            throw new Error(result.error||"Feedback submission failed.");
+        }
+
+        feedbackSubmitted=true;
+
+        button.textContent="FEEDBACK SUBMITTED";
+
+        showFeedbackMessage(
+            "Thank you! Your feedback has been submitted successfully.",
+            true
+        );
+
+        renderStars();
+
+    }catch(error){
+
+        console.error("Feedback Error:",error);
+
+        button.disabled=false;
+        button.textContent="SUBMIT FEEDBACK";
+
+        showFeedbackMessage(error.message,false);
+
+    }
+}
+
+function showFeedbackMessage(message,success){
+
+    const element=document.getElementById("feedbackMessage");
+
+    element.textContent=message;
+
+    element.className=success
+        ?"feedback-success"
+        :"feedback-error";
 }
 
 // INITIALIZE
 
+renderStars();
 loadMenu();
 
 </script>
