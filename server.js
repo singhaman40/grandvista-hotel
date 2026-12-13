@@ -28,7 +28,7 @@ app.use(cors());
 app.use(express.json());
 
 // Frontend
-app.use(express.static(path.join(__dirname, "frontend")));
+app.use(express.static(path.join(__dirname)));
 
 // QR Code Images
 app.use("/qrcodes", express.static(path.join(__dirname, "qrcodes")));
