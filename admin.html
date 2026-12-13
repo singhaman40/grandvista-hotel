@@ -439,9 +439,9 @@ async function loadDashboard() {
 
         document.getElementById("totalOrders").textContent = orders.length;
 
-        const revenue = orders.reduce(
-            (sum, order) => sum + Number(order.total_amount || 0), 0
-        );
+   const revenue = orders.reduce(
+    (sum, order) => sum + Number(order.total || 0), 0
+);
 
         document.getElementById("totalRevenue").textContent =
             "₹" + revenue.toLocaleString("en-IN");
