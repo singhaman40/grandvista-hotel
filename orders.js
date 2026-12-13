@@ -12,34 +12,49 @@ router.post("/", async (req, res) => {
         });
     }
 
-    const client = await db.connect();
+    let client;
 
     try {
+        client = await db.connect();
+
         await client.query("BEGIN");
 
+        // Validate restaurant table
+        const cleanTableNumber = String(table_number).trim();
+
         const table = await client.query(
-            "SELECT id FROM restaurant_tables WHERE table_number = $1",
-            [table_number]
+            `SELECT id
+             FROM restaurant_tables
+             WHERE UPPER(TRIM(table_number)) = UPPER($1)
+             AND is_active = TRUE`,
+            [cleanTableNumber]
         );
 
         if (table.rows.length === 0) {
-            throw new Error("Invalid table number");
+            throw new Error("Invalid table number: " + cleanTableNumber);
         }
 
         let total = 0;
         const orderItems = [];
 
+        // Validate menu items
         for (const item of items) {
             const quantity = Number(item.quantity);
+            const menuItemId = Number(item.menu_item_id);
 
-            if (!Number.isInteger(quantity) || quantity <= 0) {
-                throw new Error("Invalid item quantity");
+            if (
+                !Number.isInteger(quantity) ||
+                quantity <= 0 ||
+                !Number.isInteger(menuItemId)
+            ) {
+                throw new Error("Invalid item or quantity");
             }
 
             const menu = await client.query(
-                `SELECT id, price FROM menu_items
-                 WHERE id = $1 AND is_available = true`,
-                [item.menu_item_id]
+                `SELECT id, price
+                 FROM menu_items
+                 WHERE id = $1 AND is_available = TRUE`,
+                [menuItemId]
             );
 
             if (menu.rows.length === 0) {
@@ -47,6 +62,7 @@ router.post("/", async (req, res) => {
             }
 
             const price = Number(menu.rows[0].price);
+
             total += price * quantity;
 
             orderItems.push({
@@ -56,20 +72,27 @@ router.post("/", async (req, res) => {
             });
         }
 
+        // Create order
         const order = await client.query(
             `INSERT INTO orders
-             (table_id, customer_name, total_amount, status)
-             VALUES ($1, $2, $3, 'Pending')
+             (table_id, total, status)
+             VALUES ($1, $2, 'Received')
              RETURNING *`,
-            [table.rows[0].id, customer_name || "Guest", total]
+            [table.rows[0].id, total]
         );
 
+        // Save order items
         for (const item of orderItems) {
             await client.query(
                 `INSERT INTO order_items
-                 (order_id, menu_item_id, quantity, item_price)
+                 (order_id, menu_item_id, quantity, price)
                  VALUES ($1, $2, $3, $4)`,
-                [order.rows[0].id, item.id, item.quantity, item.price]
+                [
+                    order.rows[0].id,
+                    item.id,
+                    item.quantity,
+                    item.price
+                ]
             );
         }
 
@@ -81,11 +104,20 @@ router.post("/", async (req, res) => {
         });
 
     } catch (error) {
-        await client.query("ROLLBACK");
-        res.status(400).json({ error: error.message });
+        if (client) {
+            await client.query("ROLLBACK");
+        }
+
+        console.error("Order Error:", error);
+
+        res.status(400).json({
+            error: error.message
+        });
 
     } finally {
-        client.release();
+        if (client) {
+            client.release();
+        }
     }
 });
 
