@@ -72,6 +72,11 @@ button {
     cursor: pointer;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -208,7 +213,7 @@ button {
 
 <script>
 
-const API_URL = "http://localhost:5000";
+const API_URL = "";
 
 async function loadOrders() {
 
@@ -227,11 +232,11 @@ async function loadOrders() {
         const orders = await response.json();
 
         const ready = orders.filter(
-            o => o.status === "Ready"
+            o => String(o.status).trim().toLowerCase() === "ready"
         );
 
         const served = orders.filter(
-            o => o.status === "Served"
+            o => String(o.status).trim().toLowerCase() === "served"
         );
 
         document.getElementById("readyCount").textContent =
@@ -257,7 +262,7 @@ async function loadOrders() {
             <div class="order">
 
                 <div class="order-top">
-                    <h3>Order #${order.order_id}</h3>
+                    <h3>Order #${Number(order.order_id)}</h3>
                     <span class="status">Ready</span>
                 </div>
 
@@ -271,7 +276,7 @@ async function loadOrders() {
 
                 <div class="items">
 
-                    ${order.items.map(item => `
+                    ${(order.items || []).map(item => `
 
                         <p>
                             <span>
@@ -294,7 +299,7 @@ async function loadOrders() {
                     Total: ₹${Number(order.total_amount).toFixed(2)}
                 </p>
 
-                <button onclick="markServed(${order.order_id})">
+                <button onclick="markServed(${Number(order.order_id)}, this)">
                     Mark as Served
                 </button>
 
@@ -304,16 +309,22 @@ async function loadOrders() {
 
     } catch (error) {
 
+        console.error("Waiter Dashboard Error:", error);
+
         container.innerHTML = `
             <div class="empty">
                 ${escapeHTML(error.message)}
+                <p>Please refresh the page.</p>
             </div>
         `;
 
     }
 }
 
-async function markServed(id) {
+async function markServed(id, button) {
+
+    button.disabled = true;
+    button.textContent = "Updating...";
 
     try {
 
@@ -341,6 +352,8 @@ async function markServed(id) {
     } catch (error) {
 
         alert(error.message);
+        button.disabled = false;
+        button.textContent = "Mark as Served";
 
     }
 }
