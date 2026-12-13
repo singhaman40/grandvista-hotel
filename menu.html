@@ -246,21 +246,47 @@ nav a {
     display: none;
     background: #fff;
     color: #25231f;
-    padding: 15px;
+    padding: 18px;
     border-radius: 5px;
     margin-top: 12px;
+    text-align: center;
 }
 
-#upiBox a {
-    display: inline-block;
+#upiBox h3 {
+    color: #765522;
+    margin-bottom: 12px;
+}
+
+#upiBox p {
     margin-top: 10px;
+    font-size: 13px;
+}
+
+#upiLink {
+    display: inline-block;
+    margin-top: 15px;
     color: #755522;
     font-weight: bold;
 }
 
-#upiBox p {
-    margin-top: 8px;
-    font-size: 13px;
+#upiQrCode {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+    min-height: 10px;
+}
+
+#upiQrCode img {
+    padding: 10px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+#upiMessage {
+    color: #9b783c;
+    font-weight: bold;
+    text-align: center;
 }
 
 footer {
@@ -278,7 +304,7 @@ footer {
     grid-column: 1/-1;
 }
 
-/* BILL MODAL */
+/* BILL */
 
 .bill-modal {
     display: none;
@@ -535,32 +561,39 @@ footer {
             <h3>Select Payment Method</h3>
 
             <label class="payment-option">
-                <input
-                    type="radio"
-                    name="payment"
-                    value="Cash"
-                    checked
-                    onchange="selectPayment()">
+                <input type="radio" name="payment"
+                    value="Cash" checked onchange="selectPayment()">
                 Cash at Hotel Counter
             </label>
 
             <label class="payment-option">
-                <input
-                    type="radio"
-                    name="payment"
-                    value="UPI"
-                    onchange="selectPayment()">
+                <input type="radio" name="payment"
+                    value="UPI" onchange="selectPayment()">
                 UPI Payment
             </label>
 
             <div id="upiBox">
-                <strong>Pay using UPI</strong>
+
+                <h3>Pay Using UPI</h3>
+
                 <p id="upiAmount">Amount: ₹0.00</p>
-                <p>UPI ID: YOUR_UPI_ID</p>
-                <p>UPI payment will be verified by hotel staff.</p>
+
+                <p>UPI ID:
+                    <strong id="upiDisplay">YOUR_UPI_ID</strong>
+                </p>
+
+                <div id="upiQrCode"></div>
+
+                <p id="upiMessage">
+                    Hotel UPI ID configure hone ke baad QR Code show hoga.
+                </p>
+
                 <a id="upiLink" href="#" target="_blank">
                     Open UPI App
                 </a>
+
+                <p>Payment confirmation hotel staff verify karega.</p>
+
             </div>
 
             <p class="payment-note">
@@ -599,6 +632,7 @@ footer {
         </div>
 
         <div class="bill-actions">
+
             <button class="print-btn" onclick="printBill()">
                 PRINT BILL
             </button>
@@ -610,6 +644,7 @@ footer {
             <button class="close-btn" onclick="closeBill()">
                 CLOSE
             </button>
+
         </div>
 
     </div>
@@ -622,6 +657,8 @@ footer {
     <p style="margin-top:12px">© 2026 GrandVista Hotel</p>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <script>
 
 const params = new URLSearchParams(location.search);
@@ -633,12 +670,11 @@ document.getElementById("tableNumber").textContent =
 let foods = [];
 let cart = [];
 let selectedCategory = "All";
+let currentBill = null;
 
-// Replace this with your real hotel UPI ID later
+// IMPORTANT: Replace with hotel's real UPI ID
 const HOTEL_UPI_ID = "YOUR_UPI_ID";
 const HOTEL_NAME = "GrandVista Hotel";
-
-let currentBill = null;
 
 function getTotal() {
     return cart.reduce(
@@ -654,6 +690,7 @@ async function loadMenu() {
     const grid = document.getElementById("menuGrid");
 
     try {
+
         const response = await fetch("/api/menu");
 
         if (!response.ok) {
@@ -672,10 +709,12 @@ async function loadMenu() {
         showCategory("All");
 
     } catch (error) {
+
         console.error(error);
 
         grid.innerHTML =
             '<p class="message">Menu could not load. Please refresh.</p>';
+
     }
 }
 
@@ -835,17 +874,48 @@ function selectPayment() {
     updateUPILink();
 }
 
-// UPI PAYMENT LINK
+// UPI QR AND PAYMENT LINK
 
 function updateUPILink() {
 
     const amount = getTotal();
 
     const upiLink = document.getElementById("upiLink");
+    const qrBox = document.getElementById("upiQrCode");
+    const message = document.getElementById("upiMessage");
+
+    qrBox.innerHTML = "";
+
+    document.getElementById("upiDisplay").textContent =
+        HOTEL_UPI_ID;
 
     if (HOTEL_UPI_ID === "YOUR_UPI_ID") {
+
         upiLink.removeAttribute("href");
-        upiLink.textContent = "UPI ID not configured yet";
+        upiLink.textContent = "UPI ID not configured";
+
+        message.textContent =
+            "Please configure the hotel's real UPI ID.";
+
+        return;
+    }
+
+    if (amount <= 0) {
+
+        upiLink.removeAttribute("href");
+        upiLink.textContent = "Add food first";
+
+        message.textContent =
+            "Add food to generate payment QR.";
+
+        return;
+    }
+
+    if (typeof QRCode === "undefined") {
+
+        message.textContent =
+            "QR Code library could not load. Please refresh.";
+
         return;
     }
 
@@ -857,8 +927,20 @@ function updateUPILink() {
         tn: "GrandVista Food Order"
     });
 
-    upiLink.href = "upi://pay?" + upiParams.toString();
+    const paymentURL = "upi://pay?" + upiParams.toString();
+
+    upiLink.href = paymentURL;
     upiLink.textContent = "Open UPI App";
+
+    message.textContent =
+        "Scan this QR Code using Google Pay, PhonePe or Paytm.";
+
+    new QRCode(qrBox, {
+        text: paymentURL,
+        width: 200,
+        height: 200,
+        correctLevel: QRCode.CorrectLevel.H
+    });
 }
 
 // PLACE ORDER
@@ -881,6 +963,7 @@ async function placeOrder() {
 
     if (paymentMethod === "UPI" &&
         HOTEL_UPI_ID === "YOUR_UPI_ID") {
+
         alert("Hotel UPI ID is not configured yet. Please select Cash.");
         return;
     }
@@ -890,7 +973,6 @@ async function placeOrder() {
     orderButton.disabled = true;
     orderButton.textContent = "PLACING ORDER...";
 
-    // Save cart details before clearing it
     const orderedItems = cart.map(item => ({
         name: item.name,
         price: Number(item.price),
@@ -944,7 +1026,6 @@ async function placeOrder() {
             orderTotal
         );
 
-        // Prepare customer bill
         currentBill = {
             order_id: orderId,
             table_number: table,
@@ -957,11 +1038,9 @@ async function placeOrder() {
             status: savedOrder.status || "Received"
         };
 
-        // Clear cart
         cart = [];
         updateCart();
 
-        // Show bill automatically
         showBill(currentBill);
 
     } catch (error) {
@@ -978,7 +1057,7 @@ async function placeOrder() {
     }
 }
 
-// SHOW CUSTOMER BILL
+// SHOW BILL
 
 function showBill(order) {
 
