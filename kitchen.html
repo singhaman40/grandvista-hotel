@@ -4,268 +4,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>GrandVista | Kitchen Dashboard</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f1;
-    color: #24231f;
-}
-
-header {
-    background: #171713;
-    color: white;
-    padding: 22px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    color: #d8b878;
-    font-family: Georgia, serif;
-    font-size: 25px;
-    letter-spacing: 2px;
-}
-
-header span {
-    color: #d8b878;
-    font-size: 13px;
-}
-
-.container {
-    max-width: 1250px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-
-.heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    gap: 15px;
-}
-
-.heading h1 {
-    font-family: Georgia, serif;
-    font-size: 32px;
-}
-
-.heading p {
-    color: #777;
-    margin-top: 7px;
-}
-
-.refresh {
-    padding: 12px 18px;
-    border: none;
-    background: #25231f;
-    color: #e4c78e;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 30px;
-}
-
-.stat {
-    background: white;
-    padding: 22px;
-    border-radius: 8px;
-    border: 1px solid #eee;
-}
-
-.stat h2 {
-    color: #a27a39;
-    font-size: 28px;
-    margin-top: 10px;
-}
-
-.orders {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.order {
-    background: white;
-    border-radius: 9px;
-    padding: 22px;
-    border: 1px solid #e9e5dc;
-    box-shadow: 0 3px 12px #00000008;
-}
-
-.order-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-}
-
-.order h3 {
-    font-family: Georgia, serif;
-    font-size: 21px;
-}
-
-.status {
-    padding: 7px 12px;
-    border-radius: 20px;
-    background: #f4e8c9;
-    color: #89652c;
-    font-size: 12px;
-}
-
-.order-info {
-    color: #777;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.items {
-    margin: 17px 0;
-    border-top: 1px solid #eee;
-    border-bottom: 1px solid #eee;
-    padding: 15px 0;
-}
-
-.items p {
-    margin: 9px 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.total {
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.actions button {
-    border: none;
-    padding: 11px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    background: #25231f;
-    color: #e4c78e;
-}
-
-.actions button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.empty {
-    background: white;
-    padding: 40px;
-    text-align: center;
-    color: #777;
-    border-radius: 8px;
-    grid-column: 1 / -1;
-}
-
-.last-update {
-    color: #777;
-    font-size: 12px;
-    margin-top: 15px;
-}
-
-@media(max-width:700px) {
-    .orders {
-        grid-template-columns: 1fr;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
-    }
-
-    .heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f4f1;color:#24231f}
+header{background:#171713;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#d8b878;font-family:Georgia,serif;font-size:25px;letter-spacing:2px}
+header span{color:#d8b878;font-size:13px}
+.container{max-width:1250px;margin:35px auto;padding:0 20px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
+.heading h1{font-family:Georgia,serif;font-size:32px}
+.heading p{color:#777;margin-top:7px}
+.refresh{padding:12px 18px;border:none;background:#25231f;color:#e4c78e;cursor:pointer;border-radius:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:30px}
+.stat{background:white;padding:22px;border-radius:8px;border:1px solid #eee}
+.stat h2{color:#a27a39;font-size:28px;margin-top:10px}
+.orders{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.order{background:white;border-radius:9px;padding:22px;border:1px solid #e9e5dc;box-shadow:0 3px 12px #00000008}
+.order-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.order h3{font-family:Georgia,serif;font-size:21px}
+.status{padding:7px 12px;border-radius:20px;background:#f4e8c9;color:#89652c;font-size:12px}
+.order-info{color:#777;font-size:13px;line-height:1.8}
+.items{margin:17px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:15px 0}
+.items p{margin:9px 0;display:flex;justify-content:space-between;gap:10px}
+.total{font-weight:bold;margin-bottom:15px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{border:none;padding:11px 15px;border-radius:5px;cursor:pointer;background:#25231f;color:#e4c78e}
+.empty{background:white;padding:40px;text-align:center;color:#777;border-radius:8px;grid-column:1/-1}
+.last-update{color:#777;font-size:12px;margin-top:15px}
+@media(max-width:700px){.orders,.stats{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 
 <body>
-
 <header>
     <div class="logo">GRANDVISTA</div>
     <span>KITCHEN MANAGEMENT</span>
 </header>
 
 <main class="container">
-
     <div class="heading">
         <div>
             <h1>Kitchen Dashboard</h1>
             <p>Manage incoming restaurant orders</p>
-            <div class="last-update" id="lastUpdate">
-                Connecting to server...
-            </div>
+            <div class="last-update" id="lastUpdate">Connecting...</div>
         </div>
-
-        <button class="refresh" onclick="loadOrders()">
-            ↻ Refresh Orders
-        </button>
+        <button class="refresh" onclick="loadOrders()">↻ Refresh Orders</button>
     </div>
 
     <section class="stats">
-
-        <div class="stat">
-            Pending Orders
-            <h2 id="pendingCount">0</h2>
-        </div>
-
-        <div class="stat">
-            Preparing
-            <h2 id="preparingCount">0</h2>
-        </div>
-
-        <div class="stat">
-            Ready
-            <h2 id="readyCount">0</h2>
-        </div>
-
+        <div class="stat">Pending Orders<h2 id="pendingCount">0</h2></div>
+        <div class="stat">Preparing<h2 id="preparingCount">0</h2></div>
+        <div class="stat">Ready<h2 id="readyCount">0</h2></div>
     </section>
 
     <section class="orders" id="orders">
         <div class="empty">Loading orders...</div>
     </section>
-
 </main>
 
 <script>
-
-const API_URL = "http://localhost:5000";
+const API_URL = "";
 
 async function loadOrders() {
-
     const container = document.getElementById("orders");
 
     try {
-
-        const response = await fetch(
-            `${API_URL}/api/kitchen/orders`
-        );
+        const response = await fetch(`${API_URL}/api/kitchen/orders`);
 
         if (!response.ok) {
             throw new Error("API Error: " + response.status);
@@ -274,7 +80,7 @@ async function loadOrders() {
         const orders = await response.json();
 
         document.getElementById("pendingCount").textContent =
-            orders.filter(o => o.status === "Pending").length;
+            orders.filter(o => ["Pending", "Received"].includes(o.status)).length;
 
         document.getElementById("preparingCount").textContent =
             orders.filter(o => o.status === "Preparing").length;
@@ -283,172 +89,93 @@ async function loadOrders() {
             orders.filter(o => o.status === "Ready").length;
 
         if (!orders.length) {
-
-            container.innerHTML =
-                '<div class="empty">No orders available.</div>';
-
+            container.innerHTML = '<div class="empty">No orders available.</div>';
             return;
         }
 
         container.innerHTML = orders.map(order => `
-
             <div class="order">
-
                 <div class="order-top">
-
                     <h3>Order #${order.order_id}</h3>
-
-                    <span class="status">
-                        ${escapeHTML(order.status)}
-                    </span>
-
+                    <span class="status">${escapeHTML(order.status)}</span>
                 </div>
 
                 <div class="order-info">
-
-                    Table:
-                    <strong>
-                        ${escapeHTML(order.table_number)}
-                    </strong>
-                    <br>
-
-                    Customer:
-                    ${escapeHTML(order.customer_name || "Guest")}
-                    <br>
-
-                    Time:
-                    ${new Date(order.created_at).toLocaleString()}
-
+                    Table: <strong>${escapeHTML(order.table_number)}</strong><br>
+                    Customer: ${escapeHTML(order.customer_name || "Guest")}<br>
+                    Time: ${new Date(order.created_at).toLocaleString()}
                 </div>
 
                 <div class="items">
-
-                    ${order.items.map(item => `
-
+                    ${(order.items || []).map(item => `
                         <p>
-                            <span>
-                                ${escapeHTML(item.name)}
-                                × ${Number(item.quantity)}
-                            </span>
-
-                            <span>
-                                ₹${(
-                                    Number(item.price) *
-                                    Number(item.quantity)
-                                ).toFixed(2)}
-                            </span>
+                            <span>${escapeHTML(item.name)} × ${Number(item.quantity)}</span>
+                            <span>₹${(Number(item.price) * Number(item.quantity)).toFixed(2)}</span>
                         </p>
-
                     `).join("")}
-
                 </div>
 
-                <p class="total">
-                    Total: ₹${Number(order.total_amount).toFixed(2)}
-                </p>
+                <p class="total">Total: ₹${Number(order.total_amount).toFixed(2)}</p>
 
                 <div class="actions">
-
-                    ${order.status === "Pending" ? `
-                        <button onclick="updateStatus(${order.order_id}, 'Preparing')">
-                            Start Preparing
-                        </button>
+                    ${["Pending","Received"].includes(order.status) ? `
+                        <button onclick="updateStatus(${Number(order.order_id)},'Preparing')">Start Preparing</button>
                     ` : ""}
 
                     ${order.status === "Preparing" ? `
-                        <button onclick="updateStatus(${order.order_id}, 'Ready')">
-                            Mark Ready
-                        </button>
+                        <button onclick="updateStatus(${Number(order.order_id)},'Ready')">Mark Ready</button>
                     ` : ""}
 
                     ${order.status === "Ready" ? `
-                        <button onclick="updateStatus(${order.order_id}, 'Served')">
-                            Mark Served
-                        </button>
+                        <button onclick="updateStatus(${Number(order.order_id)},'Served')">Mark Served</button>
                     ` : ""}
-
                 </div>
-
             </div>
-
         `).join("");
 
         document.getElementById("lastUpdate").textContent =
             "Last updated: " + new Date().toLocaleTimeString();
 
     } catch (error) {
-
-        console.error("Kitchen Error:", error);
-
+        console.error(error);
         container.innerHTML = `
             <div class="empty">
                 <h3>Unable to Load Orders</h3>
                 <p>${escapeHTML(error.message)}</p>
-                <p>Please check that backend is running on port 5000.</p>
-            </div>
-        `;
-
-        document.getElementById("lastUpdate").textContent =
-            "Connection failed";
-
+            </div>`;
+        document.getElementById("lastUpdate").textContent = "Connection failed";
     }
 }
 
 async function updateStatus(id, status) {
-
     try {
-
         const response = await fetch(
             `${API_URL}/api/kitchen/orders/${id}/status`,
             {
-                method: "PATCH",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    status: status
-                })
+                method:"PATCH",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({status})
             }
         );
 
         const result = await response.json();
 
-        if (!response.ok) {
-            throw new Error(
-                result.error || "Status update failed"
-            );
-        }
+        if (!response.ok) throw new Error(result.error || "Update failed");
 
         await loadOrders();
-
-    } catch (error) {
-
+    } catch(error) {
         alert(error.message);
-
     }
 }
 
 function escapeHTML(value) {
-
     return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
     })[char]);
-
 }
 
-// Initial load
 loadOrders();
-
-// Auto refresh every 5 seconds
 setInterval(loadOrders, 5000);
-
 </script>
-
 </body>
 </html>
