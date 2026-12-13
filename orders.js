@@ -3,15 +3,30 @@ const express = require("express");
 const router = express.Router();
 const db = require("./db");
 
+// ======================================
 // PLACE NEW ORDER
+// ======================================
+
 router.post("/", async (req, res) => {
 
-    const { table_number, customer_name, items } = req.body;
+    const {
+        table_number,
+        customer_name,
+        items,
+        payment_method
+    } = req.body;
 
-    // Validate request
     if (!table_number || !Array.isArray(items) || items.length === 0) {
         return res.status(400).json({
             error: "Table number and order items are required"
+        });
+    }
+
+    const paymentMethod = payment_method || "Cash";
+
+    if (!["Cash", "UPI"].includes(paymentMethod)) {
+        return res.status(400).json({
+            error: "Invalid payment method"
         });
     }
 
@@ -20,10 +35,9 @@ router.post("/", async (req, res) => {
     try {
 
         client = await db.connect();
-
         await client.query("BEGIN");
 
-        // Find restaurant table
+        // FIND RESTAURANT TABLE
         const cleanTableNumber = String(table_number).trim();
 
         const table = await client.query(
@@ -38,9 +52,8 @@ router.post("/", async (req, res) => {
             throw new Error("Invalid table number: " + cleanTableNumber);
         }
 
-        // Calculate total amount
+        // CALCULATE TOTAL
         let total = 0;
-
         const orderItems = [];
 
         for (const item of items) {
@@ -56,7 +69,6 @@ router.post("/", async (req, res) => {
                 throw new Error("Invalid item or quantity");
             }
 
-            // Get menu item price
             const menu = await client.query(
                 `SELECT id, price
                  FROM menu_items
@@ -80,7 +92,7 @@ router.post("/", async (req, res) => {
             });
         }
 
-        // Create order and save amount in both columns
+        // CREATE ORDER
         const order = await client.query(
             `INSERT INTO orders
             (
@@ -88,18 +100,21 @@ router.post("/", async (req, res) => {
                 customer_name,
                 total,
                 total_amount,
-                status
+                status,
+                payment_method,
+                payment_status
             )
-            VALUES ($1, $2, $3, $3, 'Received')
+            VALUES ($1, $2, $3, $3, 'Received', $4, 'Pending')
             RETURNING *`,
             [
                 table.rows[0].id,
                 customer_name || "Guest",
-                total
+                total,
+                paymentMethod
             ]
         );
 
-        // Save all order items
+        // SAVE ORDER ITEMS
         for (const item of orderItems) {
 
             await client.query(
@@ -121,10 +136,8 @@ router.post("/", async (req, res) => {
             );
         }
 
-        // Confirm transaction
         await client.query("COMMIT");
 
-        // Send success response
         res.status(201).json({
             message: "Order placed successfully",
             order: order.rows[0]
@@ -152,5 +165,59 @@ router.post("/", async (req, res) => {
 
 });
 
-// Export router
+// ======================================
+// ADMIN: MARK PAYMENT AS PAID
+// ======================================
+
+router.patch("/:id/payment", async (req, res) => {
+
+    try {
+
+        const orderId = Number(req.params.id);
+        const { payment_status } = req.body;
+
+        if (!Number.isInteger(orderId) || orderId <= 0) {
+            return res.status(400).json({
+                error: "Invalid order ID"
+            });
+        }
+
+        if (payment_status !== "Paid") {
+            return res.status(400).json({
+                error: "Invalid payment status"
+            });
+        }
+
+        const result = await db.query(
+            `UPDATE orders
+             SET payment_status = 'Paid'
+             WHERE id = $1
+             RETURNING id, payment_method, payment_status, total_amount`,
+            [orderId]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                error: "Order not found"
+            });
+        }
+
+        res.json({
+            message: "Payment status updated successfully",
+            order: result.rows[0]
+        });
+
+    } catch (error) {
+
+        console.error("Payment Update Error:", error.message);
+
+        res.status(500).json({
+            error: error.message
+        });
+
+    }
+
+});
+
+// EXPORT ROUTER
 module.exports = router;
