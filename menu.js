@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 const db = require("./db");
@@ -9,7 +10,6 @@ const db = require("./db");
 
 router.get("/", async (req, res) => {
     try {
-
         const result = await db.query(`
             SELECT
                 id,
@@ -26,7 +26,6 @@ router.get("/", async (req, res) => {
         res.json(result.rows);
 
     } catch (error) {
-
         console.error("Menu GET Error:", error);
 
         res.status(500).json({
@@ -43,7 +42,6 @@ router.get("/", async (req, res) => {
 
 router.get("/available", async (req, res) => {
     try {
-
         const result = await db.query(`
             SELECT
                 id,
@@ -60,7 +58,6 @@ router.get("/available", async (req, res) => {
         res.json(result.rows);
 
     } catch (error) {
-
         console.error("Available Menu GET Error:", error);
 
         res.status(500).json({
@@ -77,7 +74,6 @@ router.get("/available", async (req, res) => {
 
 router.post("/", async (req, res) => {
     try {
-
         const {
             name,
             description,
@@ -134,7 +130,6 @@ router.post("/", async (req, res) => {
         });
 
     } catch (error) {
-
         console.error("Menu POST Error:", error);
 
         res.status(500).json({
@@ -151,7 +146,6 @@ router.post("/", async (req, res) => {
 
 router.put("/:id", async (req, res) => {
     try {
-
         const id = Number(req.params.id);
 
         if (!Number.isInteger(id) || id <= 0) {
@@ -222,7 +216,6 @@ router.put("/:id", async (req, res) => {
         });
 
     } catch (error) {
-
         console.error("Menu PUT Error:", error);
 
         res.status(500).json({
@@ -239,7 +232,6 @@ router.put("/:id", async (req, res) => {
 
 router.delete("/:id", async (req, res) => {
     try {
-
         const id = Number(req.params.id);
 
         if (!Number.isInteger(id) || id <= 0) {
@@ -266,7 +258,6 @@ router.delete("/:id", async (req, res) => {
         });
 
     } catch (error) {
-
         console.error("Menu DELETE Error:", error);
 
         res.status(500).json({
@@ -279,3 +270,5 @@ router.delete("/:id", async (req, res) => {
 // ==========================================
 // EXPORT ROUTER
 // ==========================================
+
+module.exports = router;
