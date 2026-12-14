@@ -27,6 +27,14 @@ const BASE_URL = (
 ).replace(/\/$/, "");
 
 // =====================================
+// CUSTOMER MENU URL
+// =====================================
+
+function getCustomerMenuURL(tableNumber) {
+    return `${BASE_URL}/admin.html?table=${encodeURIComponent(tableNumber)}&mode=customer`;
+}
+
+// =====================================
 // GENERATE TABLE QR CODE
 // =====================================
 
@@ -40,9 +48,7 @@ async function generateTableQR(table) {
     const fileName = `${safeName}.png`;
     const filePath = path.join(qrFolder, fileName);
 
-    // QR opens customer ordering mode
-    const menuURL =
-        `${BASE_URL}/admin.html?table=${encodeURIComponent(table.table_number)}`;
+    const menuURL = getCustomerMenuURL(table.table_number);
 
     await QRCode.toFile(filePath, menuURL, {
         width: 500,
@@ -135,9 +141,7 @@ router.get("/", async (req, res) => {
         res.json(tables);
 
     } catch (error) {
-
         handleError(res, error, "Tables GET");
-
     }
 });
 
@@ -175,9 +179,7 @@ router.get("/all", async (req, res) => {
         res.json(tables);
 
     } catch (error) {
-
         handleError(res, error, "Tables ALL GET");
-
     }
 });
 
@@ -201,11 +203,9 @@ router.post("/", async (req, res) => {
             !Number.isInteger(capacity) ||
             capacity <= 0
         ) {
-
             return res.status(400).json({
                 error: "Valid table number and capacity are required"
             });
-
         }
 
         const result = await db.query(`
@@ -219,24 +219,18 @@ router.post("/", async (req, res) => {
         ]);
 
         const table = result.rows[0];
-
         const qr_code = await generateTableQR(table);
 
         res.status(201).json({
-
             message: "Table and QR code created successfully",
-
             table: {
                 ...table,
                 qr_code
             }
-
         });
 
     } catch (error) {
-
         handleError(res, error, "Tables POST");
-
     }
 });
 
@@ -264,11 +258,9 @@ router.put("/:id", async (req, res) => {
             !Number.isInteger(capacity) ||
             capacity <= 0
         ) {
-
             return res.status(400).json({
                 error: "Valid table ID, number and capacity are required"
             });
-
         }
 
         const result = await db.query(`
@@ -286,32 +278,24 @@ router.put("/:id", async (req, res) => {
         ]);
 
         if (result.rowCount === 0) {
-
             return res.status(404).json({
                 error: "Active table not found"
             });
-
         }
 
         const table = result.rows[0];
-
         const qr_code = await generateTableQR(table);
 
         res.json({
-
             message: "Table updated successfully",
-
             table: {
                 ...table,
                 qr_code
             }
-
         });
 
     } catch (error) {
-
         handleError(res, error, "Tables PUT");
-
     }
 });
 
@@ -326,15 +310,10 @@ router.delete("/:id", async (req, res) => {
 
         const id = Number(req.params.id);
 
-        if (
-            !Number.isInteger(id) ||
-            id <= 0
-        ) {
-
+        if (!Number.isInteger(id) || id <= 0) {
             return res.status(400).json({
                 error: "Invalid table ID"
             });
-
         }
 
         const result = await db.query(`
@@ -346,11 +325,9 @@ router.delete("/:id", async (req, res) => {
         `, [id]);
 
         if (result.rowCount === 0) {
-
             return res.status(404).json({
                 error: "Active table not found"
             });
-
         }
 
         res.json({
@@ -358,9 +335,7 @@ router.delete("/:id", async (req, res) => {
         });
 
     } catch (error) {
-
         handleError(res, error, "Tables DELETE");
-
     }
 });
 
