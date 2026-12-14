@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -148,6 +149,30 @@ textarea{resize:vertical;min-height:85px}
 .status-ready{background:#dff5e5;color:#24723b}
 .status-served,.status-completed,.status-paid{background:#e2f2e6;color:#28753c}
 .status-cancelled{background:#ffe5e5;color:#a52d2d}
+
+/* PAYMENT STATUS BADGES */
+
+.payment-badge{
+display:inline-block;
+padding:6px 12px;
+border-radius:20px;
+font-size:11px;
+font-weight:bold;
+letter-spacing:.5px;
+margin-top:5px;
+}
+
+.payment-badge.paid{
+background:#dff5e5;
+color:#24723b;
+border:1px solid #b9e6c5;
+}
+
+.payment-badge.not-paid{
+background:#ffe5e5;
+color:#a52d2d;
+border:1px solid #f3c1c1;
+}
 
 .action-btn{
 border:0;background:var(--dark);color:var(--gold-light);
@@ -336,8 +361,6 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
 <small>Successfully paid orders</small>
 </div>
 
-<!-- CLICKABLE PENDING PAYMENTS CARD -->
-
 <div class="stat-card clickable-card" onclick="openPendingPayments()">
 <div class="stat-top"><p>Pending Payments</p><div class="stat-icon">◷</div></div>
 <h2 id="pendingPayments">0</h2>
@@ -425,8 +448,6 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
 
 <div class="panel">
 <div class="panel-heading"><h2>Current Restaurant Orders</h2><span id="activeOrderCount">0 orders</span></div>
-
-<!-- ORDER AND PAYMENT FILTERS -->
 
 <div class="history-filters">
 
@@ -798,6 +819,26 @@ function statusClass(status){
     return String(status||"unknown").toLowerCase().replace(/[^a-z0-9-]/g,"");
 }
 
+/* PAYMENT STATUS HELPERS */
+
+function paymentIsPaid(status){
+    return String(status||"").trim().toLowerCase()==="paid";
+}
+
+function paymentLabel(status){
+    return paymentIsPaid(status)?"PAID":"NOT PAID";
+}
+
+function paymentBadge(status){
+    const paid=paymentIsPaid(status);
+
+    return `
+        <span class="payment-badge ${paid?"paid":"not-paid"}">
+            ${paid?"PAID":"NOT PAID"}
+        </span>
+    `;
+}
+
 async function apiRequest(url,options={}){
     const response=await fetch(API_URL+url,{
         ...options,
@@ -914,7 +955,7 @@ async function loadDashboard(){
         const totalRevenue=todayOrders.reduce((s,o)=>s+orderAmount(o),0);
 
         const paidOrders=todayOrders.filter(o=>
-            String(o.payment_status||"").toLowerCase()==="paid"
+            paymentIsPaid(o.payment_status)
         );
 
         const paidRevenue=paidOrders.reduce((s,o)=>s+orderAmount(o),0);
@@ -924,9 +965,7 @@ async function loadDashboard(){
         document.getElementById("paidRevenue").textContent=formatMoney(paidRevenue);
 
         document.getElementById("pendingPayments").textContent=
-            todayOrders.filter(o=>
-                String(o.payment_status||"pending").toLowerCase()!=="paid"
-            ).length;
+            todayOrders.filter(o=>!paymentIsPaid(o.payment_status)).length;
 
         document.getElementById("pendingOrders").textContent=
             orders.filter(o=>["Pending","Received","Preparing","Ready"].includes(o.status)).length;
@@ -960,7 +999,7 @@ function renderAnalytics(){
     const revenue=orders.reduce((s,o)=>s+orderAmount(o),0);
 
     const paid=orders.filter(o=>
-        String(o.payment_status||"").toLowerCase()==="paid"
+        paymentIsPaid(o.payment_status)
     ).reduce((s,o)=>s+orderAmount(o),0);
 
     document.getElementById("analyticsRevenue").textContent=formatMoney(revenue);
@@ -1236,7 +1275,10 @@ function renderOrders(){
 
     const filtered=allOrders.filter(o=>{
 
-        const matchesToday=!showTodayOrdersOnly||
+        /* Payment filter shows matching orders from all dates. */
+        const matchesToday=
+            paymentStatus!=="All" ||
+            !showTodayOrdersOnly ||
             (o.created_at&&getIndiaDate(o.created_at)===today);
 
         const matchesSearch=
@@ -1276,8 +1318,6 @@ function renderOrders(){
                 </option>
             `).join("");
 
-        const payment=String(o.payment_status||"Pending");
-
         return `
         <tr>
             <td><strong>#${id}</strong></td>
@@ -1286,9 +1326,7 @@ function renderOrders(){
             <td><strong>${formatMoney(orderAmount(o))}</strong></td>
             <td>
                 ${escapeHTML(o.payment_method||"N/A")}<br>
-                <span class="status-badge status-${statusClass(payment)}">
-                    ${escapeHTML(payment)}
-                </span>
+                ${paymentBadge(o.payment_status)}
             </td>
             <td>
                 <span class="status-badge status-${statusClass(o.status)}">
@@ -1389,7 +1427,7 @@ function renderOrderHistory(){
             <td><strong>${formatMoney(orderAmount(o))}</strong></td>
             <td>
                 ${escapeHTML(o.payment_method||"N/A")}<br>
-                <small>${escapeHTML(o.payment_status||"N/A")}</small>
+                ${paymentBadge(o.payment_status)}
             </td>
             <td><span class="status-badge status-${statusClass(o.status)}">${escapeHTML(o.status)}</span></td>
             <td><button class="action-btn" onclick="viewOrder(${id})">View Details</button></td>
@@ -1430,7 +1468,7 @@ function viewOrder(id){
         <div class="detail-row"><strong>Order Date</strong><span>${escapeHTML(order.created_at?new Date(order.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"N/A")}</span></div>
         <div class="detail-row"><strong>Status</strong><span>${escapeHTML(order.status)}</span></div>
         <div class="detail-row"><strong>Payment Method</strong><span>${escapeHTML(order.payment_method||"N/A")}</span></div>
-        <div class="detail-row"><strong>Payment Status</strong><span>${escapeHTML(order.payment_status||"N/A")}</span></div>
+        <div class="detail-row"><strong>Payment Status</strong><span>${paymentBadge(order.payment_status)}</span></div>
 
         <div class="detail-items">
             <h3>Ordered Items</h3>
@@ -1486,6 +1524,8 @@ function printOrder(id){
     th{background:#f5f3ef}
     .total{text-align:right;font-size:20px;font-weight:bold;margin-top:25px}
     .footer{text-align:center;margin-top:40px;color:#777;font-size:12px}
+    .paid{color:#24723b;font-weight:bold}
+    .not-paid{color:#a52d2d;font-weight:bold}
     </style>
     </head>
     <body>
@@ -1497,8 +1537,11 @@ function printOrder(id){
         <strong>Table:</strong> ${escapeHTML(order.table_number||"N/A")}<br>
         <strong>Date:</strong> ${escapeHTML(order.created_at?new Date(order.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"N/A")}<br>
         <strong>Status:</strong> ${escapeHTML(order.status)}<br>
-        <strong>Payment:</strong> ${escapeHTML(order.payment_method||"N/A")}<br>
-        <strong>Payment Status:</strong> ${escapeHTML(order.payment_status||"N/A")}
+        <strong>Payment Method:</strong> ${escapeHTML(order.payment_method||"N/A")}<br>
+        <strong>Payment Status:</strong>
+        <span class="${paymentIsPaid(order.payment_status)?"paid":"not-paid"}">
+            ${paymentLabel(order.payment_status)}
+        </span>
     </div>
     <table>
         <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead>
@@ -2105,7 +2148,6 @@ async function loadCustomerMenu(){
             throw new Error("Menu API did not return an array.");
         }
 
-        // API already returns available items.
         customerMenu=result;
 
         renderCustomerMenu();
