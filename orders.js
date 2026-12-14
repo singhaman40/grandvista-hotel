@@ -7,7 +7,6 @@ const db = require("./db");
 // ======================================
 
 router.post("/", async (req, res) => {
-
     const {
         table_number,
         customer_name,
@@ -32,7 +31,6 @@ router.post("/", async (req, res) => {
     let client;
 
     try {
-
         client = await db.connect();
         await client.query("BEGIN");
 
@@ -51,19 +49,19 @@ router.post("/", async (req, res) => {
             throw new Error("Invalid table number: " + cleanTableNumber);
         }
 
-        // CALCULATE TOTAL
+        // CALCULATE ORDER TOTAL
         let total = 0;
         const orderItems = [];
 
         for (const item of items) {
-
             const quantity = Number(item.quantity);
             const menuItemId = Number(item.menu_item_id);
 
             if (
                 !Number.isInteger(quantity) ||
                 quantity <= 0 ||
-                !Number.isInteger(menuItemId)
+                !Number.isInteger(menuItemId) ||
+                menuItemId <= 0
             ) {
                 throw new Error("Invalid item or quantity");
             }
@@ -86,8 +84,8 @@ router.post("/", async (req, res) => {
 
             orderItems.push({
                 id: menu.rows[0].id,
-                price: price,
-                quantity: quantity
+                price,
+                quantity
             });
         }
 
@@ -115,7 +113,6 @@ router.post("/", async (req, res) => {
 
         // SAVE ORDER ITEMS
         for (const item of orderItems) {
-
             await client.query(
                 `INSERT INTO order_items
                 (
@@ -143,7 +140,6 @@ router.post("/", async (req, res) => {
         });
 
     } catch (error) {
-
         if (client) {
             await client.query("ROLLBACK");
         }
@@ -155,13 +151,10 @@ router.post("/", async (req, res) => {
         });
 
     } finally {
-
         if (client) {
             client.release();
         }
-
     }
-
 });
 
 // ======================================
@@ -169,9 +162,7 @@ router.post("/", async (req, res) => {
 // ======================================
 
 router.patch("/:id/payment", async (req, res) => {
-
     try {
-
         const orderId = Number(req.params.id);
         const { payment_status } = req.body;
 
@@ -207,16 +198,16 @@ router.patch("/:id/payment", async (req, res) => {
         });
 
     } catch (error) {
-
         console.error("Payment Update Error:", error.message);
 
         res.status(500).json({
             error: error.message
         });
-
     }
-
 });
 
+// ======================================
 // EXPORT ROUTER
+// ======================================
+
 module.exports = router;
