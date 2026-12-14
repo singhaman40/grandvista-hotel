@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -147,7 +146,7 @@ textarea{resize:vertical;min-height:85px}
 .status-pending,.status-received{background:#fff0d1;color:#89652c}
 .status-preparing{background:#e5edff;color:#315b9c}
 .status-ready{background:#dff5e5;color:#24723b}
-.status-served,.status-completed{background:#e2f2e6;color:#28753c}
+.status-served,.status-completed,.status-paid{background:#e2f2e6;color:#28753c}
 .status-cancelled{background:#ffe5e5;color:#a52d2d}
 
 .action-btn{
@@ -199,10 +198,7 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
 .menu-form .full{grid-column:1/-1}
 .menu-form button{grid-column:1/-1}
 .menu-card{overflow:hidden}
-.menu-image{
-width:100%;height:170px;object-fit:cover;
-border-radius:7px;background:#f1eee8;margin-bottom:14px
-}
+.menu-image{width:100%;height:170px;object-fit:cover;border-radius:7px;background:#f1eee8;margin-bottom:14px}
 .menu-card p{font-size:13px;color:#777;margin:7px 0;line-height:1.5}
 .menu-price{font-size:20px;color:var(--gold-dark);font-weight:bold;margin:12px 0}
 .menu-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
@@ -210,10 +206,7 @@ border-radius:7px;background:#f1eee8;margin-bottom:14px
 .unavailable{color:#a52d2d;font-weight:bold;font-size:12px}
 .menu-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .menu-toolbar input{flex:1;min-width:180px}
-.menu-empty-image{
-height:170px;display:grid;place-items:center;background:#f1eee8;
-border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
-}
+.menu-empty-image{height:170px;display:grid;place-items:center;background:#f1eee8;border-radius:7px;margin-bottom:14px;color:#999;font-size:35px}
 .menu-toggle{display:none;border:0;background:none;font-size:23px;cursor:pointer}
 
 /* CUSTOMER MENU */
@@ -279,8 +272,6 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 
 <body>
 
-<!-- ADMIN DASHBOARD -->
-
 <div class="layout">
 
 <aside class="sidebar" id="sidebar">
@@ -326,6 +317,7 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 </div>
 
 <div class="stats">
+
 <div class="stat-card clickable-card" onclick="openTodayOrders()">
 <div class="stat-top"><p>Total Orders Today</p><div class="stat-icon">▤</div></div>
 <h2 id="totalOrders">0</h2>
@@ -334,28 +326,36 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 
 <div class="stat-card">
 <div class="stat-top"><p>Total Revenue Today</p><div class="stat-icon">₹</div></div>
-<h2 id="totalRevenue">₹0.00</h2><small>Total sales today</small>
+<h2 id="totalRevenue">₹0.00</h2>
+<small>Total sales today</small>
 </div>
 
 <div class="stat-card">
 <div class="stat-top"><p>Paid Revenue Today</p><div class="stat-icon">✓</div></div>
-<h2 id="paidRevenue">₹0.00</h2><small>Successfully paid orders</small>
+<h2 id="paidRevenue">₹0.00</h2>
+<small>Successfully paid orders</small>
 </div>
 
-<div class="stat-card">
+<!-- CLICKABLE PENDING PAYMENTS CARD -->
+
+<div class="stat-card clickable-card" onclick="openPendingPayments()">
 <div class="stat-top"><p>Pending Payments</p><div class="stat-icon">◷</div></div>
-<h2 id="pendingPayments">0</h2><small>Payments awaiting confirmation</small>
+<h2 id="pendingPayments">0</h2>
+<small>Click here to view pending payments →</small>
 </div>
 
 <div class="stat-card">
 <div class="stat-top"><p>Pending Orders</p><div class="stat-icon">⌛</div></div>
-<h2 id="pendingOrders">0</h2><small>Orders not yet completed</small>
+<h2 id="pendingOrders">0</h2>
+<small>Orders not yet completed</small>
 </div>
 
 <div class="stat-card">
 <div class="stat-top"><p>Served Orders Today</p><div class="stat-icon">✓</div></div>
-<h2 id="servedOrders">0</h2><small>Successfully served today</small>
+<h2 id="servedOrders">0</h2>
+<small>Successfully served today</small>
 </div>
+
 </div>
 
 <div class="panel">
@@ -405,11 +405,13 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 <div id="statusAnalytics" class="analytics-list"><p class="empty">Loading...</p></div>
 </div>
 </div>
+
 </section>
 
 <!-- ORDERS -->
 
 <section id="orders" style="display:none">
+
 <div class="page-heading">
 <div><h1>Orders Management</h1><p id="ordersDescription">Monitor current orders and update their status.</p></div>
 <button class="gold-btn" onclick="loadDashboard()">↻ Refresh Orders</button>
@@ -423,17 +425,49 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 
 <div class="panel">
 <div class="panel-heading"><h2>Current Restaurant Orders</h2><span id="activeOrderCount">0 orders</span></div>
+
+<!-- ORDER AND PAYMENT FILTERS -->
+
 <div class="history-filters">
-<input id="orderSearch" placeholder="Search Order ID or Table..." oninput="renderOrders()">
+
+<input id="orderSearch"
+placeholder="Search Order ID or Table..."
+oninput="renderOrders()">
+
 <select id="orderStatusFilter" onchange="renderOrders()">
-<option value="All">All Statuses</option>
-<option>Pending</option><option>Received</option><option>Preparing</option><option>Ready</option><option>Served</option>
+<option value="All">All Order Statuses</option>
+<option value="Pending">Pending</option>
+<option value="Received">Received</option>
+<option value="Preparing">Preparing</option>
+<option value="Ready">Ready</option>
+<option value="Served">Served</option>
 </select>
+
+<select id="paymentStatusFilter" onchange="renderOrders()">
+<option value="All">All Payments</option>
+<option value="Pending">Pending Payment</option>
+<option value="Paid">Paid Payment</option>
+</select>
+
 </div>
+
 <div class="table-wrap">
 <table class="history-table">
-<thead><tr><th>Order ID</th><th>Table</th><th>Items</th><th>Amount</th><th>Payment</th><th>Status</th><th>Update Status</th><th>Details</th></tr></thead>
-<tbody id="ordersTableBody"><tr><td colspan="8" class="no-data">Loading orders...</td></tr></tbody>
+<thead>
+<tr>
+<th>Order ID</th>
+<th>Table</th>
+<th>Items</th>
+<th>Amount</th>
+<th>Payment</th>
+<th>Status</th>
+<th>Update Status</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody id="ordersTableBody">
+<tr><td colspan="8" class="no-data">Loading orders...</td></tr>
+</tbody>
 </table>
 </div>
 </div>
@@ -442,6 +476,7 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 <!-- ORDER HISTORY -->
 
 <section id="order-history" style="display:none">
+
 <div class="page-heading">
 <div><h1>Order History</h1><p>View all restaurant order records.</p></div>
 <button class="gold-btn" onclick="loadDashboard()">↻ Refresh History</button>
@@ -455,19 +490,37 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 
 <div class="panel">
 <div class="panel-heading"><h2>All Restaurant Orders</h2><span id="historyCount">0 orders</span></div>
+
 <div class="history-filters">
 <input id="historySearch" placeholder="Search Order ID, Customer or Table..." oninput="renderOrderHistory()">
+
 <select id="historyStatus" onchange="renderOrderHistory()">
 <option value="All">All Statuses</option>
-<option>Pending</option><option>Received</option><option>Preparing</option><option>Ready</option><option>Served</option><option>Completed</option><option>Cancelled</option>
+<option>Pending</option>
+<option>Received</option>
+<option>Preparing</option>
+<option>Ready</option>
+<option>Served</option>
+<option>Completed</option>
+<option>Cancelled</option>
 </select>
+
 <input type="date" id="historyDate" onchange="renderOrderHistory()">
+
 <button class="action-btn" onclick="clearHistoryFilters()">Clear Filters</button>
 </div>
+
 <div class="table-wrap">
 <table class="history-table">
-<thead><tr><th>Order ID</th><th>Customer</th><th>Table</th><th>Date & Time</th><th>Amount</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="historyTableBody"><tr><td colspan="8" class="no-data">Loading...</td></tr></tbody>
+<thead>
+<tr>
+<th>Order ID</th><th>Customer</th><th>Table</th><th>Date & Time</th>
+<th>Amount</th><th>Payment</th><th>Status</th><th>Action</th>
+</tr>
+</thead>
+<tbody id="historyTableBody">
+<tr><td colspan="8" class="no-data">Loading...</td></tr>
+</tbody>
 </table>
 </div>
 </div>
@@ -476,6 +529,7 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 <!-- MENU MANAGEMENT -->
 
 <section id="menu" style="display:none">
+
 <div class="page-heading">
 <div><h1>Menu Management</h1><p>Add, edit and manage restaurant food items.</p></div>
 <button class="gold-btn" onclick="loadMenu()">↻ Refresh Menu</button>
@@ -489,9 +543,13 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 
 <div class="panel">
 <div class="panel-heading"><h2 id="menuFormTitle">Add New Food Item</h2></div>
+
 <form id="menuForm" class="menu-form">
+
 <input type="hidden" id="menuItemId">
+
 <div><label>Food Name *</label><input id="menuName" type="text" placeholder="Example: Paneer Pizza" required></div>
+
 <div>
 <label>Category *</label>
 <select id="menuCategory" required>
@@ -502,27 +560,40 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 <option>Breakfast</option><option>Other</option>
 </select>
 </div>
+
 <div><label>Price (₹) *</label><input id="menuPrice" type="number" min="0.01" step="0.01" placeholder="Example: 199" required></div>
 <div><label>Image URL</label><input id="menuImage" type="url" placeholder="https://example.com/food.jpg"></div>
+
 <div class="full"><label>Description</label><textarea id="menuDescription" placeholder="Describe the food item..."></textarea></div>
+
 <div>
 <label>Availability</label>
-<select id="menuAvailability"><option value="true">Available</option><option value="false">Unavailable</option></select>
+<select id="menuAvailability">
+<option value="true">Available</option>
+<option value="false">Unavailable</option>
+</select>
 </div>
+
 <button type="submit" class="gold-btn" id="menuSubmitBtn">+ Add Food Item</button>
+
 <button type="button" class="secondary-btn full" id="cancelMenuEdit" style="display:none" onclick="resetMenuForm()">Cancel Edit</button>
+
 </form>
 </div>
 
 <div class="panel">
 <div class="panel-heading"><h2>Restaurant Food Menu</h2></div>
+
 <div class="menu-toolbar">
 <input id="menuSearch" placeholder="Search food item..." oninput="renderMenu()">
 <select id="menuCategoryFilter" onchange="renderMenu()"><option value="All">All Categories</option></select>
 <select id="menuAvailabilityFilter" onchange="renderMenu()">
-<option value="All">All Items</option><option value="Available">Available</option><option value="Unavailable">Unavailable</option>
+<option value="All">All Items</option>
+<option value="Available">Available</option>
+<option value="Unavailable">Unavailable</option>
 </select>
 </div>
+
 <div id="menuGrid" class="menu-grid"><p class="empty">Loading menu...</p></div>
 </div>
 </section>
@@ -530,6 +601,7 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 <!-- TABLE MANAGEMENT -->
 
 <section id="tables" style="display:none">
+
 <div class="page-heading">
 <div><h1>Table Management</h1><p>Add, edit and manage restaurant tables.</p></div>
 <button class="gold-btn" onclick="loadTables()">↻ Refresh Tables</button>
@@ -543,6 +615,7 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 
 <div class="panel">
 <div class="panel-heading"><h2>Add New Restaurant Table</h2></div>
+
 <form class="table-form" id="tableForm">
 <div><label>Table Number</label><input id="tableNumber" placeholder="Example: TABLE-01" required></div>
 <div><label>Seating Capacity</label><input id="tableCapacity" type="number" min="1" placeholder="Example: 4" required></div>
@@ -554,7 +627,9 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 <div class="panel-heading">
 <h2>Restaurant Tables</h2>
 <select id="tableFilter" onchange="renderTables()">
-<option value="All">All Tables</option><option value="Active">Active Tables</option><option value="Inactive">Inactive Tables</option>
+<option value="All">All Tables</option>
+<option value="Active">Active Tables</option>
+<option value="Inactive">Inactive Tables</option>
 </select>
 </div>
 <div id="tableManagementGrid" class="table-management-grid"><p class="empty">Loading tables...</p></div>
@@ -564,10 +639,12 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 <!-- QR MANAGEMENT -->
 
 <section id="qr-codes" style="display:none">
+
 <div class="page-heading">
 <div><h1>QR Code Management</h1><p>View and download restaurant table QR codes.</p></div>
 <button class="gold-btn" onclick="loadTables()">↻ Refresh QR Codes</button>
 </div>
+
 <div class="panel">
 <div class="panel-heading">
 <h2>Table QR Codes</h2>
@@ -584,12 +661,14 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 <!-- CUSTOMER QR ORDERING -->
 
 <div id="customerApp">
+
 <header class="customer-header">
 <h1>GRANDVISTA</h1>
 <p>RESTAURANT • FOOD ORDERING</p>
 </header>
 
 <main class="customer-container">
+
 <div class="customer-welcome">
 <div>
 <h2>Welcome to GrandVista</h2>
@@ -601,6 +680,7 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 <div id="customerMessage" class="customer-message"></div>
 
 <div class="customer-layout">
+
 <section>
 <h2 style="margin-bottom:18px;color:#765d34">Our Food Menu</h2>
 <div id="customerFoodGrid" class="customer-food-grid">
@@ -610,7 +690,9 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 
 <aside class="customer-cart">
 <h2>Your Cart</h2>
+
 <div id="customerCartItems"><p class="empty">Your cart is empty.</p></div>
+
 <div class="customer-cart-total">
 <span>Total</span><span id="customerCartTotal">₹0.00</span>
 </div>
@@ -630,6 +712,7 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 UPI selection records your payment method. Online payment processing is not enabled.
 </p>
 </aside>
+
 </div>
 </main>
 </div>
@@ -638,7 +721,10 @@ UPI selection records your payment method. Online payment processing is not enab
 
 <div class="modal" id="orderModal">
 <div class="modal-box">
-<div class="modal-header"><h2>Order Details</h2><button class="close-btn" onclick="closeOrderModal()">×</button></div>
+<div class="modal-header">
+<h2>Order Details</h2>
+<button class="close-btn" onclick="closeOrderModal()">×</button>
+</div>
 <div id="orderDetailsContent"></div>
 </div>
 </div>
@@ -647,7 +733,11 @@ UPI selection records your payment method. Online payment processing is not enab
 
 <div class="modal" id="tableEditModal">
 <div class="modal-box">
-<div class="modal-header"><h2>Edit Restaurant Table</h2><button class="close-btn" onclick="closeTableModal()">×</button></div>
+<div class="modal-header">
+<h2>Edit Restaurant Table</h2>
+<button class="close-btn" onclick="closeTableModal()">×</button>
+</div>
+
 <form id="editTableForm" class="table-form">
 <input type="hidden" id="editTableId">
 <div><label>Table Number</label><input id="editTableNumber" required></div>
@@ -660,13 +750,13 @@ UPI selection records your payment method. Online payment processing is not enab
 <script>
 "use strict";
 
-const API_URL = "";
+const API_URL="";
 
-let allOrders = [];
-let allTables = [];
-let allMenuItems = [];
-let isLoading = false;
-let showTodayOrdersOnly = false;
+let allOrders=[];
+let allTables=[];
+let allMenuItems=[];
+let isLoading=false;
+let showTodayOrdersOnly=false;
 
 /* COMMON FUNCTIONS */
 
@@ -709,7 +799,7 @@ function statusClass(status){
 }
 
 async function apiRequest(url,options={}){
-    const response = await fetch(API_URL+url,{
+    const response=await fetch(API_URL+url,{
         ...options,
         headers:{
             ...(options.body?{"Content-Type":"application/json"}:{}),
@@ -717,7 +807,7 @@ async function apiRequest(url,options={}){
         }
     });
 
-    const result = await response.json().catch(()=>({}));
+    const result=await response.json().catch(()=>({}));
 
     if(!response.ok){
         throw new Error(result.error||result.message||"Request failed");
@@ -728,9 +818,11 @@ async function apiRequest(url,options={}){
 
 /* NAVIGATION */
 
-function navigateTo(section,link,todayOnly=false){
+function navigateTo(section,link,todayOnly=false,keepPaymentFilter=false){
 
-    if(section==="orders")showTodayOrdersOnly=todayOnly;
+    if(section==="orders"){
+        showTodayOrdersOnly=todayOnly;
+    }
 
     ["dashboard","orders","order-history","menu","tables","qr-codes"].forEach(id=>{
         document.getElementById(id).style.display=id===section?"block":"none";
@@ -753,8 +845,16 @@ function navigateTo(section,link,todayOnly=false){
     document.getElementById("sidebar").classList.remove("open");
 
     if(section==="orders"){
+
+        if(!keepPaymentFilter){
+            document.getElementById("paymentStatusFilter").value="All";
+        }
+
         document.getElementById("ordersDescription").textContent=
-            showTodayOrdersOnly?"Showing only today's restaurant orders.":"Monitor current orders and update their status.";
+            document.getElementById("paymentStatusFilter").value==="Pending"
+                ?"Showing orders with pending payments."
+                :"Monitor current orders and update their status.";
+
         renderOrders();
     }
 
@@ -763,11 +863,29 @@ function navigateTo(section,link,todayOnly=false){
     if(section==="tables"||section==="qr-codes")loadTables();
 }
 
+/* TODAY ORDERS */
+
 function openTodayOrders(){
+
     const link=document.querySelector('.nav-links a[href="#orders"]');
+
     document.getElementById("orderSearch").value="";
     document.getElementById("orderStatusFilter").value="All";
+
     navigateTo("orders",link,true);
+}
+
+/* PENDING PAYMENTS */
+
+function openPendingPayments(){
+
+    const link=document.querySelector('.nav-links a[href="#orders"]');
+
+    document.getElementById("orderSearch").value="";
+    document.getElementById("orderStatusFilter").value="All";
+    document.getElementById("paymentStatusFilter").value="Pending";
+
+    navigateTo("orders",link,false,true);
 }
 
 /* DASHBOARD */
@@ -806,7 +924,9 @@ async function loadDashboard(){
         document.getElementById("paidRevenue").textContent=formatMoney(paidRevenue);
 
         document.getElementById("pendingPayments").textContent=
-            todayOrders.filter(o=>String(o.payment_status||"").toLowerCase()!=="paid").length;
+            todayOrders.filter(o=>
+                String(o.payment_status||"pending").toLowerCase()!=="paid"
+            ).length;
 
         document.getElementById("pendingOrders").textContent=
             orders.filter(o=>["Pending","Received","Preparing","Ready"].includes(o.status)).length;
@@ -1093,16 +1213,22 @@ function renderStatusAnalytics(orders){
 function renderOrders(){
 
     const tbody=document.getElementById("ordersTableBody");
-    const search=(document.getElementById("orderSearch").value||"").trim().toLowerCase();
+
+    const search=(document.getElementById("orderSearch").value||"")
+        .trim().toLowerCase();
+
     const status=document.getElementById("orderStatusFilter").value;
+    const paymentStatus=document.getElementById("paymentStatusFilter").value;
 
     const active=allOrders.filter(o=>
         !["Served","Completed","Cancelled"].includes(o.status)
     );
 
     document.getElementById("activeOrders").textContent=active.length;
+
     document.getElementById("preparingOrders").textContent=
         active.filter(o=>o.status==="Preparing").length;
+
     document.getElementById("readyOrders").textContent=
         active.filter(o=>o.status==="Ready").length;
 
@@ -1113,12 +1239,19 @@ function renderOrders(){
         const matchesToday=!showTodayOrdersOnly||
             (o.created_at&&getIndiaDate(o.created_at)===today);
 
-        const matchesSearch=String(o.order_id||"").toLowerCase().includes(search)||
+        const matchesSearch=
+            String(o.order_id||"").toLowerCase().includes(search)||
             String(o.table_number||"").toLowerCase().includes(search);
 
         const matchesStatus=status==="All"||o.status===status;
 
-        return matchesToday&&matchesSearch&&matchesStatus;
+        const actualPaymentStatus=
+            String(o.payment_status||"Pending").toLowerCase();
+
+        const matchesPayment=paymentStatus==="All"||
+            actualPaymentStatus===paymentStatus.toLowerCase();
+
+        return matchesToday&&matchesSearch&&matchesStatus&&matchesPayment;
     });
 
     document.getElementById("activeOrderCount").textContent=filtered.length+" orders";
@@ -1131,11 +1264,19 @@ function renderOrders(){
     tbody.innerHTML=filtered.map(o=>{
 
         const id=Number(o.order_id);
-        const itemCount=(o.items||[]).reduce((s,i)=>s+Number(i.quantity||0),0);
 
-        const options=["Pending","Received","Preparing","Ready","Served"].map(s=>
-            `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`
-        ).join("");
+        const itemCount=(o.items||[]).reduce(
+            (sum,item)=>sum+Number(item.quantity||0),0
+        );
+
+        const options=["Pending","Received","Preparing","Ready","Served"]
+            .map(s=>`
+                <option value="${s}" ${o.status===s?"selected":""}>
+                    ${s}
+                </option>
+            `).join("");
+
+        const payment=String(o.payment_status||"Pending");
 
         return `
         <tr>
@@ -1143,10 +1284,25 @@ function renderOrders(){
             <td>${escapeHTML(o.table_number||"N/A")}</td>
             <td>${itemCount} items</td>
             <td><strong>${formatMoney(orderAmount(o))}</strong></td>
-            <td>${escapeHTML(o.payment_method||"N/A")}<br><small>${escapeHTML(o.payment_status||"N/A")}</small></td>
-            <td><span class="status-badge status-${statusClass(o.status)}">${escapeHTML(o.status)}</span></td>
-            <td><select onchange="updateOrderStatus(${id},this.value)">${options}</select></td>
-            <td><button class="action-btn" onclick="viewOrder(${id})">View</button></td>
+            <td>
+                ${escapeHTML(o.payment_method||"N/A")}<br>
+                <span class="status-badge status-${statusClass(payment)}">
+                    ${escapeHTML(payment)}
+                </span>
+            </td>
+            <td>
+                <span class="status-badge status-${statusClass(o.status)}">
+                    ${escapeHTML(o.status)}
+                </span>
+            </td>
+            <td>
+                <select onchange="updateOrderStatus(${id},this.value)">
+                    ${options}
+                </select>
+            </td>
+            <td>
+                <button class="action-btn" onclick="viewOrder(${id})">View</button>
+            </td>
         </tr>`;
     }).join("");
 }
@@ -1198,7 +1354,8 @@ function renderOrderHistory(){
 
     const filtered=allOrders.filter(o=>{
 
-        const matchesSearch=String(o.order_id||"").toLowerCase().includes(search)||
+        const matchesSearch=
+            String(o.order_id||"").toLowerCase().includes(search)||
             String(o.customer_name||"").toLowerCase().includes(search)||
             String(o.table_number||"").toLowerCase().includes(search);
 
@@ -1230,7 +1387,10 @@ function renderOrderHistory(){
             <td>${escapeHTML(o.table_number||"N/A")}</td>
             <td>${escapeHTML(orderDate)}</td>
             <td><strong>${formatMoney(orderAmount(o))}</strong></td>
-            <td>${escapeHTML(o.payment_method||"N/A")}<br><small>${escapeHTML(o.payment_status||"N/A")}</small></td>
+            <td>
+                ${escapeHTML(o.payment_method||"N/A")}<br>
+                <small>${escapeHTML(o.payment_status||"N/A")}</small>
+            </td>
             <td><span class="status-badge status-${statusClass(o.status)}">${escapeHTML(o.status)}</span></td>
             <td><button class="action-btn" onclick="viewOrder(${id})">View Details</button></td>
         </tr>`;
@@ -1929,7 +2089,7 @@ function showCustomerMessage(message,success=false){
     box.textContent=message;
 }
 
-/* FIXED CUSTOMER MENU LOADER */
+/* CUSTOMER MENU LOADER */
 
 async function loadCustomerMenu(){
 
@@ -1945,13 +2105,7 @@ async function loadCustomerMenu(){
             throw new Error("Menu API did not return an array.");
         }
 
-        /*
-          IMPORTANT FIX:
-          API already returns available items.
-          Do not filter again using is_available.
-          Your API response does not include that field.
-        */
-
+        // API already returns available items.
         customerMenu=result;
 
         renderCustomerMenu();
@@ -2202,10 +2356,7 @@ document.getElementById("tableEditModal").addEventListener("click",function(even
 
 if(customerTable){
 
-    // CUSTOMER MODE: QR SCAN
-
     document.querySelector(".layout").style.display="none";
-
     document.getElementById("customerApp").style.display="block";
 
     document.title="GrandVista | Restaurant Menu";
@@ -2214,12 +2365,9 @@ if(customerTable){
         "Table: "+customerTable;
 
     loadCustomerMenu();
-
     renderCustomerCart();
 
 }else{
-
-    // ADMIN MODE: NORMAL DASHBOARD
 
     document.getElementById("customerApp").style.display="none";
 
