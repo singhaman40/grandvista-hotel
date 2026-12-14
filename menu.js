@@ -98,4 +98,3 @@ server.listen(PORT, () => {
         GrandVista running at http://localhost:${PORT}
     );
 });
-update
