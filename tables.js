@@ -38,11 +38,11 @@ async function generateTableQR(table) {
     );
 
     const fileName = `${safeName}.png`;
-
     const filePath = path.join(qrFolder, fileName);
 
+    // QR opens the SAME admin.html file in customer mode
     const menuURL =
-        `${BASE_URL}/menu.html?table=${encodeURIComponent(table.table_number)}`;
+        `${BASE_URL}/admin.html?table=${encodeURIComponent(table.table_number)}`;
 
     await QRCode.toFile(filePath, menuURL, {
         width: 500,
@@ -75,7 +75,6 @@ async function getTableQR(table) {
     if (table.qr_code) {
 
         const fileName = path.basename(table.qr_code);
-
         const filePath = path.join(qrFolder, fileName);
 
         if (fs.existsSync(filePath)) {
@@ -296,6 +295,7 @@ router.put("/:id", async (req, res) => {
 
         const table = result.rows[0];
 
+        // Generate a new QR for updated table details
         const qr_code = await generateTableQR(table);
 
         res.json({
