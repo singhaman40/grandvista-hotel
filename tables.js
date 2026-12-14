@@ -9,7 +9,6 @@ const path = require("path");
 // QR code folder
 const qrFolder = path.join(__dirname, "qrcodes");
 
-// Create folder if it does not exist
 if (!fs.existsSync(qrFolder)) {
     fs.mkdirSync(qrFolder, { recursive: true });
 }
@@ -56,11 +55,13 @@ async function generateTableQR(table) {
     return imageURL;
 }
 
-// GET: View all tables and generate QR codes
+// GET: View active tables and generate QR codes
 router.get("/", async (req, res) => {
     try {
         const result = await db.query(`
-            SELECT * FROM restaurant_tables
+            SELECT *
+            FROM restaurant_tables
+            WHERE is_active = true
             ORDER BY id
         `);
 
@@ -79,7 +80,9 @@ router.get("/", async (req, res) => {
 
     } catch (error) {
         console.error("Tables GET Error:", error.message);
-        res.status(500).json({ error: error.message });
+        res.status(500).json({
+            error: error.message
+        });
     }
 });
 
@@ -100,13 +103,15 @@ router.post("/", async (req, res) => {
 
         const result = await db.query(`
             INSERT INTO restaurant_tables
-            (table_number, capacity)
-            VALUES ($1, $2)
+            (table_number, capacity, is_active)
+            VALUES ($1, $2, true)
             RETURNING *
-        `, [table_number.trim(), Number(capacity)]);
+        `, [
+            table_number.trim(),
+            Number(capacity)
+        ]);
 
         const table = result.rows[0];
-
         const qr_code = await generateTableQR(table);
 
         res.status(201).json({
@@ -119,7 +124,9 @@ router.post("/", async (req, res) => {
 
     } catch (error) {
         console.error("Tables POST Error:", error.message);
-        res.status(500).json({ error: error.message });
+        res.status(500).json({
+            error: error.message
+        });
     }
 });
 
@@ -140,19 +147,21 @@ router.put("/:id", async (req, res) => {
 
         const result = await db.query(`
             UPDATE restaurant_tables
-            SET table_number = $1,
+            SET
+                table_number = $1,
                 capacity = $2
             WHERE id = $3
+              AND is_active = true
             RETURNING *
         `, [
             table_number.trim(),
             Number(capacity),
-            req.params.id
+            Number(req.params.id)
         ]);
 
         if (result.rowCount === 0) {
             return res.status(404).json({
-                error: "Table not found"
+                error: "Active table not found"
             });
         }
 
@@ -169,35 +178,38 @@ router.put("/:id", async (req, res) => {
 
     } catch (error) {
         console.error("Tables PUT Error:", error.message);
-        res.status(500).json({ error: error.message });
+        res.status(500).json({
+            error: error.message
+        });
     }
 });
 
-// DELETE: Delete restaurant table
+// DELETE: Safely deactivate table
 router.delete("/:id", async (req, res) => {
     try {
-        const result = await db.query(`
-            DELETE FROM restaurant_tables
-            WHERE id = $1
-            RETURNING *
-        `, [req.params.id]);
+        const id = Number(req.params.id);
 
-        if (result.rowCount === 0) {
-            return res.status(404).json({
-                error: "Table not found"
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                error: "Invalid table ID"
             });
         }
 
-        const safeName = String(result.rows[0].table_number).replace(
-            /[^a-zA-Z0-9_-]/g,
-            "_"
-        );
+        const result = await db.query(`
+            UPDATE restaurant_tables
+            SET is_active = false
+            WHERE id = $1
+              AND is_active = true
+            RETURNING *
+        `, [id]);
 
-        const filePath = path.join(qrFolder, `${safeName}.png`);
-
-        if (fs.existsSync(filePath)) {
-            fs.unlinkSync(filePath);
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                error: "Active table not found"
+            });
         }
+
+        const table = result.rows[0];
 
         res.json({
             message: "Restaurant table deleted successfully"
@@ -206,7 +218,7 @@ router.delete("/:id", async (req, res) => {
     } catch (error) {
         console.error("Tables DELETE Error:", error.message);
         res.status(500).json({
-            error: "Cannot delete this table. It may be linked to existing orders."
+            error: error.message
         });
     }
 });
