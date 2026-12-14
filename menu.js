@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 const http = require("http");
@@ -24,15 +23,12 @@ const io = new Server(server, {
     }
 });
 
-// Make Socket.IO available in routes
-app.set("io", io);
-
 // Middleware
 app.use(cors());
 app.use(express.json());
 
 // Frontend
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname)));
 
 // QR Code Images
 app.use("/qrcodes", express.static(path.join(__dirname, "qrcodes")));
@@ -60,7 +56,9 @@ app.use("/api/feedback", feedbackRoutes);
 // Database test
 app.get("/api/test-db", async (req, res) => {
     try {
-        const result = await db.query("SELECT current_database()");
+        const result = await db.query(
+            "SELECT current_database()"
+        );
 
         res.json({
             message: "PostgreSQL Connected Successfully!",
@@ -96,5 +94,8 @@ app.use("/api", (req, res) => {
 const PORT = process.env.PORT || 5000;
 
 server.listen(PORT, () => {
-    console.log(`GrandVista running on port ${PORT}`);
+    console.log(
+        GrandVista running at http://localhost:${PORT}
+    );
 });
+update
