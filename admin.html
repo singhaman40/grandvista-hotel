@@ -60,6 +60,15 @@ border-radius:6px;cursor:pointer;font-weight:bold
 background:white;padding:23px;border:1px solid var(--border);
 border-radius:11px;box-shadow:0 3px 12px rgba(0,0,0,.025)
 }
+.clickable-card{
+cursor:pointer;
+transition:.2s;
+}
+.clickable-card:hover{
+transform:translateY(-4px);
+border-color:var(--gold);
+box-shadow:0 5px 18px rgba(155,120,60,.15);
+}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
 .stat-card p{font-size:13px;color:#777}
 .stat-icon{
@@ -238,12 +247,48 @@ padding:10px 0;border-bottom:1px solid #eee;font-size:13px
 </div>
 
 <div class="stats">
-<div class="stat-card"><div class="stat-top"><p>Total Orders Today</p><div class="stat-icon">▤</div></div><h2 id="totalOrders">0</h2><small>Orders received today</small></div>
-<div class="stat-card"><div class="stat-top"><p>Total Revenue Today</p><div class="stat-icon">₹</div></div><h2 id="totalRevenue">₹0.00</h2><small>Total sales today</small></div>
-<div class="stat-card"><div class="stat-top"><p>Paid Revenue Today</p><div class="stat-icon">✓</div></div><h2 id="paidRevenue">₹0.00</h2><small>Successfully paid orders</small></div>
-<div class="stat-card"><div class="stat-top"><p>Pending Payments</p><div class="stat-icon">◷</div></div><h2 id="pendingPayments">0</h2><small>Payments awaiting confirmation</small></div>
-<div class="stat-card"><div class="stat-top"><p>Pending Orders</p><div class="stat-icon">⌛</div></div><h2 id="pendingOrders">0</h2><small>Orders not yet completed</small></div>
-<div class="stat-card"><div class="stat-top"><p>Served Orders Today</p><div class="stat-icon">✓</div></div><h2 id="servedOrders">0</h2><small>Successfully served today</small></div>
+
+<div class="stat-card clickable-card"
+onclick="openTodayOrders()"
+title="Click to view today's orders">
+<div class="stat-top">
+<p>Total Orders Today</p>
+<div class="stat-icon">▤</div>
+</div>
+<h2 id="totalOrders">0</h2>
+<small>Click here to view today's orders →</small>
+</div>
+
+<div class="stat-card">
+<div class="stat-top"><p>Total Revenue Today</p><div class="stat-icon">₹</div></div>
+<h2 id="totalRevenue">₹0.00</h2>
+<small>Total sales today</small>
+</div>
+
+<div class="stat-card">
+<div class="stat-top"><p>Paid Revenue Today</p><div class="stat-icon">✓</div></div>
+<h2 id="paidRevenue">₹0.00</h2>
+<small>Successfully paid orders</small>
+</div>
+
+<div class="stat-card">
+<div class="stat-top"><p>Pending Payments</p><div class="stat-icon">◷</div></div>
+<h2 id="pendingPayments">0</h2>
+<small>Payments awaiting confirmation</small>
+</div>
+
+<div class="stat-card">
+<div class="stat-top"><p>Pending Orders</p><div class="stat-icon">⌛</div></div>
+<h2 id="pendingOrders">0</h2>
+<small>Orders not yet completed</small>
+</div>
+
+<div class="stat-card">
+<div class="stat-top"><p>Served Orders Today</p><div class="stat-icon">✓</div></div>
+<h2 id="servedOrders">0</h2>
+<small>Successfully served today</small>
+</div>
+
 </div>
 
 <div class="panel">
@@ -286,7 +331,7 @@ padding:10px 0;border-bottom:1px solid #eee;font-size:13px
 <!-- ORDERS MANAGEMENT -->
 <section id="orders" style="display:none">
 <div class="page-heading">
-<div><h1>Orders Management</h1><p>Monitor current orders and update their status.</p></div>
+<div><h1>Orders Management</h1><p id="ordersDescription">Monitor current orders and update their status.</p></div>
 <button class="gold-btn" onclick="loadDashboard()">↻ Refresh Orders</button>
 </div>
 
@@ -389,15 +434,22 @@ padding:10px 0;border-bottom:1px solid #eee;font-size:13px
 const API_URL="";
 let allOrders=[];
 let isLoading=false;
+let showTodayOrdersOnly=false;
 
 function toggleSidebar(){
 document.getElementById("sidebar").classList.toggle("open");
 }
 
-function navigateTo(section,link){
+function navigateTo(section,link,todayOnly=false){
+
+if(section==="orders"){
+showTodayOrdersOnly=todayOnly;
+}
+
 ["dashboard","orders","order-history"].forEach(id=>{
 document.getElementById(id).style.display=id===section?"block":"none";
 });
+
 document.querySelectorAll(".nav-links a").forEach(a=>a.classList.remove("active"));
 if(link)link.classList.add("active");
 
@@ -406,11 +458,29 @@ dashboard:"Dashboard Overview",
 orders:"Orders Management",
 "order-history":"Order History"
 };
+
 document.getElementById("topbarTitle").textContent=titles[section]||"Dashboard";
 document.getElementById("sidebar").classList.remove("open");
 
-if(section==="orders")renderOrders();
+if(section==="orders"){
+document.getElementById("ordersDescription").textContent=
+showTodayOrdersOnly
+?"Showing only today's restaurant orders."
+:"Monitor current orders and update their status.";
+renderOrders();
+}
+
 if(section==="order-history")renderOrderHistory();
+}
+
+function openTodayOrders(){
+
+const ordersLink=document.querySelector('.nav-links a[href="#orders"]');
+
+document.getElementById("orderSearch").value="";
+document.getElementById("orderStatusFilter").value="All";
+
+navigateTo("orders",ordersLink,true);
 }
 
 function getIndiaDate(value=new Date()){
@@ -640,10 +710,18 @@ document.getElementById("activeOrders").textContent=active.length;
 document.getElementById("preparingOrders").textContent=active.filter(o=>o.status==="Preparing").length;
 document.getElementById("readyOrders").textContent=active.filter(o=>o.status==="Ready").length;
 
+const today=getIndiaDate();
+
 const filtered=allOrders.filter(o=>{
-const matchesSearch=String(o.order_id).includes(search)||String(o.table_number||"").toLowerCase().includes(search);
+const matchesToday=!showTodayOrdersOnly||
+(o.created_at&&getIndiaDate(o.created_at)===today);
+
+const matchesSearch=String(o.order_id).includes(search)||
+String(o.table_number||"").toLowerCase().includes(search);
+
 const matchesStatus=status==="All"||o.status===status;
-return matchesSearch&&matchesStatus;
+
+return matchesToday&&matchesSearch&&matchesStatus;
 });
 
 document.getElementById("activeOrderCount").textContent=filtered.length+" orders";
