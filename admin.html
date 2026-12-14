@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,285 +6,175 @@
 <title>GrandVista | Admin Dashboard</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#9b783c;--gold-dark:#765d34;--dark:#171713;
+--background:#f5f3ef;--border:#e9e4da;--text:#25231f;
 }
+body{font-family:Arial,sans-serif;background:var(--background);color:var(--text)}
+header{background:var(--dark);color:#d8bd83;padding:22px 35px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h2{letter-spacing:3px}
+header span{color:white;font-size:13px}
+.container{max-width:1500px;margin:auto;padding:30px}
+h1{margin-bottom:8px}
+.subtitle{color:#777;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.stat-card,.section,.table-management{background:white;padding:24px;border-radius:12px;border:1px solid var(--border);box-shadow:0 3px 12px rgba(0,0,0,.03)}
+.stat-card p{color:#777;font-size:14px}
+.stat-card h2{margin-top:12px;font-size:27px;color:var(--gold)}
+.section,.table-management{margin-top:30px}
+.section h2,.table-management h2{margin-bottom:20px}
+button{border:none;cursor:pointer;border-radius:5px;padding:10px 15px;font-weight:bold}
+button:hover{opacity:.85}
+.gold-btn,#tableSubmitBtn,.qr-download,.paid-btn{background:var(--gold);color:white}
+.edit-btn,#tableCancelBtn,.table-edit,.qr-print{background:#eee5d5;color:#72572e}
+.delete-btn,.table-delete{background:#f8e2e0;color:#a12b25}
+.paid-btn{background:#277443}
+.bill-btn{background:#25231f;color:#e4c78e;margin-right:5px}
+button:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;min-width:950px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid #eee}
+th{background:#f7f4ee;color:var(--gold-dark)}
+.table-wrap{overflow-x:auto}
+.status{display:inline-block;padding:6px 11px;border-radius:20px;background:#f1eadc;font-size:12px}
+.paid-status{background:#e0f3e6;color:#236b3b}
+.pending-status{background:#fff0d5;color:#8a5b0a}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd5c8;border-radius:6px;font-size:14px;margin-top:7px}
+textarea{resize:vertical;min-height:75px}
+.field{margin-bottom:12px}
+.field label{font-size:13px;color:#555}
+.form-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.message{margin:15px 0;color:var(--gold-dark);font-size:14px}
+#tableForm{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-bottom:20px}
+#tableForm input{margin-top:0}
+.table-card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px;border-bottom:1px solid #eee;flex-wrap:wrap}
+.table-actions{display:flex;gap:5px}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.qr-card{background:#faf9f6;border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center}
+.qr-card h3{color:var(--gold-dark);margin-bottom:12px}
+.qr-card img{width:180px;height:180px;object-fit:contain;background:white;padding:8px}
+.qr-card p{margin:10px 0;color:#777;font-size:13px}
+.qr-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.qr-card a{text-decoration:none}
+.empty-message{color:#777;padding:15px 0}
 
-:root {
-    --gold: #9b783c;
-    --gold-dark: #765d34;
-    --dark: #171713;
-    --background: #f5f3ef;
-    --white: #ffffff;
-    --border: #e7e1d8;
-    --text: #282720;
-    --muted: #858078;
+/* ANALYTICS */
+.analytics-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
 }
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
+.analytics-card{
+background:#fff;
+border:1px solid var(--border);
+border-radius:10px;
+padding:22px;
 }
-
-header {
-    background: var(--dark);
-    color: white;
-    padding: 20px 35px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.analytics-card p{color:#777;font-size:13px}
+.analytics-card h3{color:var(--gold);font-size:25px;margin-top:12px}
+.analytics-card small{display:block;color:#888;margin-top:8px}
+.analytics-two{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:20px;
+margin-top:20px;
 }
-
-.logo {
-    color: #c6a66b;
-    font-size: 24px;
-    font-weight: bold;
-    letter-spacing: 2px;
+.analytics-panel{
+background:white;
+padding:22px;
+border:1px solid var(--border);
+border-radius:10px;
+min-width:0;
 }
-
-header small {
-    color: #c8c2b7;
+.analytics-panel h3{margin-bottom:18px;color:var(--gold-dark)}
+.analytics-filter{
+display:flex;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:20px;
 }
-
-.navbar {
-    background: #22221d;
-    display: flex;
-    gap: 8px;
-    padding: 12px 25px;
-    overflow-x: auto;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+.analytics-filter select{width:auto;min-width:150px;margin:0}
+.chart{
+height:230px;
+display:flex;
+align-items:flex-end;
+gap:10px;
+padding:15px 5px 0;
+border-bottom:1px solid #ddd;
+overflow-x:auto;
 }
-
-.navbar button {
-    border: none;
-    background: transparent;
-    color: #ddd5c8;
-    padding: 12px 18px;
-    cursor: pointer;
-    border-radius: 5px;
-    white-space: nowrap;
-    font-size: 14px;
+.chart-column{
+flex:1;
+min-width:35px;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+align-items:center;
+gap:7px;
 }
-
-.navbar button:hover,
-.navbar button.active {
-    background: var(--gold);
-    color: white;
+.chart-bar{
+width:70%;
+min-width:18px;
+max-width:55px;
+background:var(--gold);
+border-radius:5px 5px 0 0;
+min-height:3px;
+transition:height .3s;
 }
+.chart-column span{font-size:10px;color:#777;white-space:nowrap}
+.chart-column small{font-size:10px;color:#555;white-space:nowrap}
+.analytics-list{display:flex;flex-direction:column;gap:13px}
+.analytics-row{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px}
+.analytics-row strong{color:var(--gold-dark)}
+.progress-track{height:9px;background:#eee;border-radius:10px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;background:var(--gold);border-radius:10px}
+.analytics-empty{color:#888;font-size:13px;padding:15px 0}
+.analytics-note{color:#888;font-size:12px;margin-top:12px}
+.analytics-table{min-width:500px}
+.analytics-table th,.analytics-table td{padding:11px}
 
-.container {
-    max-width: 1450px;
-    margin: auto;
-    padding: 30px;
+/* BILL MODAL */
+.bill-modal{
+display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);
+z-index:9999;justify-content:center;align-items:center;padding:15px
 }
-
-.page-section {
-    display: none;
+.bill-content{
+background:white;width:100%;max-width:550px;max-height:90vh;
+overflow-y:auto;padding:30px;border-radius:10px
 }
+.bill-content h2{text-align:center;color:var(--gold);letter-spacing:2px;margin-bottom:6px}
+.bill-subtitle{text-align:center;color:#777;font-size:13px}
+.bill-divider{border:0;border-top:1px dashed #bbb;margin:18px 0}
+.bill-details{display:flex;justify-content:space-between;gap:10px;margin:10px 0;font-size:14px}
+.bill-items{width:100%;min-width:0;margin:18px 0}
+.bill-items th,.bill-items td{padding:10px 5px;font-size:13px}
+.bill-items th{background:#f7f4ee}
+.bill-total{text-align:right;font-size:21px;font-weight:bold;margin:18px 0}
+.bill-footer{text-align:center;color:#777;font-size:13px;margin-top:20px}
+.bill-actions{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.print-bill-btn{background:var(--gold);color:white}
+.close-bill-btn{background:#eee5d5;color:#72572e}
 
-.page-section.active {
-    display: block;
+@media(max-width:800px){
+.analytics-two{grid-template-columns:1fr}
 }
-
-h1 {
-    font-size: 27px;
-    margin-bottom: 8px;
+@media(max-width:650px){
+.container{padding:15px}
+header{padding:18px}
+.form-grid,#tableForm{grid-template-columns:1fr}
+.stat-card h2{font-size:23px}
+.bill-content{padding:20px}
 }
-
-.subtitle {
-    color: var(--muted);
-    margin-bottom: 25px;
-}
-
-.card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 22px;
-    margin-bottom: 22px;
-}
-
-.card h3 {
-    margin-bottom: 18px;
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.stat-card {
-    background: white;
-    padding: 22px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-}
-
-.stat-card p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.stat-card h2 {
-    font-size: 27px;
-    color: var(--gold-dark);
-}
-
-.grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 650px;
-}
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-th, td {
-    padding: 13px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-    font-size: 13px;
-}
-
-th {
-    background: #f8f6f2;
-    color: var(--gold-dark);
-}
-
-button.action {
-    background: var(--gold);
-    color: white;
-    border: none;
-    padding: 9px 14px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button.danger {
-    background: #a94442;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    margin: 8px 0 15px;
-    font-family: inherit;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.chart {
-    height: 220px;
-    display: flex;
-    align-items: end;
-    justify-content: space-around;
-    gap: 12px;
-    border-bottom: 1px solid var(--border);
-    padding: 15px 5px 0;
-}
-
-.bar-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: end;
-    height: 100%;
-    gap: 7px;
-}
-
-.bar {
-    background: linear-gradient(180deg, #c6a66b, #8c6a32);
-    width: 65%;
-    min-height: 3px;
-    border-radius: 5px 5px 0 0;
-}
-
-.bar-item small {
-    font-size: 11px;
-    color: var(--muted);
-}
-
-.analytics-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.analytics-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-}
-
-.progress {
-    height: 9px;
-    background: #eee9e0;
-    border-radius: 10px;
-    margin-top: 7px;
-    overflow: hidden;
-}
-
-.progress span {
-    display: block;
-    height: 100%;
-    background: var(--gold);
-}
-
-.badge {
-    padding: 5px 9px;
-    border-radius: 20px;
-    background: #f2eee6;
-    color: var(--gold-dark);
-    font-size: 11px;
-}
-
-.empty {
-    text-align: center;
-    padding: 25px;
-    color: var(--muted);
-}
-
-@media(max-width: 750px) {
-    .container {
-        padding: 18px;
-    }
-
-    header {
-        padding: 18px;
-    }
-
-    .grid-2,
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .navbar {
-        padding: 10px;
-    }
+@media print{
+@page{margin:15mm}
+body *{visibility:hidden}
+#billContent,#billContent *{visibility:visible}
+#billContent{position:absolute;left:0;top:0;width:100%;max-width:none;max-height:none;overflow:visible;padding:10px;border:none;border-radius:0}
+.bill-actions{display:none!important}
+.bill-modal{display:block!important;position:absolute;background:white;padding:0}
 }
 </style>
 </head>
@@ -293,787 +182,1140 @@ input, select, textarea {
 <body>
 
 <header>
-    <div class="logo">GRANDVISTA</div>
-    <small>HOTEL ADMIN PANEL</small>
+<h2>GRANDVISTA</h2>
+<span>HOTEL ADMIN PANEL</span>
 </header>
 
-<nav class="navbar">
-    <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
-    <button onclick="showPage('analytics',this)">Advanced Analytics</button>
-    <button onclick="showPage('orders',this)">Orders</button>
-    <button onclick="showPage('menu',this)">Menu Management</button>
-    <button onclick="showPage('tables',this)">Tables</button>
-    <button onclick="showPage('qrcodes',this)">QR Codes</button>
-</nav>
+<div class="container">
 
-<main class="container">
+<h1>Admin Dashboard</h1>
+<p class="subtitle">Hotel and Restaurant Management</p>
 
-<!-- DASHBOARD -->
-<section id="dashboard" class="page-section active">
+<!-- DASHBOARD STATISTICS -->
+<div class="stats">
+<div class="stat-card"><p>Total Orders Today</p><h2 id="totalOrders">0</h2></div>
+<div class="stat-card"><p>Total Revenue Today</p><h2 id="totalRevenue">₹0.00</h2></div>
+<div class="stat-card"><p>Paid Revenue Today</p><h2 id="paidRevenue">₹0.00</h2></div>
+<div class="stat-card"><p>Pending Payments Today</p><h2 id="pendingPayments">0</h2></div>
+<div class="stat-card"><p>Pending Orders</p><h2 id="pendingOrders">0</h2></div>
+<div class="stat-card"><p>Served Orders Today</p><h2 id="servedOrders">0</h2></div>
+</div>
 
-    <h1>Admin Dashboard</h1>
-    <p class="subtitle">Welcome to GrandVista Hotel Management.</p>
+<!-- ADVANCED ANALYTICS -->
+<div class="section">
+<h2>Advanced Analytics Dashboard</h2>
+<p class="subtitle">Revenue, sales performance and restaurant insights.</p>
 
-    <div class="stats-grid">
-        <div class="stat-card">
-            <p>Total Orders Today</p>
-            <h2 id="totalOrders">0</h2>
-        </div>
+<div class="analytics-filter">
+<label for="analyticsPeriod">Revenue Period:</label>
+<select id="analyticsPeriod" onchange="renderAnalytics()">
+<option value="daily">Last 7 Days</option>
+<option value="weekly">Last 4 Weeks</option>
+<option value="monthly">Last 6 Months</option>
+</select>
+<button class="gold-btn" onclick="renderAnalytics()">Refresh Analytics</button>
+</div>
 
-        <div class="stat-card">
-            <p>Total Revenue Today</p>
-            <h2 id="totalRevenue">₹0</h2>
-        </div>
+<div class="analytics-grid">
+<div class="analytics-card">
+<p>All-Time Revenue</p>
+<h3 id="analyticsRevenue">₹0.00</h3>
+<small>From available order records</small>
+</div>
+<div class="analytics-card">
+<p>Total Orders</p>
+<h3 id="analyticsOrders">0</h3>
+<small>All available orders</small>
+</div>
+<div class="analytics-card">
+<p>Average Order Value</p>
+<h3 id="analyticsAverage">₹0.00</h3>
+<small>Revenue divided by orders</small>
+</div>
+<div class="analytics-card">
+<p>Paid Revenue</p>
+<h3 id="analyticsPaid">₹0.00</h3>
+<small>Orders marked as paid</small>
+</div>
+</div>
 
-        <div class="stat-card">
-            <p>Paid Revenue Today</p>
-            <h2 id="paidRevenue">₹0</h2>
-        </div>
+<div class="analytics-two">
+<div class="analytics-panel">
+<h3>Revenue Chart</h3>
+<div id="revenueChart" class="chart">
+<p class="analytics-empty">Loading chart...</p>
+</div>
+<p class="analytics-note">Revenue is grouped by the selected period.</p>
+</div>
 
-        <div class="stat-card">
-            <p>Pending Payments Today</p>
-            <h2 id="pendingPayments">₹0</h2>
-        </div>
+<div class="analytics-panel">
+<h3>Payment Method Breakdown</h3>
+<div id="paymentAnalytics" class="analytics-list"></div>
+</div>
+</div>
 
-        <div class="stat-card">
-            <p>Pending Orders</p>
-            <h2 id="pendingOrders">0</h2>
-        </div>
+<div class="analytics-two">
+<div class="analytics-panel">
+<h3>Best-Selling Food Items</h3>
+<div class="table-wrap">
+<table class="analytics-table">
+<thead><tr><th>Food Item</th><th>Quantity Sold</th><th>Revenue</th></tr></thead>
+<tbody id="popularItems"></tbody>
+</table>
+</div>
+</div>
 
-        <div class="stat-card">
-            <p>Served Orders Today</p>
-            <h2 id="servedOrders">0</h2>
-        </div>
-    </div>
+<div class="analytics-panel">
+<h3>Order Status Overview</h3>
+<div id="statusAnalytics" class="analytics-list"></div>
+</div>
+</div>
+<p class="analytics-note">Analytics are calculated from orders returned by the kitchen API. Historical totals depend on the records available through that API.</p>
+</div>
 
-    <div class="card">
-        <h3>Recent Orders</h3>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Order ID</th>
-                        <th>Customer</th>
-                        <th>Table</th>
-                        <th>Amount</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="recentOrders">
-                    <tr><td colspan="5" class="empty">Loading orders...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+<!-- RECENT ORDERS -->
+<div class="section">
+<h2>Recent Orders & Customer Bills</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Order ID</th><th>Table</th><th>Customer</th><th>Amount</th>
+<th>Order Status</th><th>Payment Method</th><th>Payment Status</th><th>Action</th>
+</tr>
+</thead>
+<tbody id="ordersTable">
+<tr><td colspan="8">Loading orders...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
 
+<!-- ORDER HISTORY -->
+<div class="section">
+<h2>Order History</h2>
+<p class="subtitle">Search previous invoices by date or invoice number.</p>
+
+<div class="form-grid">
+<div class="field">
+<label>Select Date</label>
+<input type="date" id="historyDate">
+</div>
+<div class="field">
+<label>Invoice Number</label>
+<input type="text" id="historyInvoice" placeholder="Enter invoice number">
+</div>
+</div>
+
+<div class="form-actions">
+<button class="gold-btn" onclick="searchOrderHistory()">Search History</button>
+<button class="edit-btn" onclick="clearHistoryFilters()">Clear</button>
+</div>
+
+<p class="message" id="historyCount">Enter a date or invoice number to search.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Invoice Number</th><th>Date</th><th>Table</th><th>Customer</th><th>Amount</th><th>Payment</th><th>Action</th></tr>
+</thead>
+<tbody id="historyTable">
+<tr><td colspan="7">Search invoices to view history.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- MENU MANAGEMENT -->
+<div class="section">
+<h2>Menu Management</h2>
+<form id="menuForm">
+<input type="hidden" id="itemId">
+<div class="form-grid">
+<div class="field"><label>Food Name</label><input type="text" id="name" required></div>
+<div class="field"><label>Category</label><input type="text" id="category" required></div>
+<div class="field"><label>Price (₹)</label><input type="number" id="price" min="0.01" step="0.01" required></div>
+<div class="field"><label>Image URL</label><input type="url" id="image"></div>
+</div>
+<div class="field"><label>Description</label><textarea id="description"></textarea></div>
+<div class="field">
+<label>Availability</label>
+<select id="availability">
+<option value="true">Available</option>
+<option value="false">Unavailable</option>
+</select>
+</div>
+<div class="form-actions">
+<button type="submit" class="gold-btn" id="saveBtn">Add Menu Item</button>
+<button type="button" class="edit-btn" onclick="resetForm()">Clear</button>
+</div>
+</form>
+<p class="message" id="menuMessage"></p>
+</div>
+
+<!-- ALL FOOD ITEMS -->
+<div class="section">
+<h2>All Food Items</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Availability</th><th>Actions</th></tr>
+</thead>
+<tbody id="menuTable"></tbody>
+</table>
+</div>
+</div>
+
+<!-- TABLE MANAGEMENT -->
+<section class="table-management">
+<h2>Restaurant Table Management</h2>
+<form id="tableForm">
+<input type="hidden" id="tableId">
+<input type="text" id="tableNumber" placeholder="TABLE-09" required>
+<input type="number" id="tableCapacity" placeholder="Capacity" min="1" required>
+<div class="form-actions">
+<button type="submit" id="tableSubmitBtn">Add Table</button>
+<button type="button" id="tableCancelBtn" onclick="resetTableForm()">Clear</button>
+</div>
+</form>
+<p class="message" id="tableMessage"></p>
+<div id="tablesList"></div>
 </section>
 
-<!-- ANALYTICS -->
-<section id="analytics" class="page-section">
+<!-- QR MANAGEMENT -->
+<div class="section">
+<h2>QR Code Management</h2>
+<p class="subtitle">Download or print QR codes for restaurant tables.</p>
+<div id="qrCodeList" class="qr-grid">Loading QR codes...</div>
+</div>
 
-    <h1>Advanced Analytics Dashboard</h1>
-    <p class="subtitle">Business performance, revenue and restaurant insights.</p>
+</div>
 
-    <div class="card">
-        <label>Analytics Period</label>
-        <select id="analyticsPeriod" onchange="renderAnalytics()">
-            <option value="7">Last 7 Days</option>
-            <option value="28">Last 4 Weeks</option>
-            <option value="180">Last 6 Months</option>
-        </select>
-    </div>
-
-    <div class="stats-grid">
-        <div class="stat-card">
-            <p>All-Time Revenue</p>
-            <h2 id="analyticsRevenue">₹0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Total Orders</p>
-            <h2 id="analyticsOrders">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Average Order Value</p>
-            <h2 id="averageOrder">₹0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Paid Revenue</p>
-            <h2 id="analyticsPaid">₹0</h2>
-        </div>
-    </div>
-
-    <div class="grid-2">
-
-        <div class="card">
-            <h3>Revenue Overview</h3>
-            <div class="chart" id="revenueChart">
-                <p class="empty">Loading chart...</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <h3>Payment Method Breakdown</h3>
-            <div class="analytics-list" id="paymentAnalytics">
-                <p class="empty">No payment data available.</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <h3>Best-Selling Food Items</h3>
-            <div class="analytics-list" id="popularItems">
-                <p class="empty">No food data available.</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <h3>Order Status Overview</h3>
-            <div class="analytics-list" id="statusAnalytics">
-                <p class="empty">No order data available.</p>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- ORDERS -->
-<section id="orders" class="page-section">
-
-    <h1>Order Management</h1>
-    <p class="subtitle">View all restaurant orders and customer bills.</p>
-
-    <div class="card">
-        <h3>Order History</h3>
-        <input type="text" id="orderSearch" placeholder="Search customer or order ID..." oninput="renderOrderHistory()">
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Order ID</th>
-                        <th>Customer</th>
-                        <th>Table</th>
-                        <th>Amount</th>
-                        <th>Payment</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="orderHistory">
-                    <tr><td colspan="6" class="empty">Loading orders...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-</section>
-
-<!-- MENU -->
-<section id="menu" class="page-section">
-
-    <h1>Menu Management</h1>
-    <p class="subtitle">Manage your restaurant food items.</p>
-
-    <div class="card">
-        <h3>Add / Update Food Item</h3>
-
-        <form id="menuForm">
-            <div class="form-grid">
-                <div>
-                    <label>Food Name</label>
-                    <input type="text" id="foodName" required>
-                </div>
-
-                <div>
-                    <label>Category</label>
-                    <input type="text" id="foodCategory" required>
-                </div>
-
-                <div>
-                    <label>Price</label>
-                    <input type="number" id="foodPrice" min="1" required>
-                </div>
-
-                <div>
-                    <label>Image URL</label>
-                    <input type="text" id="foodImage">
-                </div>
-            </div>
-
-            <button class="action" type="submit">Save Food Item</button>
-            <button class="action danger" type="button" onclick="resetMenuForm()">Reset</button>
-        </form>
-    </div>
-
-    <div class="card">
-        <h3>All Food Items</h3>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Category</th>
-                        <th>Price</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="menuItems">
-                    <tr><td colspan="5" class="empty">Loading menu...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-</section>
-
-<!-- TABLES -->
-<section id="tables" class="page-section">
-
-    <h1>Restaurant Table Management</h1>
-    <p class="subtitle">Manage restaurant tables.</p>
-
-    <div class="card">
-        <h3>Add Restaurant Table</h3>
-
-        <form id="tableForm">
-            <label>Table Number</label>
-            <input type="number" id="tableNumber" min="1" required>
-
-            <label>Capacity</label>
-            <input type="number" id="tableCapacity" min="1" required>
-
-            <button class="action" type="submit">Save Table</button>
-        </form>
-    </div>
-
-    <div class="card">
-        <h3>All Tables</h3>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Table Number</th>
-                        <th>Capacity</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="tableItems">
-                    <tr><td colspan="4" class="empty">Loading tables...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-</section>
-
-<!-- QR CODES -->
-<section id="qrcodes" class="page-section">
-
-    <h1>QR Code Management</h1>
-    <p class="subtitle">View restaurant table QR codes.</p>
-
-    <div class="card">
-        <h3>Table QR Codes</h3>
-        <div id="qrItems" class="analytics-list">
-            <p class="empty">Loading QR codes...</p>
-        </div>
-    </div>
-
-</section>
-
-</main>
+<!-- BILL MODAL -->
+<div class="bill-modal" id="billModal" onclick="closeBillOutside(event)">
+<div class="bill-content" id="billContent">
+<h2>GRANDVISTA</h2>
+<p class="bill-subtitle">RESTAURANT TAX INVOICE</p>
+<hr class="bill-divider">
+<div id="billDetails"></div>
+<table class="bill-items">
+<thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+<tbody id="billItems"></tbody>
+</table>
+<hr class="bill-divider">
+<div class="bill-total" id="billTotal">Total: ₹0.00</div>
+<div id="billPaymentDetails"></div>
+<div class="bill-footer">
+<p>Thank you for visiting GrandVista!</p>
+<p>We hope to serve you again.</p>
+</div>
+<div class="bill-actions">
+<button class="print-bill-btn" onclick="printBill()">Print / Save PDF</button>
+<button class="close-bill-btn" onclick="closeBill()">Close</button>
+</div>
+</div>
+</div>
 
 <script>
+"use strict";
+
 const API_URL = "";
+let menuItems = [];
 let allOrders = [];
-let allMenuItems = [];
-let allTables = [];
-let editingMenuId = null;
+let historySearched = false;
 
-/* NAVIGATION */
+/* DATE AND MONEY HELPERS */
 
-function showPage(page, button) {
-    document.querySelectorAll(".page-section").forEach(section => {
-        section.classList.remove("active");
-    });
-
-    document.getElementById(page).classList.add("active");
-
-    document.querySelectorAll(".navbar button").forEach(btn => {
-        btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    if (page === "analytics") renderAnalytics();
-    if (page === "orders") renderOrderHistory();
-    if (page === "menu") loadMenu();
-    if (page === "tables") loadTables();
-    if (page === "qrcodes") loadQRCodes();
+function getIndiaDate(value = new Date()) {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone:"Asia/Kolkata",
+        year:"numeric",month:"2-digit",day:"2-digit"
+    }).format(new Date(value));
 }
 
-/* API HELPER */
-
-async function api(url, options = {}) {
-    const response = await fetch(API_URL + url, {
-        ...options,
-        headers: {
-            "Content-Type": "application/json",
-            ...(options.headers || {})
-        }
-    });
-
-    if (!response.ok) {
-        throw new Error("API error: " + response.status);
-    }
-
-    return response.json();
-}
-
-function money(value) {
-    return "₹" + Number(value || 0).toLocaleString("en-IN", {
-        maximumFractionDigits: 2
+function formatMoney(amount) {
+    return "₹" + Number(amount || 0).toLocaleString("en-IN", {
+        minimumFractionDigits:2,maximumFractionDigits:2
     });
 }
 
-function safe(value) {
+function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
     })[char]);
 }
 
-function isToday(date) {
-    if (!date) return false;
+function orderAmount(order) {
+    return Number(order.total_amount ?? order.total ?? 0);
+}
 
-    const orderDate = new Date(date);
-    const today = new Date();
+/* ADVANCED ANALYTICS */
 
-    return orderDate.toDateString() === today.toDateString();
+function renderAnalytics() {
+    const orders = allOrders;
+    const totalRevenue = orders.reduce((sum,o)=>sum+orderAmount(o),0);
+    const paidOrders = orders.filter(o=>
+        String(o.payment_status || "").toLowerCase()==="paid"
+    );
+    const paidRevenue = paidOrders.reduce((sum,o)=>sum+orderAmount(o),0);
+
+    document.getElementById("analyticsRevenue").textContent=formatMoney(totalRevenue);
+    document.getElementById("analyticsOrders").textContent=orders.length;
+    document.getElementById("analyticsAverage").textContent=
+        formatMoney(orders.length ? totalRevenue/orders.length : 0);
+    document.getElementById("analyticsPaid").textContent=formatMoney(paidRevenue);
+
+    renderRevenueChart(orders);
+    renderPaymentAnalytics(orders);
+    renderPopularItems(orders);
+    renderStatusAnalytics(orders);
+}
+
+function renderRevenueChart(orders) {
+    const period=document.getElementById("analyticsPeriod").value;
+    const now=new Date();
+    const buckets=[];
+
+    if(period==="daily") {
+        for(let i=6;i>=0;i--) {
+            const d=new Date(now);
+            d.setDate(d.getDate()-i);
+            const key=getIndiaDate(d);
+            buckets.push({key,label:d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",timeZone:"Asia/Kolkata"}),revenue:0});
+        }
+    } else if(period==="weekly") {
+        for(let i=3;i>=0;i--) {
+            const end=new Date(now);
+            end.setDate(end.getDate()-i*7);
+            const start=new Date(end);
+            start.setDate(start.getDate()-6);
+            buckets.push({
+                start:getIndiaDate(start),end:getIndiaDate(end),
+                label:"Week "+(4-i),revenue:0
+            });
+        }
+    } else {
+        for(let i=5;i>=0;i--) {
+            const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+            buckets.push({
+                year:d.getFullYear(),month:d.getMonth(),
+                label:d.toLocaleDateString("en-IN",{month:"short",year:"2-digit"}),
+                revenue:0
+            });
+        }
+    }
+
+    orders.forEach(order=>{
+        if(!order.created_at)return;
+        const date=new Date(order.created_at);
+        if(Number.isNaN(date.getTime()))return;
+        const key=getIndiaDate(date);
+        const amount=orderAmount(order);
+
+        if(period==="daily") {
+            const bucket=buckets.find(b=>b.key===key);
+            if(bucket)bucket.revenue+=amount;
+        } else if(period==="weekly") {
+            const bucket=buckets.find(b=>key>=b.start && key<=b.end);
+            if(bucket)bucket.revenue+=amount;
+        } else {
+            const bucket=buckets.find(b=>
+                b.year===date.getFullYear() &&
+                b.month===date.getMonth()
+            );
+            if(bucket)bucket.revenue+=amount;
+        }
+    });
+
+    const container=document.getElementById("revenueChart");
+    container.innerHTML="";
+    const max=Math.max(...buckets.map(b=>b.revenue),1);
+
+    buckets.forEach(bucket=>{
+        const column=document.createElement("div");
+        column.className="chart-column";
+
+        const value=document.createElement("small");
+        value.textContent=bucket.revenue>0?
+            formatMoney(bucket.revenue):"₹0";
+
+        const bar=document.createElement("div");
+        bar.className="chart-bar";
+        bar.style.height=Math.max(3,(bucket.revenue/max)*150)+"px";
+        bar.title=bucket.label+" : "+formatMoney(bucket.revenue);
+
+        const label=document.createElement("span");
+        label.textContent=bucket.label;
+
+        column.append(value,bar,label);
+        container.appendChild(column);
+    });
+}
+
+function renderPaymentAnalytics(orders) {
+    const container=document.getElementById("paymentAnalytics");
+    container.innerHTML="";
+
+    if(!orders.length) {
+        container.innerHTML='<p class="analytics-empty">No payment data available.</p>';
+        return;
+    }
+
+    const methods={};
+    orders.forEach(order=>{
+        const method=order.payment_method||"Unknown";
+        methods[method]=(methods[method]||0)+orderAmount(order);
+    });
+
+    const total=Object.values(methods).reduce((a,b)=>a+b,0);
+
+    Object.entries(methods).sort((a,b)=>b[1]-a[1]).forEach(([method,amount])=>{
+        const row=document.createElement("div");
+        const info=document.createElement("div");
+        info.className="analytics-row";
+
+        const name=document.createElement("span");
+        name.textContent=method;
+
+        const value=document.createElement("strong");
+        value.textContent=formatMoney(amount);
+
+        info.append(name,value);
+
+        const track=document.createElement("div");
+        track.className="progress-track";
+
+        const fill=document.createElement("div");
+        fill.className="progress-fill";
+        fill.style.width=(total ? amount/total*100 : 0)+"%";
+
+        track.appendChild(fill);
+        row.append(info,track);
+        container.appendChild(row);
+    });
+}
+
+function renderPopularItems(orders) {
+    const tbody=document.getElementById("popularItems");
+    tbody.innerHTML="";
+    const items={};
+
+    orders.forEach(order=>{
+        (Array.isArray(order.items)?order.items:[]).forEach(item=>{
+            const name=item.name||"Unknown Item";
+            const qty=Number(item.quantity||0);
+            const price=Number(item.price||0);
+
+            if(!items[name])items[name]={quantity:0,revenue:0};
+            items[name].quantity+=qty;
+            items[name].revenue+=qty*price;
+        });
+    });
+
+    const sorted=Object.entries(items).sort((a,b)=>
+        b[1].quantity-a[1].quantity
+    ).slice(0,10);
+
+    if(!sorted.length) {
+        tbody.innerHTML='<tr><td colspan="3">No food item data available.</td></tr>';
+        return;
+    }
+
+    sorted.forEach(([name,data])=>{
+        const tr=document.createElement("tr");
+        [name,data.quantity,formatMoney(data.revenue)].forEach(value=>{
+            const td=document.createElement("td");
+            td.textContent=value;
+            tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+    });
+}
+
+function renderStatusAnalytics(orders) {
+    const container=document.getElementById("statusAnalytics");
+    container.innerHTML="";
+
+    if(!orders.length) {
+        container.innerHTML='<p class="analytics-empty">No order data available.</p>';
+        return;
+    }
+
+    const statuses={};
+    orders.forEach(order=>{
+        const status=order.status||"Unknown";
+        statuses[status]=(statuses[status]||0)+1;
+    });
+
+    const total=orders.length;
+
+    Object.entries(statuses).sort((a,b)=>b[1]-a[1]).forEach(([status,count])=>{
+        const row=document.createElement("div");
+
+        const info=document.createElement("div");
+        info.className="analytics-row";
+
+        const name=document.createElement("span");
+        name.textContent=status;
+
+        const value=document.createElement("strong");
+        value.textContent=count+" ("+(count/total*100).toFixed(1)+"%)";
+
+        info.append(name,value);
+
+        const track=document.createElement("div");
+        track.className="progress-track";
+
+        const fill=document.createElement("div");
+        fill.className="progress-fill";
+        fill.style.width=(count/total*100)+"%";
+
+        track.appendChild(fill);
+        row.append(info,track);
+        container.appendChild(row);
+    });
 }
 
 /* DASHBOARD */
 
 async function loadDashboard() {
     try {
-        const data = await api("/api/kitchen/orders");
+        const response=await fetch(${API_URL}/api/kitchen/orders);
+        if(!response.ok)throw new Error("Orders could not load");
 
-        allOrders = Array.isArray(data) ? data : [];
+        const orders=await response.json();
+        allOrders=orders;
 
-        const todayOrders = allOrders.filter(order =>
-            isToday(order.created_at)
-        );
-
-        const revenue = todayOrders.reduce((sum, order) =>
-            sum + Number(order.total_amount || 0), 0
-        );
-
-        const paid = todayOrders
-            .filter(order => String(order.payment_status || "").toLowerCase() === "paid")
-            .reduce((sum, order) => sum + Number(order.total_amount || 0), 0);
-
-        const pending = todayOrders
-            .filter(order => String(order.payment_status || "").toLowerCase() !== "paid")
-            .reduce((sum, order) => sum + Number(order.total_amount || 0), 0);
-
-        document.getElementById("totalOrders").textContent = todayOrders.length;
-        document.getElementById("totalRevenue").textContent = money(revenue);
-        document.getElementById("paidRevenue").textContent = money(paid);
-        document.getElementById("pendingPayments").textContent = money(pending);
-
-        document.getElementById("pendingOrders").textContent =
-            todayOrders.filter(o => String(o.status).toLowerCase() === "pending").length;
-
-        document.getElementById("servedOrders").textContent =
-            todayOrders.filter(o => String(o.status).toLowerCase() === "served").length;
-
-        renderRecentOrders();
         renderAnalytics();
 
-    } catch (error) {
-        console.error("Dashboard:", error);
-    }
-}
+        if(historySearched)searchOrderHistory();
 
-function renderRecentOrders() {
-    const rows = allOrders.slice(0, 8);
+        const today=getIndiaDate();
+        const todayOrders=orders.filter(order=>
+            getIndiaDate(order.created_at)===today
+        );
 
-    document.getElementById("recentOrders").innerHTML =
-        rows.length ? rows.map(order => `
-            <tr>
-                <td>#${safe(order.order_id)}</td>
-                <td>${safe(order.customer_name)}</td>
-                <td>${safe(order.table_number || "-")}</td>
-                <td>${money(order.total_amount)}</td>
-                <td><span class="badge">${safe(order.status)}</span></td>
-            </tr>
-        `).join("") :
-        `<tr><td colspan="5" class="empty">No orders found.</td></tr>`;
-}
-
-/* ANALYTICS */
-
-function renderAnalytics() {
-    const days = Number(document.getElementById("analyticsPeriod").value);
-    const cutoff = new Date();
-
-    cutoff.setDate(cutoff.getDate() - days);
-
-    const filtered = allOrders.filter(order =>
-        order.created_at && new Date(order.created_at) >= cutoff
-    );
-
-    const revenue = filtered.reduce((sum, order) =>
-        sum + Number(order.total_amount || 0), 0);
-
-    const paidOrders = filtered.filter(order =>
-        String(order.payment_status || "").toLowerCase() === "paid"
-    );
-
-    const paidRevenue = paidOrders.reduce((sum, order) =>
-        sum + Number(order.total_amount || 0), 0);
-
-    document.getElementById("analyticsRevenue").textContent = money(revenue);
-    document.getElementById("analyticsOrders").textContent = filtered.length;
-    document.getElementById("averageOrder").textContent =
-        money(filtered.length ? revenue / filtered.length : 0);
-    document.getElementById("analyticsPaid").textContent = money(paidRevenue);
-
-    renderRevenueChart(filtered, days);
-    renderPaymentAnalytics(filtered);
-    renderPopularItems(filtered);
-    renderStatusAnalytics(filtered);
-}
-
-function renderRevenueChart(orders, days) {
-    const chart = document.getElementById("revenueChart");
-    const buckets = [];
-
-    const count = days <= 7 ? 7 : days <= 28 ? 4 : 6;
-    const interval = days <= 7 ? 1 : days <= 28 ? 7 : 30;
-
-    for (let i = count - 1; i >= 0; i--) {
-        const start = new Date();
-        start.setDate(start.getDate() - (i * interval));
-
-        const end = new Date(start);
-        end.setDate(end.getDate() + interval);
-
-        const total = orders
-            .filter(order => {
-                const date = new Date(order.created_at);
-                return date >= start && date < end;
-            })
-            .reduce((sum, order) =>
-                sum + Number(order.total_amount || 0), 0);
-
-        buckets.push({
-            label: days <= 7
-                ? start.toLocaleDateString("en-IN", {weekday:"short"})
-                : start.toLocaleDateString("en-IN", {day:"numeric",month:"short"}),
-            total
+        const visibleOrders=orders.filter(order=>{
+            const isActive=!["Served","Completed"].includes(order.status);
+            return isActive||getIndiaDate(order.created_at)===today;
         });
-    }
 
-    const max = Math.max(...buckets.map(item => item.total), 1);
+        const totalRevenue=todayOrders.reduce((sum,order)=>sum+orderAmount(order),0);
+        const paidOrders=todayOrders.filter(order=>
+            String(order.payment_status||"Pending").toLowerCase()==="paid"
+        );
 
-    chart.innerHTML = buckets.map(item => `
-        <div class="bar-item">
-            <small>${money(item.total)}</small>
-            <div class="bar" style="height:${Math.max(3, item.total/max*70)}%"></div>
-            <small>${safe(item.label)}</small>
-        </div>
-    `).join("");
-}
+        const paidTotal=paidOrders.reduce((sum,order)=>sum+orderAmount(order),0);
 
-function renderPaymentAnalytics(orders) {
-    const methods = {};
+        document.getElementById("totalOrders").textContent=todayOrders.length;
+        document.getElementById("totalRevenue").textContent=formatMoney(totalRevenue);
+        document.getElementById("paidRevenue").textContent=formatMoney(paidTotal);
 
-    orders.forEach(order => {
-        const method = order.payment_method || "Unknown";
-        methods[method] = (methods[method] || 0) + 1;
-    });
+        document.getElementById("pendingPayments").textContent=
+            todayOrders.filter(order=>
+                String(order.payment_status||"Pending").toLowerCase()!=="paid"
+            ).length;
 
-    const total = orders.length || 1;
+        document.getElementById("pendingOrders").textContent=
+            orders.filter(order=>
+                ["Pending","Received","Preparing","Ready"].includes(order.status)
+            ).length;
 
-    document.getElementById("paymentAnalytics").innerHTML =
-        Object.entries(methods).length
-        ? Object.entries(methods).map(([name, count]) => `
-            <div>
-                <div class="analytics-row">
-                    <strong>${safe(name)}</strong>
-                    <span>${count} Orders</span>
-                </div>
-                <div class="progress">
-                    <span style="width:${count/total*100}%"></span>
-                </div>
-            </div>
-        `).join("")
-        : `<p class="empty">No payment data available.</p>`;
-}
+        document.getElementById("servedOrders").textContent=
+            todayOrders.filter(order=>
+                ["Served","Completed"].includes(order.status)
+            ).length;
 
-function renderPopularItems(orders) {
-    const items = {};
+        const tbody=document.getElementById("ordersTable");
+        tbody.innerHTML="";
 
-    orders.forEach(order => {
-        (order.items || []).forEach(item => {
-            const name = item.name || "Unknown";
-            items[name] = (items[name] || 0) + Number(item.quantity || 1);
+        visibleOrders.forEach(order=>{
+            const tr=document.createElement("tr");
+            const amount=orderAmount(order);
+            const paymentMethod=order.payment_method||"Cash";
+            const paymentStatus=order.payment_status||"Pending";
+
+            [
+                "#"+order.order_id,
+                order.table_number||"N/A",
+                order.customer_name||"Guest",
+                formatMoney(amount),
+                order.status||"Received",
+                paymentMethod
+            ].forEach((value,index)=>{
+                const td=document.createElement("td");
+                if(index===4) {
+                    const badge=document.createElement("span");
+                    badge.className="status";
+                    badge.textContent=value;
+                    td.appendChild(badge);
+                } else td.textContent=value;
+                tr.appendChild(td);
+            });
+
+            const paymentTd=document.createElement("td");
+            const paymentBadge=document.createElement("span");
+            paymentBadge.className="status "+
+                (paymentStatus.toLowerCase()==="paid"?"paid-status":"pending-status");
+            paymentBadge.textContent=paymentStatus;
+            paymentTd.appendChild(paymentBadge);
+            tr.appendChild(paymentTd);
+
+            const actionTd=document.createElement("td");
+            const billButton=document.createElement("button");
+            billButton.textContent="View Bill";
+            billButton.className="bill-btn";
+            billButton.onclick=()=>showBill(order.order_id);
+            actionTd.appendChild(billButton);
+
+            if(paymentStatus.toLowerCase()==="paid") {
+                const complete=document.createElement("span");
+                complete.textContent="Paid";
+                complete.className="status paid-status";
+                actionTd.appendChild(complete);
+            } else {
+                const paidButton=document.createElement("button");
+                paidButton.textContent="Mark as Paid";
+                paidButton.className="paid-btn";
+                paidButton.onclick=()=>markAsPaid(order.order_id);
+                actionTd.appendChild(paidButton);
+            }
+
+            tr.appendChild(actionTd);
+            tbody.appendChild(tr);
         });
-    });
 
-    const sorted = Object.entries(items)
-        .sort((a,b) => b[1] - a[1])
-        .slice(0, 8);
+        if(!visibleOrders.length) {
+            tbody.innerHTML='<tr><td colspan="8">No orders for today.</td></tr>';
+        }
 
-    document.getElementById("popularItems").innerHTML =
-        sorted.length
-        ? sorted.map(([name, quantity]) => `
-            <div class="analytics-row">
-                <strong>${safe(name)}</strong>
-                <span>${quantity} Sold</span>
-            </div>
-        `).join("")
-        : `<p class="empty">No food sales data available.</p>`;
-}
-
-function renderStatusAnalytics(orders) {
-    const statuses = {};
-
-    orders.forEach(order => {
-        const status = order.status || "Unknown";
-        statuses[status] = (statuses[status] || 0) + 1;
-    });
-
-    const total = orders.length || 1;
-
-    document.getElementById("statusAnalytics").innerHTML =
-        Object.entries(statuses).length
-        ? Object.entries(statuses).map(([status, count]) => `
-            <div>
-                <div class="analytics-row">
-                    <strong>${safe(status)}</strong>
-                    <span>${count} Orders</span>
-                </div>
-                <div class="progress">
-                    <span style="width:${count/total*100}%"></span>
-                </div>
-            </div>
-        `).join("")
-        : `<p class="empty">No order status data available.</p>`;
+    } catch(error) {
+        console.error("Dashboard Error:",error);
+        document.getElementById("ordersTable").innerHTML=
+            '<tr><td colspan="8">Unable to load orders.</td></tr>';
+    }
 }
 
 /* ORDER HISTORY */
 
-function renderOrderHistory() {
-    const search = document.getElementById("orderSearch").value.toLowerCase();
+function searchOrderHistory() {
+    const date=document.getElementById("historyDate").value;
+    const invoiceInput=document.getElementById("historyInvoice").value.trim();
+    const tbody=document.getElementById("historyTable");
+    const count=document.getElementById("historyCount");
 
-    const filtered = allOrders.filter(order =>
-        String(order.order_id).includes(search) ||
-        String(order.customer_name || "").toLowerCase().includes(search)
-    );
+    if(!date&&!invoiceInput) {
+        historySearched=false;
+        count.textContent="Please select a date or enter an invoice number.";
+        tbody.innerHTML='<tr><td colspan="7">Enter search details above.</td></tr>';
+        return;
+    }
 
-    document.getElementById("orderHistory").innerHTML =
-        filtered.length
-        ? filtered.map(order => `
-            <tr>
-                <td>#${safe(order.order_id)}</td>
-                <td>${safe(order.customer_name)}</td>
-                <td>${safe(order.table_number || "-")}</td>
-                <td>${money(order.total_amount)}</td>
-                <td>${safe(order.payment_status || "-")}</td>
-                <td><span class="badge">${safe(order.status)}</span></td>
-            </tr>
-        `).join("")
-        : `<tr><td colspan="6" class="empty">No orders found.</td></tr>`;
+    historySearched=true;
+    const invoiceNumber=invoiceInput.replace(/^#/,"");
+
+    const filteredOrders=allOrders.filter(order=>{
+        const orderDate=getIndiaDate(order.created_at);
+        const matchesDate=!date||orderDate===date;
+        const matchesInvoice=!invoiceNumber||
+            String(order.order_id).toLowerCase()===invoiceNumber.toLowerCase();
+        return matchesDate&&matchesInvoice;
+    });
+
+    tbody.innerHTML="";
+    count.textContent="Found "+filteredOrders.length+" invoice(s).";
+
+    if(!filteredOrders.length) {
+        tbody.innerHTML='<tr><td colspan="7">No invoice found for the entered details.</td></tr>';
+        return;
+    }
+
+    filteredOrders.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+
+    filteredOrders.forEach(order=>{
+        const tr=document.createElement("tr");
+        const dateText=order.created_at?
+            new Date(order.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"N/A";
+        const paymentStatus=order.payment_status||"Pending";
+
+        [
+            "#"+order.order_id,dateText,order.table_number||"N/A",
+            order.customer_name||"Guest",formatMoney(orderAmount(order))
+        ].forEach(value=>{
+            const td=document.createElement("td");
+            td.textContent=value;
+            tr.appendChild(td);
+        });
+
+        const paymentTd=document.createElement("td");
+        const paymentBadge=document.createElement("span");
+        paymentBadge.className="status "+
+            (paymentStatus.toLowerCase()==="paid"?"paid-status":"pending-status");
+        paymentBadge.textContent=paymentStatus;
+        paymentTd.appendChild(paymentBadge);
+        tr.appendChild(paymentTd);
+
+        const actionTd=document.createElement("td");
+        const billButton=document.createElement("button");
+        billButton.textContent="View Bill";
+        billButton.className="bill-btn";
+        billButton.onclick=()=>showBill(order.order_id);
+        actionTd.appendChild(billButton);
+        tr.appendChild(actionTd);
+        tbody.appendChild(tr);
+    });
+}
+
+function clearHistoryFilters() {
+    document.getElementById("historyDate").value="";
+    document.getElementById("historyInvoice").value="";
+    historySearched=false;
+    document.getElementById("historyCount").textContent=
+        "Enter a date or invoice number to search.";
+    document.getElementById("historyTable").innerHTML=
+        '<tr><td colspan="7">Search invoices to view history.</td></tr>';
+}
+
+/* CUSTOMER BILL */
+
+function showBill(orderId) {
+    const order=allOrders.find(o=>Number(o.order_id)===Number(orderId));
+
+    if(!order) {
+        alert("Order details not found.");
+        return;
+    }
+
+    const items=Array.isArray(order.items)?order.items:[];
+    const date=order.created_at?
+        new Date(order.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"N/A";
+
+    document.getElementById("billDetails").innerHTML=`
+        <div class="bill-details"><span>Invoice / Order ID:</span><strong>#${escapeHTML(order.order_id)}</strong></div>
+        <div class="bill-details"><span>Table Number:</span><strong>${escapeHTML(order.table_number||"N/A")}</strong></div>
+        <div class="bill-details"><span>Customer:</span><strong>${escapeHTML(order.customer_name||"Guest")}</strong></div>
+        <div class="bill-details"><span>Date & Time:</span><strong>${escapeHTML(date)}</strong></div>
+        <div class="bill-details"><span>Order Status:</span><strong>${escapeHTML(order.status||"Received")}</strong></div>
+    `;
+
+    const tbody=document.getElementById("billItems");
+    tbody.innerHTML="";
+
+    items.forEach(item=>{
+        const quantity=Number(item.quantity||0);
+        const price=Number(item.price||0);
+        const tr=document.createElement("tr");
+
+        [
+            item.name||"Food Item",quantity,formatMoney(price),
+            formatMoney(quantity*price)
+        ].forEach(value=>{
+            const td=document.createElement("td");
+            td.textContent=value;
+            tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+    });
+
+    if(!items.length) {
+        tbody.innerHTML='<tr><td colspan="4">No items found.</td></tr>';
+    }
+
+    document.getElementById("billTotal").textContent=
+        "Total Amount: "+formatMoney(orderAmount(order));
+
+    document.getElementById("billPaymentDetails").innerHTML=`
+        <div class="bill-details"><span>Payment Method:</span><strong>${escapeHTML(order.payment_method||"Cash")}</strong></div>
+        <div class="bill-details"><span>Payment Status:</span><strong>${escapeHTML(order.payment_status||"Pending")}</strong></div>
+    `;
+
+    document.getElementById("billModal").style.display="flex";
+}
+
+function closeBill() {
+    document.getElementById("billModal").style.display="none";
+}
+
+function closeBillOutside(event) {
+    if(event.target.id==="billModal")closeBill();
+}
+
+function printBill() {
+    window.print();
+}
+
+/* PAYMENT UPDATE */
+
+async function markAsPaid(orderId) {
+    if(!confirm("Have you verified the actual payment? Mark this order as Paid?"))return;
+
+    try {
+        const response=await fetch(${API_URL}/api/orders/${orderId}/payment,{
+            method:"PATCH",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({payment_status:"Paid"})
+        });
+
+        const result=await response.json();
+        if(!response.ok)throw new Error(result.error||"Payment update failed");
+
+        alert("Payment status updated successfully.");
+        await loadDashboard();
+
+    } catch(error) {
+        alert("Payment update error: "+error.message);
+    }
 }
 
 /* MENU MANAGEMENT */
 
 async function loadMenu() {
+    const message=document.getElementById("menuMessage");
+
     try {
-        const data = await api("/api/menu");
-        allMenuItems = Array.isArray(data) ? data : [];
+        const response=await fetch(${API_URL}/api/menu);
+        if(!response.ok)throw new Error("Menu could not load");
 
-        document.getElementById("menuItems").innerHTML =
-            allMenuItems.length
-            ? allMenuItems.map(item => `
-                <tr>
-                    <td>${safe(item.id)}</td>
-                    <td>${safe(item.name)}</td>
-                    <td>${safe(item.category)}</td>
-                    <td>${money(item.price)}</td>
-                    <td>
-                        <button class="action" onclick="editMenu(${Number(item.id)})">Edit</button>
-                        <button class="action danger" onclick="deleteMenu(${Number(item.id)})">Delete</button>
-                    </td>
-                </tr>
-            `).join("")
-            : `<tr><td colspan="5" class="empty">No menu items found.</td></tr>`;
+        menuItems=await response.json();
+        const tbody=document.getElementById("menuTable");
+        tbody.innerHTML="";
 
-    } catch (error) {
-        console.error("Menu:", error);
+        menuItems.forEach(item=>{
+            const tr=document.createElement("tr");
+
+            [
+                item.id,item.name,item.category,formatMoney(item.price),
+                item.is_available?"Available":"Unavailable"
+            ].forEach(value=>{
+                const td=document.createElement("td");
+                td.textContent=value;
+                tr.appendChild(td);
+            });
+
+            const actions=document.createElement("td");
+            const editButton=document.createElement("button");
+            editButton.textContent="Edit";
+            editButton.className="edit-btn";
+            editButton.onclick=()=>editItem(item.id);
+
+            const deleteButton=document.createElement("button");
+            deleteButton.textContent="Delete";
+            deleteButton.className="delete-btn";
+            deleteButton.onclick=()=>deleteItem(item.id);
+
+            actions.append(editButton,deleteButton);
+            tr.appendChild(actions);
+            tbody.appendChild(tr);
+        });
+
+        if(!menuItems.length) {
+            tbody.innerHTML='<tr><td colspan="6">No menu items found.</td></tr>';
+        }
+        message.textContent="";
+
+    } catch(error) {
+        message.textContent="Menu Error: "+error.message;
     }
 }
 
-document.getElementById("menuForm").addEventListener("submit", async function(e) {
+document.getElementById("menuForm").addEventListener("submit",async function(e) {
     e.preventDefault();
+    const id=document.getElementById("itemId").value;
 
-    const item = {
-        name: document.getElementById("foodName").value,
-        category: document.getElementById("foodCategory").value,
-        price: Number(document.getElementById("foodPrice").value),
-        image_url: document.getElementById("foodImage").value
+    const data={
+        name:document.getElementById("name").value.trim(),
+        category:document.getElementById("category").value.trim(),
+        price:Number(document.getElementById("price").value),
+        image_url:document.getElementById("image").value.trim(),
+        description:document.getElementById("description").value.trim(),
+        is_available:document.getElementById("availability").value==="true"
     };
 
     try {
-        if (editingMenuId) {
-            await api("/api/menu/" + editingMenuId, {
-                method: "PUT",
-                body: JSON.stringify(item)
-            });
-        } else {
-            await api("/api/menu", {
-                method: "POST",
-                body: JSON.stringify(item)
-            });
-        }
+        const response=await fetch(
+            id?${API_URL}/api/menu/${id}:${API_URL}/api/menu,
+            {
+                method:id?"PUT":"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(data)
+            }
+        );
 
-        resetMenuForm();
-        loadMenu();
-        alert("Menu item saved successfully.");
+        const result=await response.json();
+        if(!response.ok)throw new Error(result.error||"Operation failed");
 
-    } catch (error) {
-        alert("Unable to save menu item. Check your API.");
-        console.error(error);
+        document.getElementById("menuMessage").textContent=
+            result.message||"Menu saved successfully";
+        resetForm();
+        await loadMenu();
+
+    } catch(error) {
+        document.getElementById("menuMessage").textContent="Error: "+error.message;
     }
 });
 
-function editMenu(id) {
-    const item = allMenuItems.find(item => Number(item.id) === id);
-    if (!item) return;
+function editItem(id) {
+    const item=menuItems.find(i=>Number(i.id)===Number(id));
+    if(!item)return;
 
-    editingMenuId = id;
-    document.getElementById("foodName").value = item.name || "";
-    document.getElementById("foodCategory").value = item.category || "";
-    document.getElementById("foodPrice").value = item.price || "";
-    document.getElementById("foodImage").value = item.image_url || "";
+    document.getElementById("itemId").value=item.id;
+    document.getElementById("name").value=item.name;
+    document.getElementById("category").value=item.category;
+    document.getElementById("price").value=item.price;
+    document.getElementById("image").value=item.image_url||"";
+    document.getElementById("description").value=item.description||"";
+    document.getElementById("availability").value=String(item.is_available);
+    document.getElementById("saveBtn").textContent="Update Menu Item";
+    document.getElementById("menuForm").scrollIntoView({behavior:"smooth"});
 }
 
-async function deleteMenu(id) {
-    if (!confirm("Delete this menu item?")) return;
+async function deleteItem(id) {
+    if(!confirm("Are you sure you want to delete this food item?"))return;
 
     try {
-        await api("/api/menu/" + id, {method:"DELETE"});
-        loadMenu();
-    } catch (error) {
-        alert("Unable to delete menu item.");
+        const response=await fetch(${API_URL}/api/menu/${id},{method:"DELETE"});
+        const result=await response.json();
+        if(!response.ok)throw new Error(result.error||"Delete failed");
+
+        document.getElementById("menuMessage").textContent=
+            result.message||"Item deleted successfully";
+        await loadMenu();
+
+    } catch(error) {
+        document.getElementById("menuMessage").textContent="Error: "+error.message;
     }
 }
 
-function resetMenuForm() {
-    editingMenuId = null;
+function resetForm() {
     document.getElementById("menuForm").reset();
+    document.getElementById("itemId").value="";
+    document.getElementById("saveBtn").textContent="Add Menu Item";
 }
 
 /* TABLE MANAGEMENT */
 
 async function loadTables() {
+    const list=document.getElementById("tablesList");
+
     try {
-        const data = await api("/api/tables");
-        allTables = Array.isArray(data) ? data : [];
+        const response=await fetch(${API_URL}/api/tables);
+        if(!response.ok)throw new Error("Tables could not load");
 
-        document.getElementById("tableItems").innerHTML =
-            allTables.length
-            ? allTables.map(table => `
-                <tr>
-                    <td>${safe(table.id)}</td>
-                    <td>${safe(table.table_number)}</td>
-                    <td>${safe(table.capacity || "-")}</td>
-                    <td>
-                        <button class="action danger" onclick="deleteTable(${Number(table.id)})">Delete</button>
-                    </td>
-                </tr>
-            `).join("")
-            : `<tr><td colspan="4" class="empty">No tables found.</td></tr>`;
+        const tables=await response.json();
+        list.innerHTML="";
 
-    } catch (error) {
-        console.error("Tables:", error);
+        if(!tables.length) {
+            list.textContent="No restaurant tables found.";
+            return;
+        }
+
+        tables.forEach(table=>{
+            const card=document.createElement("div");
+            card.className="table-card";
+
+            const info=document.createElement("span");
+            info.textContent=${table.table_number} - Capacity: ${table.capacity};
+
+            const actions=document.createElement("div");
+            actions.className="table-actions";
+
+            const editButton=document.createElement("button");
+            editButton.textContent="Edit";
+            editButton.className="table-edit";
+            editButton.onclick=()=>editTable(table.id,table.table_number,table.capacity);
+
+            const deleteButton=document.createElement("button");
+            deleteButton.textContent="Delete";
+            deleteButton.className="table-delete";
+            deleteButton.onclick=()=>deleteTable(table.id);
+
+            actions.append(editButton,deleteButton);
+            card.append(info,actions);
+            list.appendChild(card);
+        });
+
+        document.getElementById("tableMessage").textContent="";
+
+    } catch(error) {
+        document.getElementById("tableMessage").textContent="Table Error: "+error.message;
     }
 }
 
-document.getElementById("tableForm").addEventListener("submit", async function(e) {
+document.getElementById("tableForm").addEventListener("submit",async function(e) {
     e.preventDefault();
+    const id=document.getElementById("tableId").value;
 
-    const table = {
-        table_number: Number(document.getElementById("tableNumber").value),
-        capacity: Number(document.getElementById("tableCapacity").value)
+    const data={
+        table_number:document.getElementById("tableNumber").value.trim(),
+        capacity:Number(document.getElementById("tableCapacity").value)
     };
 
+    if(!data.table_number||!Number.isInteger(data.capacity)||data.capacity<=0) {
+        alert("Enter a valid table number and capacity.");
+        return;
+    }
+
     try {
-        await api("/api/tables", {
-            method: "POST",
-            body: JSON.stringify(table)
-        });
+        const response=await fetch(
+            id?${API_URL}/api/tables/${id}:${API_URL}/api/tables,
+            {
+                method:id?"PUT":"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(data)
+            }
+        );
 
-        this.reset();
-        loadTables();
-        alert("Table added successfully.");
+        const result=await response.json();
+        if(!response.ok)throw new Error(result.error||"Table operation failed");
 
-    } catch (error) {
-        alert("Unable to add table.");
+        document.getElementById("tableMessage").textContent=
+            result.message||"Table saved successfully";
+
+        resetTableForm();
+        await loadTables();
+        await loadQRCodes();
+
+    } catch(error) {
+        document.getElementById("tableMessage").textContent="Error: "+error.message;
     }
 });
 
+function editTable(id,number,capacity) {
+    document.getElementById("tableId").value=id;
+    document.getElementById("tableNumber").value=number;
+    document.getElementById("tableCapacity").value=capacity;
+    document.getElementById("tableSubmitBtn").textContent="Update Table";
+    document.getElementById("tableForm").scrollIntoView({behavior:"smooth"});
+}
+
 async function deleteTable(id) {
-    if (!confirm("Delete this table?")) return;
+    if(!confirm("Are you sure you want to delete this table?"))return;
 
     try {
-        await api("/api/tables/" + id, {method:"DELETE"});
-        loadTables();
-    } catch (error) {
-        alert("Unable to delete table.");
+        const response=await fetch(${API_URL}/api/tables/${id},{method:"DELETE"});
+        const result=await response.json();
+        if(!response.ok)throw new Error(result.error||"Delete failed");
+
+        document.getElementById("tableMessage").textContent=
+            result.message||"Table deleted successfully";
+
+        await loadTables();
+        await loadQRCodes();
+
+    } catch(error) {
+        document.getElementById("tableMessage").textContent="Error: "+error.message;
     }
 }
 
-/* QR CODES */
+function resetTableForm() {
+    document.getElementById("tableForm").reset();
+    document.getElementById("tableId").value="";
+    document.getElementById("tableSubmitBtn").textContent="Add Table";
+}
+
+/* QR CODE MANAGEMENT */
 
 async function loadQRCodes() {
+    const container=document.getElementById("qrCodeList");
+
     try {
-        const data = await api("/api/tables");
-        const tables = Array.isArray(data) ? data : [];
+        const response=await fetch(${API_URL}/api/tables);
+        if(!response.ok)throw new Error("Tables could not load");
 
-        document.getElementById("qrItems").innerHTML =
-            tables.length
-            ? tables.map(table => `
-                <div class="analytics-row">
-                    <strong>Table ${safe(table.table_number)}</strong>
-                    <span class="badge">QR Code</span>
-                </div>
-            `).join("")
-            : `<p class="empty">No tables available.</p>`;
+        const tables=await response.json();
+        container.innerHTML="";
 
-    } catch (error) {
-        document.getElementById("qrItems").innerHTML =
-            `<p class="empty">Unable to load QR codes.</p>`;
+        if(!tables.length) {
+            container.textContent="No restaurant tables available.";
+            return;
+        }
+
+        tables.forEach(table=>{
+            const qrURL=${API_URL}/qrcodes/${encodeURIComponent(table.table_number)}.png;
+            const card=document.createElement("div");
+            card.className="qr-card";
+
+            const heading=document.createElement("h3");
+            heading.textContent=table.table_number;
+
+            const img=document.createElement("img");
+            img.src=qrURL;
+            img.alt="QR Code "+table.table_number;
+
+            const capacity=document.createElement("p");
+            capacity.textContent="Capacity: "+table.capacity;
+
+            img.onerror=()=>{
+                img.style.display="none";
+                capacity.textContent="QR image not generated for this table.";
+            };
+
+            const actions=document.createElement("div");
+            actions.className="qr-actions";
+
+            const downloadLink=document.createElement("a");
+            downloadLink.href=qrURL;
+            downloadLink.download=table.table_number+".png";
+
+            const downloadButton=document.createElement("button");
+            downloadButton.textContent="Download";
+            downloadButton.className="qr-download";
+            downloadLink.appendChild(downloadButton);
+
+            const printButton=document.createElement("button");
+            printButton.textContent="Print";
+            printButton.className="qr-print";
+            printButton.onclick=()=>printQR(qrURL,table.table_number);
+
+            actions.append(downloadLink,printButton);
+            card.append(heading,img,capacity,actions);
+            container.appendChild(card);
+        });
+
+    } catch(error) {
+        container.textContent="QR Error: "+error.message;
     }
 }
 
-/* INITIAL LOAD */
+function printQR(url,tableNumber) {
+    const printWindow=window.open("","_blank");
+
+    if(!printWindow) {
+        alert("Please allow pop-ups to print QR codes.");
+        return;
+    }
+
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>${escapeHTML(tableNumber)} QR Code</title>
+            <style>
+                body{text-align:center;font-family:Arial;padding:30px}
+                img{width:300px;height:300px}
+            </style>
+        </head>
+        <body>
+            <h2>GRANDVISTA</h2>
+            <h3>${escapeHTML(tableNumber)}</h3>
+            <img src="${url}" onload="window.print()">
+            <p>Scan to View Restaurant Menu</p>
+        </body>
+        </html>
+    `);
+    printWindow.document.close();
+}
+
+/* INITIAL LOADING */
 
 loadDashboard();
 loadMenu();
 loadTables();
 loadQRCodes();
 
-setInterval(loadDashboard, 5000);
+setInterval(loadDashboard,5000);
 
 </script>
-
 </body>
 </html>
