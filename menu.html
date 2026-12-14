@@ -30,8 +30,6 @@ body{
     color:var(--text);
 }
 
-/* HEADER */
-
 header{
     background:var(--dark);
     color:white;
@@ -60,8 +58,6 @@ header a{
 header a:hover{
     color:var(--gold-light);
 }
-
-/* MAIN */
 
 .container{
     max-width:1250px;
@@ -96,11 +92,14 @@ header a:hover{
     letter-spacing:3px;
 }
 
-/* BUTTONS */
-
 button{
     cursor:pointer;
     font-family:Arial,sans-serif;
+}
+
+button:disabled{
+    opacity:.6;
+    cursor:not-allowed;
 }
 
 .primary-btn{
@@ -123,8 +122,6 @@ button{
     padding:12px 18px;
     border-radius:5px;
 }
-
-/* STATS */
 
 .stats{
     display:grid;
@@ -151,8 +148,6 @@ button{
     color:var(--gold);
 }
 
-/* TOOLBAR */
-
 .toolbar{
     background:white;
     padding:18px;
@@ -177,8 +172,6 @@ button{
 .toolbar select:focus{
     border-color:var(--gold);
 }
-
-/* FOOD GRID */
 
 .food-grid{
     display:grid;
@@ -244,6 +237,7 @@ button{
     font-size:11px;
     border-radius:20px;
     font-weight:bold;
+    white-space:nowrap;
 }
 
 .available{
@@ -266,6 +260,7 @@ button{
 
 .food-actions button{
     flex:1;
+    min-width:75px;
     padding:10px 8px;
     border:0;
     border-radius:4px;
@@ -297,7 +292,12 @@ button{
     border-radius:8px;
 }
 
-/* MODAL */
+.loading{
+    text-align:center;
+    padding:40px;
+    color:var(--muted);
+    grid-column:1/-1;
+}
 
 .modal{
     display:none;
@@ -404,8 +404,6 @@ button{
     color:#333;
 }
 
-/* MESSAGE */
-
 #message{
     position:fixed;
     right:20px;
@@ -423,13 +421,6 @@ button{
     background:#a93226;
 }
 
-.loading{
-    text-align:center;
-    padding:40px;
-    color:var(--muted);
-    grid-column:1/-1;
-}
-
 footer{
     background:var(--dark);
     color:#aaa;
@@ -439,8 +430,6 @@ footer{
     font-size:13px;
 }
 
-/* RESPONSIVE */
-
 @media(max-width:950px){
     .food-grid{
         grid-template-columns:repeat(2,1fr);
@@ -448,7 +437,6 @@ footer{
 }
 
 @media(max-width:600px){
-
     header{
         flex-direction:column;
         text-align:center;
@@ -516,8 +504,6 @@ footer{
         </button>
     </div>
 
-    <!-- STATISTICS -->
-
     <section class="stats">
 
         <div class="stat-card">
@@ -536,8 +522,6 @@ footer{
         </div>
 
     </section>
-
-    <!-- SEARCH AND FILTER -->
 
     <section class="toolbar">
 
@@ -563,8 +547,6 @@ footer{
 
     </section>
 
-    <!-- FOOD ITEMS -->
-
     <section class="food-grid" id="foodGrid">
         <div class="loading">Loading menu items...</div>
     </section>
@@ -579,7 +561,7 @@ footer{
 
         <div class="modal-header">
             <h2 id="modalTitle">Add Food Item</h2>
-            <button class="close" onclick="closeModal()">×</button>
+            <button type="button" class="close" onclick="closeModal()">×</button>
         </div>
 
         <form id="foodForm" onsubmit="saveFood(event)">
@@ -588,48 +570,35 @@ footer{
 
             <div class="form-group">
                 <label>Food Name *</label>
-                <input
-                    type="text"
-                    id="foodName"
+                <input type="text" id="foodName"
                     placeholder="Enter food name"
-                    maxlength="100"
-                    required>
+                    maxlength="100" required>
             </div>
 
             <div class="form-group">
                 <label>Category *</label>
-                <input
-                    type="text"
-                    id="foodCategory"
-                    placeholder="Example: Starters, Main Course, Desserts"
-                    maxlength="60"
-                    required>
+                <input type="text" id="foodCategory"
+                    placeholder="Example: Starters, Desserts"
+                    maxlength="60" required>
             </div>
 
             <div class="form-group">
                 <label>Description</label>
-                <textarea
-                    id="foodDescription"
+                <textarea id="foodDescription"
                     placeholder="Enter food description"
                     maxlength="500"></textarea>
             </div>
 
             <div class="form-group">
                 <label>Price (₹) *</label>
-                <input
-                    type="number"
-                    id="foodPrice"
+                <input type="number" id="foodPrice"
                     placeholder="Enter price"
-                    min="0.01"
-                    step="0.01"
-                    required>
+                    min="0.01" step="0.01" required>
             </div>
 
             <div class="form-group">
                 <label>Food Image URL</label>
-                <input
-                    type="url"
-                    id="foodImage"
+                <input type="url" id="foodImage"
                     placeholder="https://example.com/food.jpg"
                     oninput="previewImage()">
 
@@ -650,9 +619,7 @@ footer{
                     SAVE FOOD
                 </button>
 
-                <button
-                    type="button"
-                    class="cancel-btn"
+                <button type="button" class="cancel-btn"
                     onclick="closeModal()">
                     CANCEL
                 </button>
@@ -675,26 +642,13 @@ footer{
 <script>
 "use strict";
 
-/*
-    BACKEND API
-
-    GET     /api/menu
-    POST    /api/menu
-    PUT     /api/menu/:id
-    DELETE  /api/menu/:id
-
-    Expected fields:
-    id, name, category, description,
-    price, image_url, is_available
-*/
-
 const API_URL = "/api/menu";
 
 let foods = [];
 let editingId = null;
+let messageTimer;
 
-/* SAFE HTML */
-
+// SAFE HTML
 function escapeHTML(value){
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&":"&amp;",
@@ -705,27 +659,16 @@ function escapeHTML(value){
     })[char]);
 }
 
-/* AVAILABILITY NORMALIZATION */
-
+// AVAILABILITY
 function isFoodAvailable(food){
-    const value = food.is_available;
-
-    if(value === undefined || value === null){
-        return true;
-    }
-
-    return value === true ||
-           value === 1 ||
-           value === "true" ||
-           value === "1";
+    return food.is_available === true ||
+           food.is_available === "true" ||
+           food.is_available === 1 ||
+           food.is_available === "1";
 }
 
-/* MESSAGE */
-
-let messageTimer;
-
+// MESSAGE
 function showMessage(text,error=false){
-
     const box=document.getElementById("message");
 
     box.textContent=text;
@@ -739,10 +682,8 @@ function showMessage(text,error=false){
     },3500);
 }
 
-/* API RESPONSE */
-
+// API RESPONSE
 async function readResponse(response){
-
     const text=await response.text();
 
     let data={};
@@ -750,49 +691,38 @@ async function readResponse(response){
     try{
         data=text?JSON.parse(text):{};
     }catch{
-        throw new Error("Invalid response from server.");
+        throw new Error("Server returned an invalid response.");
     }
 
     if(!response.ok){
-        throw new Error(
-            data.error ||
-            data.message ||
-            "Server request failed."
-        );
+        throw new Error(data.error||data.message||"Request failed.");
     }
 
     return data;
 }
 
-/* LOAD FOODS */
-
+// LOAD FOODS
 async function loadFoods(){
-
     const grid=document.getElementById("foodGrid");
 
     grid.innerHTML='<div class="loading">Loading menu items...</div>';
 
     try{
-
-        const response=await fetch(API_URL);
+        const response=await fetch(API_URL,{
+            method:"GET",
+            cache:"no-store"
+        });
 
         const result=await readResponse(response);
 
-        foods=Array.isArray(result)
-            ?result
-            :Array.isArray(result.items)
-                ?result.items
-                :Array.isArray(result.menu)
-                    ?result.menu
-                    :[];
+        foods=Array.isArray(result)?result:[];
 
         updateStatistics();
         updateCategoryFilter();
         renderFoods();
 
     }catch(error){
-
-        console.error(error);
+        console.error("Load menu error:",error);
 
         grid.innerHTML=`
             <div class="empty">
@@ -809,32 +739,23 @@ async function loadFoods(){
     }
 }
 
-/* STATISTICS */
-
+// STATISTICS
 function updateStatistics(){
-
     const available=foods.filter(isFoodAvailable).length;
 
     document.getElementById("totalFoods").textContent=foods.length;
-
     document.getElementById("availableFoods").textContent=available;
-
     document.getElementById("unavailableFoods").textContent=
         foods.length-available;
 }
 
-/* CATEGORY FILTER */
-
+// CATEGORY FILTER
 function updateCategoryFilter(){
-
     const select=document.getElementById("categoryFilter");
-
     const oldValue=select.value;
 
     const categories=[
-        ...new Set(
-            foods.map(food=>food.category).filter(Boolean)
-        )
+        ...new Set(foods.map(food=>food.category).filter(Boolean))
     ].sort();
 
     select.innerHTML=
@@ -850,21 +771,17 @@ function updateCategoryFilter(){
     }
 }
 
-/* RENDER FOODS */
-
+// RENDER FOODS
 function renderFoods(){
-
     const grid=document.getElementById("foodGrid");
 
     const search=document.getElementById("searchInput")
         .value.trim().toLowerCase();
 
     const category=document.getElementById("categoryFilter").value;
-
     const availability=document.getElementById("availabilityFilter").value;
 
     const filtered=foods.filter(food=>{
-
         const matchesSearch=
             String(food.name||"").toLowerCase().includes(search);
 
@@ -874,122 +791,101 @@ function renderFoods(){
         const available=isFoodAvailable(food);
 
         const matchesAvailability=
-            availability==="All" ||
-            (availability==="Available"&&available) ||
+            availability==="All"||
+            (availability==="Available"&&available)||
             (availability==="Unavailable"&&!available);
 
         return matchesSearch&&matchesCategory&&matchesAvailability;
     });
 
     if(!filtered.length){
-
         grid.innerHTML=`
             <div class="empty">
                 <h3>No Food Items Found</h3>
-                <p>Add a new food item or change your filters.</p>
+                <p>Try another search or filter.</p>
             </div>
         `;
-
         return;
     }
 
     grid.innerHTML=filtered.map(food=>{
-
         const available=isFoodAvailable(food);
 
-        const image=food.image_url ||
+        const image=food.image_url||
             "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500";
 
         return `
+            <article class="food-card">
 
-        <article class="food-card">
+                <img
+                    class="food-image"
+                    src="${escapeHTML(image)}"
+                    alt="${escapeHTML(food.name)}"
+                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500'">
 
-            <img
-                class="food-image"
-                src="${escapeHTML(image)}"
-                alt="${escapeHTML(food.name)}"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500'">
+                <div class="food-content">
 
-            <div class="food-content">
+                    <div class="food-top">
+                        <div>
+                            <h3>${escapeHTML(food.name)}</h3>
+                            <span class="category">
+                                ${escapeHTML(food.category)}
+                            </span>
+                        </div>
 
-                <div class="food-top">
-
-                    <div>
-                        <h3>${escapeHTML(food.name)}</h3>
-                        <span class="category">
-                            ${escapeHTML(food.category)}
+                        <span class="status ${available?"available":"unavailable"}">
+                            ${available?"AVAILABLE":"UNAVAILABLE"}
                         </span>
                     </div>
 
-                    <span class="status ${available?"available":"unavailable"}">
-                        ${available?"AVAILABLE":"UNAVAILABLE"}
-                    </span>
+                    <p class="food-description">
+                        ${escapeHTML(food.description||"No description available.")}
+                    </p>
 
+                    <div class="food-price">
+                        ₹${Number(food.price).toFixed(2)}
+                    </div>
+
+                    <div class="food-actions">
+
+                        <button class="edit-btn"
+                            onclick="editFood('${String(food.id)}')">
+                            EDIT
+                        </button>
+
+                        <button class="toggle-btn"
+                            onclick="toggleAvailability('${String(food.id)}')">
+                            ${available?"MARK UNAVAILABLE":"MARK AVAILABLE"}
+                        </button>
+
+                        <button class="delete-btn"
+                            onclick="deleteFood('${String(food.id)}')">
+                            DELETE
+                        </button>
+
+                    </div>
                 </div>
-
-                <p class="food-description">
-                    ${escapeHTML(food.description||"No description available.")}
-                </p>
-
-                <div class="food-price">
-                    ₹${Number(food.price).toFixed(2)}
-                </div>
-
-                <div class="food-actions">
-
-                    <button
-                        class="edit-btn"
-                        onclick="editFood(${JSON.stringify(String(food.id))})">
-                        EDIT
-                    </button>
-
-                    <button
-                        class="toggle-btn"
-                        onclick="toggleAvailability(${JSON.stringify(String(food.id))})">
-                        ${available?"MARK UNAVAILABLE":"MARK AVAILABLE"}
-                    </button>
-
-                    <button
-                        class="delete-btn"
-                        onclick="deleteFood(${JSON.stringify(String(food.id))})">
-                        DELETE
-                    </button>
-
-                </div>
-
-            </div>
-
-        </article>
-
+            </article>
         `;
     }).join("");
 }
 
-/* OPEN ADD MODAL */
-
+// OPEN ADD MODAL
 function openAddModal(){
-
     editingId=null;
 
     document.getElementById("foodForm").reset();
-
     document.getElementById("foodId").value="";
-
     document.getElementById("modalTitle").textContent="Add Food Item";
-
     document.getElementById("saveButton").textContent="SAVE FOOD";
-
     document.getElementById("foodAvailability").value="true";
-
     document.getElementById("imagePreview").style.display="none";
 
     document.getElementById("foodModal").style.display="flex";
 }
 
-/* EDIT FOOD */
-
+// EDIT FOOD
 function editFood(id){
-
     const food=foods.find(item=>String(item.id)===String(id));
 
     if(!food){
@@ -1000,24 +896,16 @@ function editFood(id){
     editingId=food.id;
 
     document.getElementById("foodId").value=food.id;
-
     document.getElementById("foodName").value=food.name||"";
-
     document.getElementById("foodCategory").value=food.category||"";
-
-    document.getElementById("foodDescription").value=
-        food.description||"";
-
+    document.getElementById("foodDescription").value=food.description||"";
     document.getElementById("foodPrice").value=food.price;
-
-    document.getElementById("foodImage").value=
-        food.image_url||"";
+    document.getElementById("foodImage").value=food.image_url||"";
 
     document.getElementById("foodAvailability").value=
         String(isFoodAvailable(food));
 
     document.getElementById("modalTitle").textContent="Edit Food Item";
-
     document.getElementById("saveButton").textContent="UPDATE FOOD";
 
     previewImage();
@@ -1025,25 +913,18 @@ function editFood(id){
     document.getElementById("foodModal").style.display="flex";
 }
 
-/* CLOSE MODAL */
-
+// CLOSE MODAL
 function closeModal(){
-
     document.getElementById("foodModal").style.display="none";
-
     document.getElementById("foodForm").reset();
-
     document.getElementById("imagePreview").style.display="none";
 
     editingId=null;
 }
 
-/* IMAGE PREVIEW */
-
+// IMAGE PREVIEW
 function previewImage(){
-
     const url=document.getElementById("foodImage").value.trim();
-
     const image=document.getElementById("imagePreview");
 
     if(!url){
@@ -1051,45 +932,37 @@ function previewImage(){
         return;
     }
 
-    image.src=url;
-    image.style.display="block";
-
     image.onerror=()=>{
         image.style.display="none";
     };
+
+    image.onload=()=>{
+        image.style.display="block";
+    };
+
+    image.src=url;
 }
 
-/* ADD / UPDATE FOOD */
-
+// ADD / UPDATE FOOD
 async function saveFood(event){
-
     event.preventDefault();
 
     const saveButton=document.getElementById("saveButton");
 
     const foodData={
-
         name:document.getElementById("foodName").value.trim(),
-
         category:document.getElementById("foodCategory").value.trim(),
-
-        description:
-            document.getElementById("foodDescription").value.trim(),
-
+        description:document.getElementById("foodDescription").value.trim(),
         price:Number(document.getElementById("foodPrice").value),
-
-        image_url:
-            document.getElementById("foodImage").value.trim(),
-
+        image_url:document.getElementById("foodImage").value.trim(),
         is_available:
             document.getElementById("foodAvailability").value==="true"
-
     };
 
     if(
-        !foodData.name ||
-        !foodData.category ||
-        !Number.isFinite(foodData.price) ||
+        !foodData.name||
+        !foodData.category||
+        !Number.isFinite(foodData.price)||
         foodData.price<=0
     ){
         showMessage("Please enter valid food details.",true);
@@ -1097,26 +970,22 @@ async function saveFood(event){
     }
 
     const isEditing=editingId!==null;
+    const currentId=editingId;
 
     const url=isEditing
-        ?`${API_URL}/${encodeURIComponent(editingId)}`
+        ?`${API_URL}/${encodeURIComponent(currentId)}`
         :API_URL;
 
     saveButton.disabled=true;
     saveButton.textContent="SAVING...";
 
     try{
-
         const response=await fetch(url,{
-
             method:isEditing?"PUT":"POST",
-
             headers:{
                 "Content-Type":"application/json"
             },
-
             body:JSON.stringify(foodData)
-
         });
 
         await readResponse(response);
@@ -1132,50 +1001,41 @@ async function saveFood(event){
         await loadFoods();
 
     }catch(error){
-
-        console.error(error);
-
+        console.error("Save food error:",error);
         showMessage(error.message,true);
 
     }finally{
-
         saveButton.disabled=false;
-
-        saveButton.textContent=
-            isEditing?"UPDATE FOOD":"SAVE FOOD";
+        saveButton.textContent="SAVE FOOD";
     }
 }
 
-/* TOGGLE AVAILABILITY */
-
+// TOGGLE AVAILABILITY
 async function toggleAvailability(id){
-
     const food=foods.find(item=>String(item.id)===String(id));
 
-    if(!food)return;
+    if(!food){
+        showMessage("Food item not found.",true);
+        return;
+    }
 
     const newAvailability=!isFoodAvailable(food);
 
     try{
-
         const response=await fetch(
             `${API_URL}/${encodeURIComponent(id)}`,
             {
                 method:"PUT",
-
                 headers:{
                     "Content-Type":"application/json"
                 },
-
                 body:JSON.stringify({
-
                     name:food.name,
                     category:food.category,
                     description:food.description||"",
                     price:Number(food.price),
                     image_url:food.image_url||"",
                     is_available:newAvailability
-
                 })
             }
         );
@@ -1191,29 +1051,27 @@ async function toggleAvailability(id){
         await loadFoods();
 
     }catch(error){
-
-        console.error(error);
-
+        console.error("Availability update error:",error);
         showMessage(error.message,true);
     }
 }
 
-/* DELETE FOOD */
-
+// DELETE / HIDE FOOD
 async function deleteFood(id){
-
     const food=foods.find(item=>String(item.id)===String(id));
 
-    if(!food)return;
+    if(!food){
+        showMessage("Food item not found.",true);
+        return;
+    }
 
     const confirmed=confirm(
-        `Are you sure you want to delete "${food.name}"?`
+        `Are you sure you want to hide "${food.name}" from the customer menu?`
     );
 
     if(!confirmed)return;
 
     try{
-
         const response=await fetch(
             `${API_URL}/${encodeURIComponent(id)}`,
             {
@@ -1223,30 +1081,24 @@ async function deleteFood(id){
 
         await readResponse(response);
 
-        showMessage("Food item deleted successfully.");
+        showMessage("Food item hidden successfully.");
 
         await loadFoods();
 
     }catch(error){
-
-        console.error(error);
-
+        console.error("Delete food error:",error);
         showMessage(error.message,true);
     }
 }
 
-/* CLOSE MODAL ON OUTSIDE CLICK */
-
+// CLOSE MODAL ON OUTSIDE CLICK
 document.getElementById("foodModal").addEventListener("click",function(event){
-
     if(event.target===this){
         closeModal();
     }
-
 });
 
-/* INITIALIZE */
-
+// INITIALIZE
 loadFoods();
 
 </script>
