@@ -38,7 +38,8 @@ height:100vh;
 padding:25px 15px;
 display:flex;
 flex-direction:column;
-z-index:100
+z-index:100;
+transition:.25s
 }
 
 .brand{
@@ -487,8 +488,7 @@ font-size:11px;
 font-weight:bold
 }
 
-.status-pending,
-.status-received{
+.status-pending,.status-received{
 background:#fff0d1;
 color:#89652c
 }
@@ -503,8 +503,7 @@ background:#dff5e5;
 color:#24723b
 }
 
-.status-served,
-.status-completed{
+.status-served,.status-completed{
 background:#e2f2e6;
 color:#28753c
 }
@@ -654,7 +653,6 @@ margin-bottom:7px
 }
 
 .table-form input{width:100%}
-
 .table-form button{grid-column:1/-1}
 
 .table-status-active{
@@ -744,7 +742,6 @@ width:100%
 .qr-grid{
 grid-template-columns:1fr
 }
-
 .page-heading h1{font-size:22px}
 .stat-card h2{font-size:23px}
 .history-filters{flex-direction:column}
@@ -758,8 +755,6 @@ grid-template-columns:1fr
 <body>
 
 <div class="layout">
-
-<!-- SIDEBAR -->
 
 <aside class="sidebar" id="sidebar">
 
@@ -805,8 +800,6 @@ Version 1.0
 
 </aside>
 
-<!-- MAIN -->
-
 <main class="main">
 
 <div class="topbar">
@@ -830,73 +823,50 @@ Version 1.0
 <section id="dashboard">
 
 <div class="page-heading">
-
 <div>
 <h1>Welcome Back, Admin</h1>
 <p>Monitor your restaurant performance and business activities.</p>
 </div>
-
 <button class="gold-btn" onclick="loadDashboard()">↻ Refresh Dashboard</button>
-
 </div>
 
 <div class="stats">
 
-<div class="stat-card clickable-card"
-onclick="openTodayOrders()"
-title="Click to view today's orders">
-
+<div class="stat-card clickable-card" onclick="openTodayOrders()">
 <div class="stat-top">
 <p>Total Orders Today</p>
 <div class="stat-icon">▤</div>
 </div>
-
 <h2 id="totalOrders">0</h2>
 <small>Click here to view today's orders →</small>
-
 </div>
 
 <div class="stat-card">
-<div class="stat-top">
-<p>Total Revenue Today</p>
-<div class="stat-icon">₹</div>
-</div>
+<div class="stat-top"><p>Total Revenue Today</p><div class="stat-icon">₹</div></div>
 <h2 id="totalRevenue">₹0.00</h2>
 <small>Total sales today</small>
 </div>
 
 <div class="stat-card">
-<div class="stat-top">
-<p>Paid Revenue Today</p>
-<div class="stat-icon">✓</div>
-</div>
+<div class="stat-top"><p>Paid Revenue Today</p><div class="stat-icon">✓</div></div>
 <h2 id="paidRevenue">₹0.00</h2>
 <small>Successfully paid orders</small>
 </div>
 
 <div class="stat-card">
-<div class="stat-top">
-<p>Pending Payments</p>
-<div class="stat-icon">◷</div>
-</div>
+<div class="stat-top"><p>Pending Payments</p><div class="stat-icon">◷</div></div>
 <h2 id="pendingPayments">0</h2>
 <small>Payments awaiting confirmation</small>
 </div>
 
 <div class="stat-card">
-<div class="stat-top">
-<p>Pending Orders</p>
-<div class="stat-icon">⌛</div>
-</div>
+<div class="stat-top"><p>Pending Orders</p><div class="stat-icon">⌛</div></div>
 <h2 id="pendingOrders">0</h2>
 <small>Orders not yet completed</small>
 </div>
 
 <div class="stat-card">
-<div class="stat-top">
-<p>Served Orders Today</p>
-<div class="stat-icon">✓</div>
-</div>
+<div class="stat-top"><p>Served Orders Today</p><div class="stat-icon">✓</div></div>
 <h2 id="servedOrders">0</h2>
 <small>Successfully served today</small>
 </div>
@@ -904,15 +874,11 @@ title="Click to view today's orders">
 </div>
 
 <div class="panel">
-
 <div class="panel-heading">
 <div>
 <h2>Advanced Analytics</h2>
-<p style="font-size:12px;color:#888;margin-top:6px">
-Restaurant revenue and sales performance
-</p>
+<p style="font-size:12px;color:#888;margin-top:6px">Restaurant revenue and sales performance</p>
 </div>
-
 <select id="analyticsPeriod" onchange="renderAnalytics()">
 <option value="daily">Last 7 Days</option>
 <option value="weekly">Last 4 Weeks</option>
@@ -921,27 +887,10 @@ Restaurant revenue and sales performance
 </div>
 
 <div class="analytics-grid">
-
-<div class="analytics-card">
-<p>All-Time Revenue</p>
-<h3 id="analyticsRevenue">₹0.00</h3>
-</div>
-
-<div class="analytics-card">
-<p>Total Orders</p>
-<h3 id="analyticsOrders">0</h3>
-</div>
-
-<div class="analytics-card">
-<p>Average Order Value</p>
-<h3 id="analyticsAverage">₹0.00</h3>
-</div>
-
-<div class="analytics-card">
-<p>Paid Revenue</p>
-<h3 id="analyticsPaid">₹0.00</h3>
-</div>
-
+<div class="analytics-card"><p>All-Time Revenue</p><h3 id="analyticsRevenue">₹0.00</h3></div>
+<div class="analytics-card"><p>Total Orders</p><h3 id="analyticsOrders">0</h3></div>
+<div class="analytics-card"><p>Average Order Value</p><h3 id="analyticsAverage">₹0.00</h3></div>
+<div class="analytics-card"><p>Paid Revenue</p><h3 id="analyticsPaid">₹0.00</h3></div>
 </div>
 </div>
 
@@ -949,16 +898,12 @@ Restaurant revenue and sales performance
 
 <div class="analytics-panel">
 <h3>Revenue Performance</h3>
-<div id="revenueChart" class="chart">
-<p class="empty">Loading chart...</p>
-</div>
+<div id="revenueChart" class="chart"><p class="empty">Loading chart...</p></div>
 </div>
 
 <div class="analytics-panel">
 <h3>Payment Method Breakdown</h3>
-<div id="paymentAnalytics" class="analytics-list">
-<p class="empty">Loading...</p>
-</div>
+<div id="paymentAnalytics" class="analytics-list"><p class="empty">Loading...</p></div>
 </div>
 
 </div>
@@ -967,70 +912,39 @@ Restaurant revenue and sales performance
 
 <div class="analytics-panel">
 <h3>Best-Selling Food Items</h3>
-
 <div class="table-wrap">
 <table class="analytics-table">
-<thead>
-<tr>
-<th>Food Item</th>
-<th>Quantity</th>
-<th>Revenue</th>
-</tr>
-</thead>
-<tbody id="popularItems">
-<tr><td colspan="3">Loading...</td></tr>
-</tbody>
+<thead><tr><th>Food Item</th><th>Quantity</th><th>Revenue</th></tr></thead>
+<tbody id="popularItems"><tr><td colspan="3">Loading...</td></tr></tbody>
 </table>
 </div>
 </div>
 
 <div class="analytics-panel">
 <h3>Order Status Overview</h3>
-<div id="statusAnalytics" class="analytics-list">
-<p class="empty">Loading...</p>
-</div>
+<div id="statusAnalytics" class="analytics-list"><p class="empty">Loading...</p></div>
 </div>
 
 </div>
-
-<p style="font-size:11px;color:#999;margin-top:20px">
-Analytics are calculated from the order records available through the kitchen API.
-</p>
 
 </section>
 
-<!-- ORDERS MANAGEMENT -->
+<!-- ORDERS -->
 
 <section id="orders" style="display:none">
 
 <div class="page-heading">
-
 <div>
 <h1>Orders Management</h1>
 <p id="ordersDescription">Monitor current orders and update their status.</p>
 </div>
-
 <button class="gold-btn" onclick="loadDashboard()">↻ Refresh Orders</button>
-
 </div>
 
 <div class="history-summary">
-
-<div class="history-stat">
-<p>Active Orders</p>
-<h3 id="activeOrders">0</h3>
-</div>
-
-<div class="history-stat">
-<p>Preparing Orders</p>
-<h3 id="preparingOrders">0</h3>
-</div>
-
-<div class="history-stat">
-<p>Ready Orders</p>
-<h3 id="readyOrders">0</h3>
-</div>
-
+<div class="history-stat"><p>Active Orders</p><h3 id="activeOrders">0</h3></div>
+<div class="history-stat"><p>Preparing Orders</p><h3 id="preparingOrders">0</h3></div>
+<div class="history-stat"><p>Ready Orders</p><h3 id="readyOrders">0</h3></div>
 </div>
 
 <div class="panel">
@@ -1041,11 +955,7 @@ Analytics are calculated from the order records available through the kitchen AP
 </div>
 
 <div class="history-filters">
-
-<input id="orderSearch"
-placeholder="Search Order ID or Table..."
-oninput="renderOrders()">
-
+<input id="orderSearch" placeholder="Search Order ID or Table..." oninput="renderOrders()">
 <select id="orderStatusFilter" onchange="renderOrders()">
 <option value="All">All Statuses</option>
 <option value="Pending">Pending</option>
@@ -1054,35 +964,23 @@ oninput="renderOrders()">
 <option value="Ready">Ready</option>
 <option value="Served">Served</option>
 </select>
-
 </div>
 
 <div class="table-wrap">
-
 <table class="history-table">
-
 <thead>
 <tr>
-<th>Order ID</th>
-<th>Table</th>
-<th>Items</th>
-<th>Amount</th>
-<th>Payment</th>
-<th>Status</th>
-<th>Update Status</th>
-<th>Details</th>
+<th>Order ID</th><th>Table</th><th>Items</th><th>Amount</th>
+<th>Payment</th><th>Status</th><th>Update Status</th><th>Details</th>
 </tr>
 </thead>
-
 <tbody id="ordersTableBody">
 <tr><td colspan="8" class="no-data">Loading orders...</td></tr>
 </tbody>
-
 </table>
-
-</div>
 </div>
 
+</div>
 </section>
 
 <!-- ORDER HISTORY -->
@@ -1090,33 +988,17 @@ oninput="renderOrders()">
 <section id="order-history" style="display:none">
 
 <div class="page-heading">
-
 <div>
 <h1>Order History</h1>
 <p>View all restaurant order records.</p>
 </div>
-
 <button class="gold-btn" onclick="loadDashboard()">↻ Refresh History</button>
-
 </div>
 
 <div class="history-summary">
-
-<div class="history-stat">
-<p>Total Orders</p>
-<h3 id="historyTotal">0</h3>
-</div>
-
-<div class="history-stat">
-<p>Total Revenue</p>
-<h3 id="historyRevenue">₹0.00</h3>
-</div>
-
-<div class="history-stat">
-<p>Served Orders</p>
-<h3 id="historyServed">0</h3>
-</div>
-
+<div class="history-stat"><p>Total Orders</p><h3 id="historyTotal">0</h3></div>
+<div class="history-stat"><p>Total Revenue</p><h3 id="historyRevenue">₹0.00</h3></div>
+<div class="history-stat"><p>Served Orders</p><h3 id="historyServed">0</h3></div>
 </div>
 
 <div class="panel">
@@ -1127,10 +1009,7 @@ oninput="renderOrders()">
 </div>
 
 <div class="history-filters">
-
-<input id="historySearch"
-placeholder="Search Order ID, Customer or Table..."
-oninput="renderOrderHistory()">
+<input id="historySearch" placeholder="Search Order ID, Customer or Table..." oninput="renderOrderHistory()">
 
 <select id="historyStatus" onchange="renderOrderHistory()">
 <option value="All">All Statuses</option>
@@ -1144,37 +1023,24 @@ oninput="renderOrderHistory()">
 </select>
 
 <input type="date" id="historyDate" onchange="renderOrderHistory()">
-
 <button class="action-btn" onclick="clearHistoryFilters()">Clear Filters</button>
-
 </div>
 
 <div class="table-wrap">
-
 <table class="history-table">
-
 <thead>
 <tr>
-<th>Order ID</th>
-<th>Customer</th>
-<th>Table</th>
-<th>Date & Time</th>
-<th>Amount</th>
-<th>Payment</th>
-<th>Status</th>
-<th>Action</th>
+<th>Order ID</th><th>Customer</th><th>Table</th><th>Date & Time</th>
+<th>Amount</th><th>Payment</th><th>Status</th><th>Action</th>
 </tr>
 </thead>
-
 <tbody id="historyTableBody">
 <tr><td colspan="8" class="no-data">Loading order history...</td></tr>
 </tbody>
-
 </table>
-
-</div>
 </div>
 
+</div>
 </section>
 
 <!-- TABLE MANAGEMENT -->
@@ -1182,86 +1048,51 @@ oninput="renderOrderHistory()">
 <section id="tables" style="display:none">
 
 <div class="page-heading">
-
 <div>
 <h1>Table Management</h1>
 <p>Add, edit and manage restaurant tables.</p>
 </div>
-
 <button class="gold-btn" onclick="loadTables()">↻ Refresh Tables</button>
-
 </div>
 
 <div class="history-summary">
-
-<div class="history-stat">
-<p>Total Tables</p>
-<h3 id="tableTotal">0</h3>
-</div>
-
-<div class="history-stat">
-<p>Active Tables</p>
-<h3 id="tableActive">0</h3>
-</div>
-
-<div class="history-stat">
-<p>Inactive Tables</p>
-<h3 id="tableInactive">0</h3>
-</div>
-
+<div class="history-stat"><p>Total Tables</p><h3 id="tableTotal">0</h3></div>
+<div class="history-stat"><p>Active Tables</p><h3 id="tableActive">0</h3></div>
+<div class="history-stat"><p>Inactive Tables</p><h3 id="tableInactive">0</h3></div>
 </div>
 
 <div class="panel">
-
-<div class="panel-heading">
-<h2 id="tableFormTitle">Add New Restaurant Table</h2>
-</div>
+<div class="panel-heading"><h2 id="tableFormTitle">Add New Restaurant Table</h2></div>
 
 <form class="table-form" id="tableForm">
 
 <div>
 <label for="tableNumber">Table Number</label>
-<input type="text" id="tableNumber"
-placeholder="Example: TABLE-01" required>
+<input type="text" id="tableNumber" placeholder="Example: TABLE-01" required>
 </div>
 
 <div>
 <label for="tableCapacity">Seating Capacity</label>
-<input type="number" id="tableCapacity"
-placeholder="Example: 4" min="1" required>
+<input type="number" id="tableCapacity" placeholder="Example: 4" min="1" required>
 </div>
 
-<button class="gold-btn" type="submit" id="tableSubmitBtn">
-+ Add Table
-</button>
-
-<button class="secondary-btn" type="button"
-id="cancelEditBtn" style="display:none"
-onclick="resetTableForm()">
-Cancel Edit
-</button>
-
+<button class="gold-btn" type="submit" id="tableSubmitBtn">+ Add Table</button>
 </form>
-
 </div>
 
 <div class="panel">
-
 <div class="panel-heading">
 <h2>Restaurant Tables</h2>
-
 <select id="tableFilter" onchange="renderTables()">
 <option value="All">All Tables</option>
 <option value="Active">Active Tables</option>
 <option value="Inactive">Inactive Tables</option>
 </select>
-
 </div>
 
 <div id="tableManagementGrid" class="table-management-grid">
 <p class="empty">Loading tables...</p>
 </div>
-
 </div>
 
 </section>
@@ -1271,31 +1102,24 @@ Cancel Edit
 <section id="qr-codes" style="display:none">
 
 <div class="page-heading">
-
 <div>
 <h1>QR Code Management</h1>
 <p>View and download restaurant table QR codes.</p>
 </div>
-
 <button class="gold-btn" onclick="loadTables()">↻ Refresh QR Codes</button>
-
 </div>
 
 <div class="panel">
-
 <div class="panel-heading">
 <h2>Table QR Codes</h2>
-
 <select id="qrFilter" onchange="renderQRCodes()">
 <option value="All">All Active Tables</option>
 </select>
-
 </div>
 
 <div id="qrGrid" class="qr-grid">
 <p class="empty">Loading QR codes...</p>
 </div>
-
 </div>
 
 </section>
@@ -1307,32 +1131,25 @@ Cancel Edit
 <!-- ORDER DETAILS MODAL -->
 
 <div class="modal" id="orderModal">
-
 <div class="modal-box">
-
 <div class="modal-header">
 <h2>Order Details</h2>
 <button class="close-btn" onclick="closeOrderModal()">×</button>
 </div>
-
 <div id="orderDetailsContent"></div>
-
 </div>
 </div>
 
 <!-- EDIT TABLE MODAL -->
 
 <div class="modal" id="tableEditModal">
-
 <div class="modal-box">
-
 <div class="modal-header">
 <h2>Edit Restaurant Table</h2>
 <button class="close-btn" onclick="closeTableModal()">×</button>
 </div>
 
 <form id="editTableForm" class="table-form">
-
 <input type="hidden" id="editTableId">
 
 <div>
@@ -1346,9 +1163,7 @@ Cancel Edit
 </div>
 
 <button class="gold-btn" type="submit">Save Changes</button>
-
 </form>
-
 </div>
 </div>
 
@@ -1366,77 +1181,7 @@ function toggleSidebar(){
 document.getElementById("sidebar").classList.toggle("open");
 }
 
-// =====================================
-// NAVIGATION
-// =====================================
-
-function navigateTo(section,link,todayOnly=false){
-
-if(section==="orders"){
-showTodayOrdersOnly=todayOnly;
-}
-
-const sections=[
-"dashboard",
-"orders",
-"order-history",
-"tables",
-"qr-codes"
-];
-
-sections.forEach(id=>{
-document.getElementById(id).style.display=
-id===section?"block":"none";
-});
-
-document.querySelectorAll(".nav-links a").forEach(a=>{
-a.classList.remove("active");
-});
-
-if(link)link.classList.add("active");
-
-const titles={
-dashboard:"Dashboard Overview",
-orders:"Orders Management",
-"order-history":"Order History",
-tables:"Table Management",
-"qr-codes":"QR Code Management"
-};
-
-document.getElementById("topbarTitle").textContent=
-titles[section]||"Dashboard";
-
-document.getElementById("sidebar").classList.remove("open");
-
-if(section==="orders"){
-document.getElementById("ordersDescription").textContent=
-showTodayOrdersOnly
-?"Showing only today's restaurant orders."
-:"Monitor current orders and update their status.";
-
-renderOrders();
-}
-
-if(section==="order-history")renderOrderHistory();
-
-if(section==="tables")loadTables();
-
-if(section==="qr-codes")loadTables();
-}
-
-function openTodayOrders(){
-
-const ordersLink=document.querySelector('.nav-links a[href="#orders"]');
-
-document.getElementById("orderSearch").value="";
-document.getElementById("orderStatusFilter").value="All";
-
-navigateTo("orders",ordersLink,true);
-}
-
-// =====================================
 // COMMON FUNCTIONS
-// =====================================
 
 function getIndiaDate(value=new Date()){
 return new Intl.DateTimeFormat("en-CA",{
@@ -1473,6 +1218,7 @@ return String(status||"unknown").toLowerCase().replace(/[^a-z0-9-]/g,"");
 }
 
 async function apiRequest(url,options={}){
+
 const response=await fetch(url,{
 ...options,
 headers:{
@@ -1490,14 +1236,64 @@ throw new Error(result.error||result.message||"Request failed");
 return result;
 }
 
-// =====================================
+// NAVIGATION
+
+function navigateTo(section,link,todayOnly=false){
+
+if(section==="orders"){
+showTodayOrdersOnly=todayOnly;
+}
+
+const sections=["dashboard","orders","order-history","tables","qr-codes"];
+
+sections.forEach(id=>{
+document.getElementById(id).style.display=id===section?"block":"none";
+});
+
+document.querySelectorAll(".nav-links a").forEach(a=>{
+a.classList.remove("active");
+});
+
+if(link)link.classList.add("active");
+
+const titles={
+dashboard:"Dashboard Overview",
+orders:"Orders Management",
+"order-history":"Order History",
+tables:"Table Management",
+"qr-codes":"QR Code Management"
+};
+
+document.getElementById("topbarTitle").textContent=titles[section]||"Dashboard";
+
+document.getElementById("sidebar").classList.remove("open");
+
+if(section==="orders"){
+document.getElementById("ordersDescription").textContent=
+showTodayOrdersOnly?"Showing only today's restaurant orders.":"Monitor current orders and update their status.";
+renderOrders();
+}
+
+if(section==="order-history")renderOrderHistory();
+
+if(section==="tables"||section==="qr-codes")loadTables();
+}
+
+function openTodayOrders(){
+
+const ordersLink=document.querySelector('.nav-links a[href="#orders"]');
+
+document.getElementById("orderSearch").value="";
+document.getElementById("orderStatusFilter").value="All";
+
+navigateTo("orders",ordersLink,true);
+}
+
 // DASHBOARD DATA
-// =====================================
 
 async function loadDashboard(){
 
 if(isLoading)return;
-
 isLoading=true;
 
 try{
@@ -1505,7 +1301,7 @@ try{
 const orders=await apiRequest("/api/kitchen/orders");
 
 if(!Array.isArray(orders)){
-throw new Error("Invalid orders response");
+throw new Error("Orders API did not return an array.");
 }
 
 allOrders=orders;
@@ -1516,40 +1312,26 @@ const todayOrders=orders.filter(o=>
 o.created_at&&getIndiaDate(o.created_at)===today
 );
 
-const totalRevenue=todayOrders.reduce(
-(s,o)=>s+orderAmount(o),0
-);
+const totalRevenue=todayOrders.reduce((s,o)=>s+orderAmount(o),0);
 
 const paidOrders=todayOrders.filter(o=>
 String(o.payment_status||"").toLowerCase()==="paid"
 );
 
-const paidRevenue=paidOrders.reduce(
-(s,o)=>s+orderAmount(o),0
-);
+const paidRevenue=paidOrders.reduce((s,o)=>s+orderAmount(o),0);
 
 document.getElementById("totalOrders").textContent=todayOrders.length;
-
-document.getElementById("totalRevenue").textContent=
-formatMoney(totalRevenue);
-
-document.getElementById("paidRevenue").textContent=
-formatMoney(paidRevenue);
+document.getElementById("totalRevenue").textContent=formatMoney(totalRevenue);
+document.getElementById("paidRevenue").textContent=formatMoney(paidRevenue);
 
 document.getElementById("pendingPayments").textContent=
-todayOrders.filter(o=>
-String(o.payment_status||"").toLowerCase()!=="paid"
-).length;
+todayOrders.filter(o=>String(o.payment_status||"").toLowerCase()!=="paid").length;
 
 document.getElementById("pendingOrders").textContent=
-orders.filter(o=>
-["Pending","Received","Preparing","Ready"].includes(o.status)
-).length;
+orders.filter(o=>["Pending","Received","Preparing","Ready"].includes(o.status)).length;
 
 document.getElementById("servedOrders").textContent=
-todayOrders.filter(o=>
-["Served","Completed"].includes(o.status)
-).length;
+todayOrders.filter(o=>["Served","Completed"].includes(o.status)).length;
 
 renderAnalytics();
 renderOrderHistorySummary();
@@ -1562,10 +1344,10 @@ console.error("Dashboard Error:",error);
 
 document.getElementById("totalOrders").textContent="Error";
 
-document.getElementById("historyTableBody").innerHTML=
+document.getElementById("ordersTableBody").innerHTML=
 `<tr><td colspan="8" class="no-data">${escapeHTML(error.message)}</td></tr>`;
 
-document.getElementById("ordersTableBody").innerHTML=
+document.getElementById("historyTableBody").innerHTML=
 `<tr><td colspan="8" class="no-data">${escapeHTML(error.message)}</td></tr>`;
 
 }finally{
@@ -1573,9 +1355,7 @@ isLoading=false;
 }
 }
 
-// =====================================
 // ANALYTICS
-// =====================================
 
 function renderAnalytics(){
 
@@ -1587,17 +1367,11 @@ const paid=orders.filter(o=>
 String(o.payment_status||"").toLowerCase()==="paid"
 ).reduce((s,o)=>s+orderAmount(o),0);
 
-document.getElementById("analyticsRevenue").textContent=
-formatMoney(revenue);
-
-document.getElementById("analyticsOrders").textContent=
-orders.length;
-
+document.getElementById("analyticsRevenue").textContent=formatMoney(revenue);
+document.getElementById("analyticsOrders").textContent=orders.length;
 document.getElementById("analyticsAverage").textContent=
 formatMoney(orders.length?revenue/orders.length:0);
-
-document.getElementById("analyticsPaid").textContent=
-formatMoney(paid);
+document.getElementById("analyticsPaid").textContent=formatMoney(paid);
 
 renderRevenueChart(orders);
 renderPaymentAnalytics(orders);
@@ -1614,26 +1388,21 @@ const buckets=[];
 if(period==="daily"){
 
 for(let i=6;i>=0;i--){
-
 const date=new Date(now);
 date.setDate(date.getDate()-i);
 
 buckets.push({
 key:getIndiaDate(date),
 label:date.toLocaleDateString("en-IN",{
-day:"2-digit",
-month:"short",
-timeZone:"Asia/Kolkata"
+day:"2-digit",month:"short",timeZone:"Asia/Kolkata"
 }),
 revenue:0
 });
-
 }
 
 }else if(period==="weekly"){
 
 for(let i=3;i>=0;i--){
-
 const end=new Date(now);
 end.setDate(end.getDate()-i*7);
 
@@ -1646,31 +1415,20 @@ end:getIndiaDate(end),
 label:"Week "+(4-i),
 revenue:0
 });
-
 }
 
 }else{
 
 for(let i=5;i>=0;i--){
-
-const date=new Date(
-now.getFullYear(),
-now.getMonth()-i,
-1
-);
+const date=new Date(now.getFullYear(),now.getMonth()-i,1);
 
 buckets.push({
 year:date.getFullYear(),
 month:date.getMonth(),
-label:date.toLocaleDateString("en-IN",{
-month:"short",
-year:"2-digit"
-}),
+label:date.toLocaleDateString("en-IN",{month:"short",year:"2-digit"}),
 revenue:0
 });
-
 }
-
 }
 
 orders.forEach(order=>{
@@ -1678,7 +1436,6 @@ orders.forEach(order=>{
 if(!order.created_at)return;
 
 const date=new Date(order.created_at);
-
 if(Number.isNaN(date.getTime()))return;
 
 const key=getIndiaDate(date);
@@ -1689,18 +1446,13 @@ bucket=buckets.find(b=>b.key===key);
 }else if(period==="weekly"){
 bucket=buckets.find(b=>key>=b.start&&key<=b.end);
 }else{
-bucket=buckets.find(b=>
-b.year===date.getFullYear()&&
-b.month===date.getMonth()
-);
+bucket=buckets.find(b=>b.year===date.getFullYear()&&b.month===date.getMonth());
 }
 
 if(bucket)bucket.revenue+=orderAmount(order);
-
 });
 
 const container=document.getElementById("revenueChart");
-
 container.innerHTML="";
 
 const max=Math.max(...buckets.map(b=>b.revenue),1);
@@ -1722,15 +1474,12 @@ label.textContent=bucket.label;
 
 column.append(value,bar,label);
 container.appendChild(column);
-
 });
-
 }
 
 function renderPaymentAnalytics(orders){
 
 const container=document.getElementById("paymentAnalytics");
-
 container.innerHTML="";
 
 if(!orders.length){
@@ -1772,9 +1521,7 @@ fill.style.width=(total?amount/total*100:0)+"%";
 track.appendChild(fill);
 row.append(info,track);
 container.appendChild(row);
-
 });
-
 }
 
 function renderPopularItems(orders){
@@ -1790,18 +1537,13 @@ const name=item.name||"Unknown Item";
 const qty=Number(item.quantity||0);
 const price=Number(item.price||0);
 
-if(!items[name]){
-items[name]={quantity:0,revenue:0};
-}
+if(!items[name])items[name]={quantity:0,revenue:0};
 
 items[name].quantity+=qty;
 items[name].revenue+=qty*price;
-
 }));
 
-const sorted=Object.entries(items)
-.sort((a,b)=>b[1].quantity-a[1].quantity)
-.slice(0,10);
+const sorted=Object.entries(items).sort((a,b)=>b[1].quantity-a[1].quantity).slice(0,10);
 
 if(!sorted.length){
 tbody.innerHTML='<tr><td colspan="3">No food item data available.</td></tr>';
@@ -1813,17 +1555,13 @@ sorted.forEach(([name,data])=>{
 const tr=document.createElement("tr");
 
 [name,data.quantity,formatMoney(data.revenue)].forEach(value=>{
-
 const td=document.createElement("td");
 td.textContent=value;
 tr.appendChild(td);
-
 });
 
 tbody.appendChild(tr);
-
 });
-
 }
 
 function renderStatusAnalytics(orders){
@@ -1868,22 +1606,16 @@ fill.style.width=count/orders.length*100+"%";
 track.appendChild(fill);
 row.append(info,track);
 container.appendChild(row);
-
 });
-
 }
 
-// =====================================
 // ORDERS MANAGEMENT
-// =====================================
 
 function renderOrders(){
 
 const tbody=document.getElementById("ordersTableBody");
 
-const search=(document.getElementById("orderSearch").value||"")
-.trim().toLowerCase();
-
+const search=(document.getElementById("orderSearch").value||"").trim().toLowerCase();
 const status=document.getElementById("orderStatusFilter").value;
 
 const active=allOrders.filter(o=>
@@ -1891,10 +1623,8 @@ const active=allOrders.filter(o=>
 );
 
 document.getElementById("activeOrders").textContent=active.length;
-
 document.getElementById("preparingOrders").textContent=
 active.filter(o=>o.status==="Preparing").length;
-
 document.getElementById("readyOrders").textContent=
 active.filter(o=>o.status==="Ready").length;
 
@@ -1906,31 +1636,25 @@ const matchesToday=!showTodayOrdersOnly||
 (o.created_at&&getIndiaDate(o.created_at)===today);
 
 const matchesSearch=
-String(o.order_id).includes(search)||
+String(o.order_id||"").toLowerCase().includes(search)||
 String(o.table_number||"").toLowerCase().includes(search);
 
 const matchesStatus=status==="All"||o.status===status;
 
 return matchesToday&&matchesSearch&&matchesStatus;
-
 });
 
-document.getElementById("activeOrderCount").textContent=
-filtered.length+" orders";
+document.getElementById("activeOrderCount").textContent=filtered.length+" orders";
 
 if(!filtered.length){
-tbody.innerHTML=
-'<tr><td colspan="8" class="no-data">No matching orders found.</td></tr>';
+tbody.innerHTML='<tr><td colspan="8" class="no-data">No matching orders found.</td></tr>';
 return;
 }
 
 tbody.innerHTML=filtered.map(o=>{
 
 const id=Number(o.order_id);
-
-const itemCount=(o.items||[]).reduce(
-(s,i)=>s+Number(i.quantity||0),0
-);
+const itemCount=(o.items||[]).reduce((s,i)=>s+Number(i.quantity||0),0);
 
 const options=["Pending","Received","Preparing","Ready","Served"].map(s=>
 `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`
@@ -1942,28 +1666,13 @@ return `
 <td>${escapeHTML(o.table_number||"N/A")}</td>
 <td>${itemCount} items</td>
 <td><strong>${formatMoney(orderAmount(o))}</strong></td>
-<td>
-${escapeHTML(o.payment_method||"N/A")}<br>
-<small>${escapeHTML(o.payment_status||"N/A")}</small>
-</td>
-<td>
-<span class="status-badge status-${statusClass(o.status)}">
-${escapeHTML(o.status)}
-</span>
-</td>
-<td>
-<select onchange="updateOrderStatus(${id},this.value)">
-${options}
-</select>
-</td>
-<td>
-<button class="action-btn" onclick="viewOrder(${id})">View</button>
-</td>
+<td>${escapeHTML(o.payment_method||"N/A")}<br><small>${escapeHTML(o.payment_status||"N/A")}</small></td>
+<td><span class="status-badge status-${statusClass(o.status)}">${escapeHTML(o.status)}</span></td>
+<td><select onchange="updateOrderStatus(${id},this.value)">${options}</select></td>
+<td><button class="action-btn" onclick="viewOrder(${id})">View</button></td>
 </tr>
 `;
-
 }).join("");
-
 }
 
 async function updateOrderStatus(id,status){
@@ -1975,31 +1684,22 @@ return;
 
 try{
 
-const result=await apiRequest(
-`/api/kitchen/orders/${id}/status`,
-{
+const result=await apiRequest(`/api/kitchen/orders/${id}/status`,{
 method:"PATCH",
 body:JSON.stringify({status})
-}
-);
+});
 
 alert(result.message||"Order status updated successfully!");
-
 await loadDashboard();
 
 }catch(error){
-
 console.error(error);
 alert("Could not update status: "+error.message);
 await loadDashboard();
-
+}
 }
 
-}
-
-// =====================================
 // ORDER HISTORY
-// =====================================
 
 function renderOrderHistorySummary(){
 
@@ -2009,19 +1709,14 @@ document.getElementById("historyRevenue").textContent=
 formatMoney(allOrders.reduce((s,o)=>s+orderAmount(o),0));
 
 document.getElementById("historyServed").textContent=
-allOrders.filter(o=>
-["Served","Completed"].includes(o.status)
-).length;
-
+allOrders.filter(o=>["Served","Completed"].includes(o.status)).length;
 }
 
 function renderOrderHistory(){
 
 const tbody=document.getElementById("historyTableBody");
 
-const search=(document.getElementById("historySearch").value||"")
-.trim().toLowerCase();
-
+const search=(document.getElementById("historySearch").value||"").trim().toLowerCase();
 const status=document.getElementById("historyStatus").value;
 const date=document.getElementById("historyDate").value;
 
@@ -2033,20 +1728,15 @@ String(o.customer_name||"").toLowerCase().includes(search)||
 String(o.table_number||"").toLowerCase().includes(search);
 
 const matchesStatus=status==="All"||o.status===status;
-
-const matchesDate=!date||
-(o.created_at&&getIndiaDate(o.created_at)===date);
+const matchesDate=!date||(o.created_at&&getIndiaDate(o.created_at)===date);
 
 return matchesSearch&&matchesStatus&&matchesDate;
-
 });
 
-document.getElementById("historyCount").textContent=
-filtered.length+" orders";
+document.getElementById("historyCount").textContent=filtered.length+" orders";
 
 if(!filtered.length){
-tbody.innerHTML=
-'<tr><td colspan="8" class="no-data">No matching orders found.</td></tr>';
+tbody.innerHTML='<tr><td colspan="8" class="no-data">No matching orders found.</td></tr>';
 return;
 }
 
@@ -2055,9 +1745,7 @@ tbody.innerHTML=filtered.map(o=>{
 const id=Number(o.order_id);
 
 const orderDate=o.created_at?
-new Date(o.created_at).toLocaleString("en-IN",{
-timeZone:"Asia/Kolkata"
-}):"N/A";
+new Date(o.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"N/A";
 
 return `
 <tr>
@@ -2066,23 +1754,12 @@ return `
 <td>${escapeHTML(o.table_number||"N/A")}</td>
 <td>${escapeHTML(orderDate)}</td>
 <td><strong>${formatMoney(orderAmount(o))}</strong></td>
-<td>
-${escapeHTML(o.payment_method||"N/A")}<br>
-<small>${escapeHTML(o.payment_status||"N/A")}</small>
-</td>
-<td>
-<span class="status-badge status-${statusClass(o.status)}">
-${escapeHTML(o.status)}
-</span>
-</td>
-<td>
-<button class="action-btn" onclick="viewOrder(${id})">View Details</button>
-</td>
+<td>${escapeHTML(o.payment_method||"N/A")}<br><small>${escapeHTML(o.payment_status||"N/A")}</small></td>
+<td><span class="status-badge status-${statusClass(o.status)}">${escapeHTML(o.status)}</span></td>
+<td><button class="action-btn" onclick="viewOrder(${id})">View Details</button></td>
 </tr>
 `;
-
 }).join("");
-
 }
 
 function clearHistoryFilters(){
@@ -2092,18 +1769,13 @@ document.getElementById("historyStatus").value="All";
 document.getElementById("historyDate").value="";
 
 renderOrderHistory();
-
 }
 
-// =====================================
 // ORDER DETAILS
-// =====================================
 
 function viewOrder(id){
 
-const order=allOrders.find(o=>
-Number(o.order_id)===Number(id)
-);
+const order=allOrders.find(o=>Number(o.order_id)===Number(id));
 
 if(!order){
 alert("Order not found");
@@ -2119,79 +1791,41 @@ const itemsHTML=(order.items||[]).map(item=>`
 
 document.getElementById("orderDetailsContent").innerHTML=`
 
-<div class="detail-row">
-<strong>Order ID</strong>
-<span>#${Number(order.order_id)}</span>
-</div>
-
-<div class="detail-row">
-<strong>Customer</strong>
-<span>${escapeHTML(order.customer_name||"Guest")}</span>
-</div>
-
-<div class="detail-row">
-<strong>Table</strong>
-<span>${escapeHTML(order.table_number||"N/A")}</span>
-</div>
+<div class="detail-row"><strong>Order ID</strong><span>#${Number(order.order_id)}</span></div>
+<div class="detail-row"><strong>Customer</strong><span>${escapeHTML(order.customer_name||"Guest")}</span></div>
+<div class="detail-row"><strong>Table</strong><span>${escapeHTML(order.table_number||"N/A")}</span></div>
 
 <div class="detail-row">
 <strong>Order Date</strong>
-<span>${escapeHTML(order.created_at?
-new Date(order.created_at).toLocaleString("en-IN",{
-timeZone:"Asia/Kolkata"
-}):"N/A")}</span>
+<span>${escapeHTML(order.created_at?new Date(order.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"N/A")}</span>
 </div>
 
-<div class="detail-row">
-<strong>Status</strong>
-<span>${escapeHTML(order.status)}</span>
-</div>
-
-<div class="detail-row">
-<strong>Payment Method</strong>
-<span>${escapeHTML(order.payment_method||"N/A")}</span>
-</div>
-
-<div class="detail-row">
-<strong>Payment Status</strong>
-<span>${escapeHTML(order.payment_status||"N/A")}</span>
-</div>
+<div class="detail-row"><strong>Status</strong><span>${escapeHTML(order.status)}</span></div>
+<div class="detail-row"><strong>Payment Method</strong><span>${escapeHTML(order.payment_method||"N/A")}</span></div>
+<div class="detail-row"><strong>Payment Status</strong><span>${escapeHTML(order.payment_status||"N/A")}</span></div>
 
 <div class="detail-items">
 <h3>Ordered Items</h3>
 ${itemsHTML||"<p>No items available.</p>"}
 </div>
 
-<div class="detail-total">
-Total: ${formatMoney(orderAmount(order))}
-</div>
-
+<div class="detail-total">Total: ${formatMoney(orderAmount(order))}</div>
 <br>
-
-<button class="gold-btn" onclick="printOrder(${Number(order.order_id)})">
-Print Receipt
-</button>
-
+<button class="gold-btn" onclick="printOrder(${Number(order.order_id)})">Print Receipt</button>
 `;
 
 document.getElementById("orderModal").classList.add("show");
-
 }
 
 function closeOrderModal(){
 document.getElementById("orderModal").classList.remove("show");
 }
 
-// =====================================
 // PRINT RECEIPT
-// =====================================
 
 function printOrder(id){
 
-const order=allOrders.find(o=>
-Number(o.order_id)===Number(id)
-);
-
+const order=allOrders.find(o=>Number(o.order_id)===Number(id));
 if(!order)return;
 
 const itemsHTML=(order.items||[]).map(item=>`
@@ -2228,7 +1862,6 @@ th{background:#f5f3ef}
 </style>
 </head>
 <body>
-
 <h1>GRANDVISTA</h1>
 <h3>Restaurant Order Receipt</h3>
 
@@ -2236,35 +1869,19 @@ th{background:#f5f3ef}
 <strong>Order ID:</strong> #${Number(order.order_id)}<br>
 <strong>Customer:</strong> ${escapeHTML(order.customer_name||"Guest")}<br>
 <strong>Table:</strong> ${escapeHTML(order.table_number||"N/A")}<br>
-<strong>Date:</strong> ${escapeHTML(order.created_at?
-new Date(order.created_at).toLocaleString("en-IN",{
-timeZone:"Asia/Kolkata"
-}):"N/A")}<br>
+<strong>Date:</strong> ${escapeHTML(order.created_at?new Date(order.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"N/A")}<br>
 <strong>Status:</strong> ${escapeHTML(order.status)}<br>
 <strong>Payment:</strong> ${escapeHTML(order.payment_method||"N/A")}<br>
 <strong>Payment Status:</strong> ${escapeHTML(order.payment_status||"N/A")}
 </div>
 
 <table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Qty</th>
-<th>Price</th>
-<th>Subtotal</th>
-</tr>
-</thead>
+<thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead>
 <tbody>${itemsHTML}</tbody>
 </table>
 
-<div class="total">
-Total: ${formatMoney(orderAmount(order))}
-</div>
-
-<div class="footer">
-Thank you for visiting GrandVista!<br>
-We hope to serve you again.
-</div>
+<div class="total">Total: ${formatMoney(orderAmount(order))}</div>
+<div class="footer">Thank you for visiting GrandVista!<br>We hope to serve you again.</div>
 
 <script>
 window.onload=function(){window.print();};
@@ -2275,12 +1892,9 @@ window.onload=function(){window.print();};
 `);
 
 printWindow.document.close();
-
 }
 
-// =====================================
 // TABLE MANAGEMENT
-// =====================================
 
 async function loadTables(){
 
@@ -2295,7 +1909,7 @@ try{
 const tables=await apiRequest("/api/tables/all");
 
 if(!Array.isArray(tables)){
-throw new Error("Invalid tables response");
+throw new Error("Tables API did not return an array.");
 }
 
 allTables=tables;
@@ -2308,14 +1922,10 @@ updateTableStatistics();
 
 console.error("Table Loading Error:",error);
 
-grid.innerHTML=
-`<p class="empty">${escapeHTML(error.message)}</p>`;
-
-qrGrid.innerHTML=
-`<p class="empty">${escapeHTML(error.message)}</p>`;
+grid.innerHTML=`<p class="empty">${escapeHTML(error.message)}</p>`;
+qrGrid.innerHTML=`<p class="empty">${escapeHTML(error.message)}</p>`;
 
 }
-
 }
 
 function updateTableStatistics(){
@@ -2326,7 +1936,6 @@ const inactive=allTables.length-active.length;
 document.getElementById("tableTotal").textContent=allTables.length;
 document.getElementById("tableActive").textContent=active.length;
 document.getElementById("tableInactive").textContent=inactive;
-
 }
 
 function renderTables(){
@@ -2355,48 +1964,25 @@ const active=table.is_active===true||table.is_active==="true";
 
 return `
 <div class="restaurant-table-card">
-
 <h3>${escapeHTML(table.table_number)}</h3>
 
 <div class="table-info">
 <strong>Table ID:</strong> ${Number(table.id)}<br>
 <strong>Capacity:</strong> ${Number(table.capacity)} Seats<br>
 <strong>Status:</strong>
-<span class="${active?"table-status-active":"table-status-inactive"}">
-${active?"Active":"Inactive"}
-</span>
+<span class="${active?"table-status-active":"table-status-inactive"}">${active?"Active":"Inactive"}</span>
 </div>
 
 <div class="table-actions">
-
 ${active?`
-<button class="action-btn"
-onclick="editTable(${Number(table.id)})">
-Edit
-</button>
-
-<button class="action-btn"
-onclick="showTableQR(${Number(table.id)})">
-View QR
-</button>
-
-<button class="danger-btn"
-onclick="deactivateTable(${Number(table.id)})">
-Deactivate
-</button>
-`:`
-<span style="font-size:12px;color:#999">
-Inactive table
-</span>
-`}
-
+<button class="action-btn" onclick="editTable(${Number(table.id)})">Edit</button>
+<button class="action-btn" onclick="showTableQR(${Number(table.id)})">View QR</button>
+<button class="danger-btn" onclick="deactivateTable(${Number(table.id)})">Deactivate</button>
+`:`<span style="font-size:12px;color:#999">Inactive table</span>`}
 </div>
-
 </div>
 `;
-
 }).join("");
-
 }
 
 // ADD TABLE
@@ -2417,23 +2003,17 @@ try{
 
 const result=await apiRequest("/api/tables",{
 method:"POST",
-body:JSON.stringify({
-table_number,
-capacity
-})
+body:JSON.stringify({table_number,capacity})
 });
 
 alert(result.message||"Table added successfully!");
 
-resetTableForm();
+this.reset();
 await loadTables();
 
 }catch(error){
-
 alert("Could not add table: "+error.message);
-
 }
-
 });
 
 // EDIT TABLE
@@ -2441,7 +2021,6 @@ alert("Could not add table: "+error.message);
 function editTable(id){
 
 const table=allTables.find(t=>Number(t.id)===Number(id));
-
 if(!table)return;
 
 document.getElementById("editTableId").value=table.id;
@@ -2449,7 +2028,6 @@ document.getElementById("editTableNumber").value=table.table_number;
 document.getElementById("editTableCapacity").value=table.capacity;
 
 document.getElementById("tableEditModal").classList.add("show");
-
 }
 
 document.getElementById("editTableForm").addEventListener("submit",async function(event){
@@ -2469,10 +2047,7 @@ try{
 
 const result=await apiRequest(`/api/tables/${id}`,{
 method:"PUT",
-body:JSON.stringify({
-table_number,
-capacity
-})
+body:JSON.stringify({table_number,capacity})
 });
 
 alert(result.message||"Table updated successfully!");
@@ -2481,11 +2056,8 @@ closeTableModal();
 await loadTables();
 
 }catch(error){
-
 alert("Could not update table: "+error.message);
-
 }
-
 });
 
 function closeTableModal(){
@@ -2497,12 +2069,9 @@ document.getElementById("tableEditModal").classList.remove("show");
 async function deactivateTable(id){
 
 const table=allTables.find(t=>Number(t.id)===Number(id));
-
 if(!table)return;
 
-if(!confirm(
-"Are you sure you want to deactivate "+table.table_number+"?"
-)){
+if(!confirm("Are you sure you want to deactivate "+table.table_number+"?")){
 return;
 }
 
@@ -2513,28 +2082,14 @@ method:"DELETE"
 });
 
 alert(result.message||"Table deactivated successfully!");
-
 await loadTables();
 
 }catch(error){
-
 alert("Could not deactivate table: "+error.message);
-
+}
 }
 
-}
-
-// RESET TABLE FORM
-
-function resetTableForm(){
-
-document.getElementById("tableForm").reset();
-
-}
-
-// =====================================
 // QR CODE MANAGEMENT
-// =====================================
 
 function renderQRCodes(){
 
@@ -2550,18 +2105,13 @@ const previousValue=filter.value;
 filter.innerHTML='<option value="All">All Active Tables</option>';
 
 activeTables.forEach(table=>{
-
 const option=document.createElement("option");
 option.value=String(table.id);
 option.textContent=table.table_number;
 filter.appendChild(option);
-
 });
 
-if(
-previousValue==="All"||
-activeTables.some(t=>String(t.id)===previousValue)
-){
+if(previousValue==="All"||activeTables.some(t=>String(t.id)===previousValue)){
 filter.value=previousValue;
 }else{
 filter.value="All";
@@ -2595,7 +2145,6 @@ const qrURL=new URL(qr,window.location.origin).href;
 
 return `
 <div class="qr-card">
-
 <h3>${escapeHTML(table.table_number)}</h3>
 
 <img
@@ -2604,33 +2153,18 @@ alt="QR Code for ${escapeHTML(table.table_number)}"
 onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
 >
 
-<p style="display:none;color:#a52d2d">
-QR image unavailable. Refresh tables to regenerate.
-</p>
+<p style="display:none;color:#a52d2d">QR image unavailable. Refresh tables to regenerate.</p>
 
 <p>Capacity: ${Number(table.capacity)} Seats</p>
-
 <p>Scan to open the table menu.</p>
 
 <div class="table-actions" style="justify-content:center">
-
-<button class="action-btn"
-onclick="downloadQR('${escapeHTML(qrURL)}','${escapeHTML(table.table_number)}')">
-Download QR
-</button>
-
-<button class="action-btn"
-onclick="window.open('${escapeHTML(qrURL)}','_blank')">
-Open QR
-</button>
-
+<button class="action-btn" onclick="downloadQR('${escapeHTML(qrURL)}','${escapeHTML(table.table_number)}')">Download QR</button>
+<button class="action-btn" onclick="window.open('${escapeHTML(qrURL)}','_blank')">Open QR</button>
 </div>
-
 </div>
 `;
-
 }).join("");
-
 }
 
 function showTableQR(id){
@@ -2647,10 +2181,10 @@ const qrLink=document.querySelector('.nav-links a[href="#qr-codes"]');
 navigateTo("qr-codes",qrLink);
 
 document.getElementById("qrFilter").value=String(id);
-
 renderQRCodes();
-
 }
+
+// DOWNLOAD QR - FIXED
 
 async function downloadQR(url,tableNumber){
 
@@ -2663,16 +2197,12 @@ throw new Error("QR image could not be downloaded.");
 }
 
 const blob=await response.blob();
-
 const objectURL=URL.createObjectURL(blob);
 
 const link=document.createElement("a");
 link.href=objectURL;
 
-const safeName=String(tableNumber).replace(
-/[^a-zA-Z0-9_-]/g,
-"_"
-);
+const safeName=String(tableNumber).replace(/[^a-zA-Z0-9_-]/g,"_");
 
 link.download=safeName+"_QR.png";
 
@@ -2683,14 +2213,12 @@ link.remove();
 URL.revokeObjectURL(objectURL);
 
 }catch(error){
-
 alert(error.message);
-
 }
 
-// =====================================
+} // IMPORTANT: downloadQR function closed
+
 // MODAL EVENTS
-// =====================================
 
 document.getElementById("orderModal").addEventListener("click",function(event){
 if(event.target===this)closeOrderModal();
@@ -2700,9 +2228,7 @@ document.getElementById("tableEditModal").addEventListener("click",function(even
 if(event.target===this)closeTableModal();
 });
 
-// =====================================
 // START APPLICATION
-// =====================================
 
 loadDashboard();
 
