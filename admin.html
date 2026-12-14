@@ -2283,12 +2283,12 @@ function renderCustomerMenu(){
             <div class="customer-food-price">
                 ${customerMoney(item.price)}
             </div>
-
-            <button
-                class="customer-add-btn"
-                onclick="addCustomerItem(${Number(item.id)})">
-                + ADD TO CART
-            </button>
+<button
+    type="button"
+    class="customer-add-btn"
+    onclick="addCustomerItem('${String(item.id)}')">
+    + ADD TO CART
+</button>
 
         </div>`;
     }).join("");
