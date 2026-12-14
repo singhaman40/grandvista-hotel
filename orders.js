@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 const db = require("./db");
@@ -22,17 +21,11 @@ router.post("/", async (req, res) => {
         });
     }
 
-    const paymentMethod = String(payment_method || "Cash").trim();
+    const paymentMethod = payment_method || "Cash";
 
     if (!["Cash", "UPI"].includes(paymentMethod)) {
         return res.status(400).json({
             error: "Invalid payment method"
-        });
-    }
-
-    if (customer_name && String(customer_name).trim().length > 100) {
-        return res.status(400).json({
-            error: "Customer name is too long"
         });
     }
 
@@ -41,11 +34,9 @@ router.post("/", async (req, res) => {
     try {
 
         client = await db.connect();
-
         await client.query("BEGIN");
 
-        // FIND ACTIVE RESTAURANT TABLE
-
+        // FIND RESTAURANT TABLE
         const cleanTableNumber = String(table_number).trim();
 
         const table = await client.query(
@@ -57,13 +48,11 @@ router.post("/", async (req, res) => {
         );
 
         if (table.rows.length === 0) {
-            throw new Error("Invalid or inactive table number");
+            throw new Error("Invalid table number: " + cleanTableNumber);
         }
 
-        // CALCULATE ORDER TOTAL
-
+        // CALCULATE TOTAL
         let total = 0;
-
         const orderItems = [];
 
         for (const item of items) {
@@ -74,10 +63,9 @@ router.post("/", async (req, res) => {
             if (
                 !Number.isInteger(quantity) ||
                 quantity <= 0 ||
-                !Number.isInteger(menuItemId) ||
-                menuItemId <= 0
+                !Number.isInteger(menuItemId)
             ) {
-                throw new Error("Invalid menu item or quantity");
+                throw new Error("Invalid item or quantity");
             }
 
             const menu = await client.query(
@@ -89,27 +77,22 @@ router.post("/", async (req, res) => {
             );
 
             if (menu.rows.length === 0) {
-                throw new Error("Menu item not available: " + menuItemId);
+                throw new Error("Menu item not available");
             }
 
             const price = Number(menu.rows[0].price);
-
-            if (!Number.isFinite(price) || price < 0) {
-                throw new Error("Invalid menu item price");
-            }
 
             total += price * quantity;
 
             orderItems.push({
                 id: menu.rows[0].id,
-                price,
-                quantity
+                price: price,
+                quantity: quantity
             });
         }
 
         // CREATE ORDER
-
-        const orderResult = await client.query(
+        const order = await client.query(
             `INSERT INTO orders
             (
                 table_id,
@@ -120,21 +103,17 @@ router.post("/", async (req, res) => {
                 payment_method,
                 payment_status
             )
-            VALUES
-            ($1, $2, $3, $3, 'Received', $4, 'Pending')
+            VALUES ($1, $2, $3, $3, 'Received', $4, 'Pending')
             RETURNING *`,
             [
                 table.rows[0].id,
-                String(customer_name || "Guest").trim(),
+                customer_name || "Guest",
                 total,
                 paymentMethod
             ]
         );
 
-        const newOrder = orderResult.rows[0];
-
         // SAVE ORDER ITEMS
-
         for (const item of orderItems) {
 
             await client.query(
@@ -148,20 +127,19 @@ router.post("/", async (req, res) => {
                 )
                 VALUES ($1, $2, $3, $4, $4)`,
                 [
-                    newOrder.id,
+                    order.rows[0].id,
                     item.id,
                     item.quantity,
                     item.price
                 ]
             );
-
         }
 
         await client.query("COMMIT");
 
-        return res.status(201).json({
+        res.status(201).json({
             message: "Order placed successfully",
-            order: newOrder
+            order: order.rows[0]
         });
 
     } catch (error) {
@@ -172,7 +150,7 @@ router.post("/", async (req, res) => {
 
         console.error("Order Error:", error);
 
-        return res.status(400).json({
+        res.status(400).json({
             error: error.message
         });
 
@@ -187,7 +165,7 @@ router.post("/", async (req, res) => {
 });
 
 // ======================================
-// ADMIN: MARK CASH PAYMENT AS PAID
+// ADMIN: MARK PAYMENT AS PAID
 // ======================================
 
 router.patch("/:id/payment", async (req, res) => {
@@ -195,7 +173,6 @@ router.patch("/:id/payment", async (req, res) => {
     try {
 
         const orderId = Number(req.params.id);
-
         const { payment_status } = req.body;
 
         if (!Number.isInteger(orderId) || orderId <= 0) {
@@ -210,55 +187,30 @@ router.patch("/:id/payment", async (req, res) => {
             });
         }
 
-        // ONLY ALLOW CASH ORDERS TO BE MARKED
-        // PAID THROUGH THIS CASH-RECEIVED ACTION.
-
         const result = await db.query(
             `UPDATE orders
              SET payment_status = 'Paid'
              WHERE id = $1
-             AND LOWER(TRIM(payment_method)) = 'cash'
-             AND LOWER(TRIM(payment_status)) <> 'paid'
              RETURNING id, payment_method, payment_status, total_amount`,
             [orderId]
         );
 
         if (result.rowCount === 0) {
-
-            const existing = await db.query(
-                `SELECT id, payment_method, payment_status
-                 FROM orders
-                 WHERE id = $1`,
-                [orderId]
-            );
-
-            if (existing.rowCount === 0) {
-                return res.status(404).json({
-                    error: "Order not found"
-                });
-            }
-
-            if (String(existing.rows[0].payment_method).toLowerCase() !== "cash") {
-                return res.status(400).json({
-                    error: "This action is only available for cash orders"
-                });
-            }
-
-            return res.status(400).json({
-                error: "Payment is already marked as PAID"
+            return res.status(404).json({
+                error: "Order not found"
             });
         }
 
-        return res.json({
-            message: "Cash payment received and marked as PAID",
+        res.json({
+            message: "Payment status updated successfully",
             order: result.rows[0]
         });
 
     } catch (error) {
 
-        console.error("Payment Update Error:", error);
+        console.error("Payment Update Error:", error.message);
 
-        return res.status(500).json({
+        res.status(500).json({
             error: error.message
         });
 
@@ -266,8 +218,5 @@ router.patch("/:id/payment", async (req, res) => {
 
 });
 
-// ======================================
 // EXPORT ROUTER
-// ======================================
-
 module.exports = router;
