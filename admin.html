@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GrandVista | Admin Dashboard</title>
+<title>GrandVista | Hotel Management</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -198,9 +198,7 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
 .qr-card img{width:180px;height:180px;object-fit:contain;border:1px solid var(--border);padding:8px;border-radius:8px;background:white}
 .qr-card p{font-size:12px;color:#777;margin-top:10px}
 
-.menu-form{
-display:grid;grid-template-columns:1fr 1fr;gap:15px
-}
+.menu-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .menu-form .full{grid-column:1/-1}
 .menu-form button{grid-column:1/-1}
 .menu-card{overflow:hidden}
@@ -215,13 +213,41 @@ border-radius:7px;background:#f1eee8;margin-bottom:14px
 .unavailable{color:#a52d2d;font-weight:bold;font-size:12px}
 .menu-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .menu-toolbar input{flex:1;min-width:180px}
-
 .menu-empty-image{
 height:170px;display:grid;place-items:center;background:#f1eee8;
 border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 }
-
 .menu-toggle{display:none;border:0;background:none;font-size:23px;cursor:pointer}
+
+/* CUSTOMER QR ORDERING */
+
+#customerApp{display:none;min-height:100vh;background:#f5f3ef}
+.customer-header{background:#171713;color:white;padding:25px 5%;text-align:center}
+.customer-header h1{color:#c5a66a;letter-spacing:4px;font-family:Georgia,serif}
+.customer-header p{color:#ddd;margin-top:8px;font-size:13px}
+.customer-container{max-width:1200px;margin:auto;padding:30px 20px}
+.customer-welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.customer-welcome h2{color:#765d34;font-family:Georgia,serif}
+.customer-welcome p{color:#777;margin-top:7px}
+.customer-layout{display:grid;grid-template-columns:1fr 350px;gap:22px;align-items:start}
+.customer-food-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.customer-food-card,.customer-cart{background:white;border:1px solid #e9e4da;border-radius:10px;padding:17px}
+.customer-food-card img{width:100%;height:170px;object-fit:cover;border-radius:7px;background:#f1eee8}
+.customer-food-card h3{color:#765d34;margin-top:13px}
+.customer-food-card p{color:#777;font-size:13px;margin-top:7px;line-height:1.5}
+.customer-food-price{color:#765d34;font-size:19px;font-weight:bold;margin:12px 0}
+.customer-add-btn{background:#9b783c;color:white;border:0;border-radius:5px;padding:10px 15px;cursor:pointer;width:100%;font-weight:bold}
+.customer-add-btn:hover{background:#765d34}
+.customer-cart{position:sticky;top:20px}
+.customer-cart h2{color:#765d34;margin-bottom:18px}
+.customer-cart-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee;font-size:13px}
+.customer-quantity{display:flex;align-items:center;gap:9px;margin-top:8px}
+.customer-quantity button{border:1px solid #ddd;background:#f5f3ef;padding:4px 9px;border-radius:4px;cursor:pointer}
+.customer-cart-total{display:flex;justify-content:space-between;font-weight:bold;font-size:19px;color:#765d34;padding:18px 0}
+.customer-cart input,.customer-cart select{width:100%;margin:7px 0 14px}
+.customer-place-btn{width:100%;padding:13px;background:#171713;color:#c5a66a;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+.customer-place-btn:disabled{opacity:.5;cursor:not-allowed}
+.customer-message{padding:12px;border-radius:6px;margin-bottom:15px;display:none;font-size:13px}
 
 @media(max-width:1100px){
 .analytics-grid{grid-template-columns:repeat(2,1fr)}
@@ -236,6 +262,10 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 .content{padding:20px}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:800px){
+.customer-layout{grid-template-columns:1fr}
+.customer-cart{position:static}
+}
 @media(max-width:550px){
 .stats,.analytics-grid,.analytics-two,.history-summary,
 .table-management-grid,.qr-grid,.menu-grid{grid-template-columns:1fr}
@@ -245,11 +275,14 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 .history-filters input,.history-filters select{width:100%}
 .table-form,.menu-form{grid-template-columns:1fr}
 .menu-form .full{grid-column:auto}
+.customer-food-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
+
+<!-- ADMIN DASHBOARD -->
 
 <div class="layout">
 
@@ -604,6 +637,71 @@ border-radius:7px;margin-bottom:14px;color:#999;font-size:35px
 </main>
 </div>
 
+<!-- CUSTOMER QR ORDERING -->
+
+<div id="customerApp">
+
+<header class="customer-header">
+<h1>GRANDVISTA</h1>
+<p>RESTAURANT • FOOD ORDERING</p>
+</header>
+
+<main class="customer-container">
+
+<div class="customer-welcome">
+<div>
+<h2>Welcome to GrandVista</h2>
+<p>Explore our menu and order your favourite food.</p>
+</div>
+<strong id="customerTableLabel">Table: Loading...</strong>
+</div>
+
+<div id="customerMessage" class="customer-message"></div>
+
+<div class="customer-layout">
+
+<section>
+<h2 style="margin-bottom:18px;color:#765d34">Our Food Menu</h2>
+<div id="customerFoodGrid" class="customer-food-grid">
+<p>Loading menu...</p>
+</div>
+</section>
+
+<aside class="customer-cart">
+
+<h2>Your Cart</h2>
+
+<div id="customerCartItems">
+<p class="empty">Your cart is empty.</p>
+</div>
+
+<div class="customer-cart-total">
+<span>Total</span>
+<span id="customerCartTotal">₹0.00</span>
+</div>
+
+<label>Your Name</label>
+<input type="text" id="customerName" placeholder="Enter your name" maxlength="80">
+
+<label>Payment Method</label>
+<select id="customerPayment">
+<option value="Cash">Cash</option>
+<option value="UPI">UPI</option>
+</select>
+
+<button class="customer-place-btn" id="customerPlaceButton" onclick="placeCustomerOrder()" disabled>
+PLACE ORDER
+</button>
+
+<p style="font-size:11px;color:#999;margin-top:12px;line-height:1.5">
+UPI selection records your payment method. Online payment processing is not enabled.
+</p>
+
+</aside>
+</div>
+</main>
+</div>
+
 <!-- ORDER MODAL -->
 
 <div class="modal" id="orderModal">
@@ -637,6 +735,8 @@ let allMenuItems=[];
 let isLoading=false;
 let showTodayOrdersOnly=false;
 
+/* COMMON FUNCTIONS */
+
 function toggleSidebar(){
 document.getElementById("sidebar").classList.toggle("open");
 }
@@ -668,7 +768,7 @@ return String(status||"unknown").toLowerCase().replace(/[^a-z0-9-]/g,"");
 }
 
 async function apiRequest(url,options={}){
-const response=await fetch(url,{
+const response=await fetch(API_URL+url,{
 ...options,
 headers:{
 ...(options.body?{"Content-Type":"application/json"}:{}),
@@ -680,7 +780,7 @@ if(!response.ok)throw new Error(result.error||result.message||"Request failed");
 return result;
 }
 
-// NAVIGATION
+/* NAVIGATION */
 
 function navigateTo(section,link,todayOnly=false){
 
@@ -722,7 +822,7 @@ document.getElementById("orderStatusFilter").value="All";
 navigateTo("orders",link,true);
 }
 
-// DASHBOARD
+/* DASHBOARD */
 
 async function loadDashboard(){
 
@@ -769,7 +869,7 @@ isLoading=false;
 }
 }
 
-// ANALYTICS
+/* ANALYTICS */
 
 function renderAnalytics(){
 
@@ -951,7 +1051,7 @@ container.appendChild(row);
 });
 }
 
-// ORDERS
+/* ORDERS */
 
 function renderOrders(){
 
@@ -1013,7 +1113,7 @@ await loadDashboard();
 }
 }
 
-// ORDER HISTORY
+/* ORDER HISTORY */
 
 function renderOrderHistorySummary(){
 document.getElementById("historyTotal").textContent=allOrders.length;
@@ -1066,7 +1166,7 @@ document.getElementById("historyDate").value="";
 renderOrderHistory();
 }
 
-// ORDER DETAILS
+/* ORDER DETAILS */
 
 function viewOrder(id){
 
@@ -1138,7 +1238,7 @@ th{background:#f5f3ef}
 printWindow.document.close();
 }
 
-// MENU MANAGEMENT
+/* MENU MANAGEMENT */
 
 async function loadMenu(){
 
@@ -1365,7 +1465,7 @@ alert("Could not delete food item: "+error.message);
 }
 }
 
-// TABLE MANAGEMENT
+/* TABLE MANAGEMENT */
 
 async function loadTables(){
 
@@ -1510,7 +1610,7 @@ alert("Could not deactivate table: "+error.message);
 }
 }
 
-// QR CODE MANAGEMENT
+/* QR CODE MANAGEMENT */
 
 function renderQRCodes(){
 
@@ -1592,7 +1692,237 @@ alert(error.message);
 }
 }
 
-// MODAL EVENTS
+/* CUSTOMER QR ORDERING SYSTEM */
+
+const customerTable = new URLSearchParams(
+window.location.search
+).get("table");
+
+let customerMenu=[];
+let customerCart=[];
+let customerSubmitting=false;
+
+function customerMoney(amount){
+return "₹"+Number(amount||0).toLocaleString("en-IN",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
+}
+
+function showCustomerMessage(message,success=false){
+
+const box=document.getElementById("customerMessage");
+
+box.style.display="block";
+box.style.background=success?"#e2f2e6":"#ffe5e5";
+box.style.color=success?"#28753c":"#a52d2d";
+box.textContent=message;
+}
+
+async function loadCustomerMenu(){
+
+const grid=document.getElementById("customerFoodGrid");
+grid.innerHTML='<p>Loading menu...</p>';
+
+try{
+
+const result=await apiRequest("/api/menu/available");
+
+if(!Array.isArray(result)){
+throw new Error("Menu API did not return an array.");
+}
+
+customerMenu=result.filter(item=>
+item.is_available===true||item.is_available==="true"
+);
+
+renderCustomerMenu();
+
+}catch(error){
+
+grid.innerHTML=`<p class="empty">${escapeHTML(error.message)}</p>`;
+
+}
+}
+
+function renderCustomerMenu(){
+
+const grid=document.getElementById("customerFoodGrid");
+
+if(!customerMenu.length){
+grid.innerHTML='<p>No food items available right now.</p>';
+return;
+}
+
+grid.innerHTML=customerMenu.map(item=>{
+
+const image=item.image_url
+?`<img src="${escapeHTML(item.image_url)}" alt="${escapeHTML(item.name)}" onerror="this.style.display='none'">`
+:"";
+
+return `
+<div class="customer-food-card">
+${image}
+<h3>${escapeHTML(item.name)}</h3>
+<p>${escapeHTML(item.description||"Delicious food from GrandVista.")}</p>
+<div class="customer-food-price">${customerMoney(item.price)}</div>
+<button class="customer-add-btn" onclick="addCustomerItem(${Number(item.id)})">
++ ADD TO CART
+</button>
+</div>
+`;
+
+}).join("");
+}
+
+function addCustomerItem(id){
+
+const item=customerMenu.find(x=>Number(x.id)===Number(id));
+if(!item)return;
+
+const existing=customerCart.find(x=>Number(x.menu_item_id)===Number(id));
+
+if(existing){
+existing.quantity++;
+}else{
+customerCart.push({
+menu_item_id:Number(item.id),
+name:item.name,
+price:Number(item.price),
+quantity:1
+});
+}
+
+renderCustomerCart();
+}
+
+function changeCustomerQuantity(id,change){
+
+const item=customerCart.find(x=>Number(x.menu_item_id)===Number(id));
+if(!item)return;
+
+item.quantity+=change;
+
+if(item.quantity<=0){
+customerCart=customerCart.filter(x=>Number(x.menu_item_id)!==Number(id));
+}
+
+renderCustomerCart();
+}
+
+function renderCustomerCart(){
+
+const container=document.getElementById("customerCartItems");
+const totalElement=document.getElementById("customerCartTotal");
+const button=document.getElementById("customerPlaceButton");
+
+if(!customerCart.length){
+
+container.innerHTML='<p class="empty">Your cart is empty.</p>';
+totalElement.textContent=customerMoney(0);
+button.disabled=true;
+return;
+}
+
+let total=0;
+
+container.innerHTML=customerCart.map(item=>{
+
+const subtotal=item.price*item.quantity;
+total+=subtotal;
+
+return `
+<div class="customer-cart-item">
+<div>
+<strong>${escapeHTML(item.name)}</strong>
+<div class="customer-quantity">
+<button onclick="changeCustomerQuantity(${item.menu_item_id},-1)">−</button>
+<span>${item.quantity}</span>
+<button onclick="changeCustomerQuantity(${item.menu_item_id},1)">+</button>
+</div>
+</div>
+<strong>${customerMoney(subtotal)}</strong>
+</div>
+`;
+
+}).join("");
+
+totalElement.textContent=customerMoney(total);
+button.disabled=customerSubmitting;
+}
+
+async function placeCustomerOrder(){
+
+if(customerSubmitting)return;
+
+if(!customerTable){
+showCustomerMessage("Table number is missing.");
+return;
+}
+
+if(!customerCart.length){
+showCustomerMessage("Please add food items to your cart.");
+return;
+}
+
+const customerName=document.getElementById("customerName").value.trim();
+const paymentMethod=document.getElementById("customerPayment").value;
+
+const payload={
+table_number:customerTable,
+customer_name:customerName||"Guest",
+payment_method:paymentMethod,
+items:customerCart.map(item=>({
+menu_item_id:item.menu_item_id,
+quantity:item.quantity
+}))
+};
+
+const button=document.getElementById("customerPlaceButton");
+
+customerSubmitting=true;
+button.disabled=true;
+button.textContent="PLACING ORDER...";
+
+try{
+
+const result=await apiRequest("/api/orders",{
+method:"POST",
+body:JSON.stringify(payload)
+});
+
+const orderId=result.order?.order_id??result.order?.id??"";
+
+customerCart=[];
+renderCustomerCart();
+
+document.getElementById("customerName").value="";
+
+showCustomerMessage(
+"Your order has been placed successfully!"+
+(orderId?" Order ID: #"+orderId:""),
+true
+);
+
+button.textContent="ORDER PLACED";
+
+}catch(error){
+
+showCustomerMessage("Order failed: "+error.message);
+button.textContent="PLACE ORDER";
+
+}finally{
+
+customerSubmitting=false;
+
+if(customerCart.length){
+button.disabled=false;
+}
+
+}
+}
+
+/* MODAL EVENTS */
 
 document.getElementById("orderModal").addEventListener("click",function(event){
 if(event.target===this)closeOrderModal();
@@ -1602,10 +1932,31 @@ document.getElementById("tableEditModal").addEventListener("click",function(even
 if(event.target===this)closeTableModal();
 });
 
-// START APPLICATION
+/* START APPLICATION */
+
+if(customerTable){
+
+// CUSTOMER MODE: QR SCAN
+
+document.querySelector(".layout").style.display="none";
+document.getElementById("customerApp").style.display="block";
+
+document.getElementById("customerTableLabel").textContent=
+"Table: "+customerTable;
+
+loadCustomerMenu();
+renderCustomerCart();
+
+}else{
+
+// ADMIN MODE: NORMAL DASHBOARD
+
+document.getElementById("customerApp").style.display="none";
 
 loadDashboard();
 setInterval(loadDashboard,5000);
+
+}
 
 </script>
 </body>
