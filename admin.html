@@ -12,6 +12,7 @@
 :root{
 --gold:#9b783c;
 --gold-light:#c5a66a;
+--gold-dark:#765d34;
 --dark:#171713;
 --sidebar:#202019;
 --bg:#f5f3ef;
@@ -127,6 +128,7 @@ z-index:50;
 }
 
 .topbar h3{font-size:17px}
+
 .admin-user{
 display:flex;
 align-items:center;
@@ -161,7 +163,12 @@ margin-bottom:25px;
 }
 
 .page-heading h1{font-size:27px}
-.page-heading p{color:var(--muted);font-size:13px;margin-top:7px}
+
+.page-heading p{
+color:var(--muted);
+font-size:13px;
+margin-top:7px;
+}
 
 .gold-btn{
 background:var(--gold);
@@ -173,7 +180,7 @@ cursor:pointer;
 font-weight:bold;
 }
 
-.gold-btn:hover{background:#765d34}
+.gold-btn:hover{background:var(--gold-dark)}
 
 /* STATISTICS */
 
@@ -247,11 +254,12 @@ margin-bottom:20px;
 
 .panel-heading h2{font-size:18px}
 
-select{
+select,input{
 padding:10px 13px;
 border:1px solid #ddd5c8;
 border-radius:6px;
 background:white;
+outline:none;
 }
 
 /* ANALYTICS */
@@ -270,6 +278,7 @@ border-radius:9px;
 }
 
 .analytics-card p{font-size:12px;color:#777}
+
 .analytics-card h3{
 font-size:23px;
 color:var(--gold);
@@ -325,7 +334,6 @@ min-width:17px;
 max-width:55px;
 background:linear-gradient(to top,var(--gold-dark),var(--gold-light));
 border-radius:5px 5px 0 0;
-transition:height .3s;
 }
 
 .chart-column span{font-size:10px;color:#777}
@@ -383,6 +391,207 @@ color:var(--gold-dark);
 .table-wrap{overflow-x:auto}
 .empty{color:#999;font-size:13px;padding:15px 0}
 
+/* ORDER HISTORY */
+
+.history-summary{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-bottom:22px;
+}
+
+.history-stat{
+background:#faf9f6;
+border:1px solid var(--border);
+padding:18px;
+border-radius:8px;
+}
+
+.history-stat p{
+font-size:12px;
+color:#777;
+}
+
+.history-stat h3{
+font-size:23px;
+color:var(--gold-dark);
+margin-top:10px;
+}
+
+.history-filters{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-bottom:20px;
+}
+
+.history-filters input{
+flex:1;
+min-width:180px;
+}
+
+.history-filters select{
+min-width:145px;
+}
+
+.history-table{
+width:100%;
+border-collapse:collapse;
+min-width:850px;
+}
+
+.history-table th,
+.history-table td{
+padding:14px 12px;
+text-align:left;
+border-bottom:1px solid #eee;
+font-size:13px;
+}
+
+.history-table th{
+background:#f7f4ee;
+color:var(--gold-dark);
+font-size:12px;
+}
+
+.history-table tr:hover{
+background:#faf9f6;
+}
+
+.status-badge{
+display:inline-block;
+padding:6px 10px;
+border-radius:20px;
+font-size:11px;
+font-weight:bold;
+}
+
+.status-pending,
+.status-received{
+background:#fff0d1;
+color:#89652c;
+}
+
+.status-preparing{
+background:#e5edff;
+color:#315b9c;
+}
+
+.status-ready{
+background:#dff5e5;
+color:#24723b;
+}
+
+.status-served,
+.status-completed{
+background:#e2f2e6;
+color:#28753c;
+}
+
+.status-cancelled{
+background:#ffe5e5;
+color:#a52d2d;
+}
+
+.action-btn{
+border:0;
+background:var(--dark);
+color:var(--gold-light);
+padding:8px 11px;
+border-radius:5px;
+cursor:pointer;
+font-size:12px;
+}
+
+.action-btn:hover{
+background:var(--gold);
+color:white;
+}
+
+.no-data{
+text-align:center;
+padding:35px;
+color:#888;
+}
+
+/* MODAL */
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.55);
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+z-index:500;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+background:white;
+width:100%;
+max-width:600px;
+max-height:90vh;
+overflow-y:auto;
+border-radius:10px;
+padding:25px;
+}
+
+.modal-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.modal-header h2{
+font-family:Georgia,serif;
+}
+
+.close-btn{
+border:0;
+background:none;
+font-size:25px;
+cursor:pointer;
+}
+
+.detail-row{
+display:flex;
+justify-content:space-between;
+gap:15px;
+padding:12px 0;
+border-bottom:1px solid #eee;
+font-size:13px;
+}
+
+.detail-items{
+margin-top:20px;
+}
+
+.detail-items h3{
+margin-bottom:12px;
+font-size:16px;
+}
+
+.detail-items p{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:10px 0;
+border-bottom:1px solid #eee;
+font-size:13px;
+}
+
+.detail-total{
+text-align:right;
+font-size:19px;
+font-weight:bold;
+margin-top:20px;
+color:var(--gold-dark);
+}
+
 /* MOBILE */
 
 .menu-toggle{
@@ -408,9 +617,13 @@ cursor:pointer;
 }
 
 @media(max-width:550px){
-.stats,.analytics-grid,.analytics-two{grid-template-columns:1fr}
+.stats,.analytics-grid,.analytics-two,
+.history-summary{grid-template-columns:1fr}
 .page-heading h1{font-size:22px}
 .stat-card h2{font-size:23px}
+.history-filters{flex-direction:column}
+.history-filters input,
+.history-filters select{width:100%}
 }
 </style>
 </head>
@@ -431,9 +644,16 @@ cursor:pointer;
 <p class="nav-title">MAIN MENU</p>
 
 <nav class="nav-links">
-<a href="admin.html" class="active"><span>▦</span>Dashboard</a>
+<a href="#dashboard" class="active" onclick="navigateTo('dashboard',this)">
+<span>▦</span>Dashboard
+</a>
+
 <a href="orders.html"><span>▤</span>Orders</a>
-<a href="order-history.html"><span>◷</span>Order History</a>
+
+<a href="#order-history" onclick="navigateTo('order-history',this)">
+<span>◷</span>Order History
+</a>
+
 <a href="menu.html"><span>♨</span>Menu Management</a>
 <a href="tables.html"><span>▦</span>Table Management</a>
 <a href="qr-codes.html"><span>▧</span>QR Code Management</a>
@@ -446,34 +666,42 @@ Version 1.0
 
 </aside>
 
-<!-- MAIN CONTENT -->
+<!-- MAIN -->
 
 <main class="main">
 
 <div class="topbar">
+
 <div style="display:flex;align-items:center;gap:15px">
 <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
-<h3>Dashboard Overview</h3>
+<h3 id="topbarTitle">Dashboard Overview</h3>
 </div>
 
 <div class="admin-user">
 <div class="user-icon">A</div>
 <span>Administrator</span>
 </div>
+
 </div>
 
 <div class="content">
 
+<!-- DASHBOARD SECTION -->
+
+<section id="dashboard">
+
 <div class="page-heading">
+
 <div>
 <h1>Welcome Back, Admin</h1>
 <p>Monitor your restaurant performance and business activities.</p>
 </div>
 
 <button class="gold-btn" onclick="loadDashboard()">↻ Refresh Dashboard</button>
+
 </div>
 
-<!-- TODAY'S STATS -->
+<!-- TODAY STATS -->
 
 <div class="stats">
 
@@ -550,6 +778,7 @@ Restaurant revenue and sales performance
 <option value="weekly">Last 4 Weeks</option>
 <option value="monthly">Last 6 Months</option>
 </select>
+
 </div>
 
 <div class="analytics-grid">
@@ -575,10 +804,9 @@ Restaurant revenue and sales performance
 </div>
 
 </div>
-
 </div>
 
-<!-- REVENUE CHART + PAYMENT -->
+<!-- CHARTS -->
 
 <div class="analytics-two">
 
@@ -598,12 +826,11 @@ Restaurant revenue and sales performance
 
 </div>
 
-<!-- POPULAR ITEMS + STATUS -->
-
 <div class="analytics-two">
 
 <div class="analytics-panel">
 <h3>Best-Selling Food Items</h3>
+
 <div class="table-wrap">
 <table class="analytics-table">
 <thead>
@@ -613,18 +840,22 @@ Restaurant revenue and sales performance
 <th>Revenue</th>
 </tr>
 </thead>
+
 <tbody id="popularItems">
 <tr><td colspan="3">Loading...</td></tr>
 </tbody>
 </table>
 </div>
+
 </div>
 
 <div class="analytics-panel">
 <h3>Order Status Overview</h3>
+
 <div id="statusAnalytics" class="analytics-list">
 <p class="empty">Loading...</p>
 </div>
+
 </div>
 
 </div>
@@ -633,124 +864,348 @@ Restaurant revenue and sales performance
 Analytics are calculated from the order records available through the kitchen API.
 </p>
 
+</section>
+
+<!-- ORDER HISTORY SECTION -->
+
+<section id="order-history" style="display:none">
+
+<div class="page-heading">
+
+<div>
+<h1>Order History</h1>
+<p>View and manage all restaurant order records.</p>
+</div>
+
+<button class="gold-btn" onclick="loadDashboard()">
+↻ Refresh History
+</button>
+
+</div>
+
+<!-- HISTORY SUMMARY -->
+
+<div class="history-summary">
+
+<div class="history-stat">
+<p>Total Orders</p>
+<h3 id="historyTotal">0</h3>
+</div>
+
+<div class="history-stat">
+<p>Total Revenue</p>
+<h3 id="historyRevenue">₹0.00</h3>
+</div>
+
+<div class="history-stat">
+<p>Served Orders</p>
+<h3 id="historyServed">0</h3>
+</div>
+
+</div>
+
+<!-- FILTERS -->
+
+<div class="panel">
+
+<div class="panel-heading">
+<h2>All Restaurant Orders</h2>
+<span id="historyCount" style="font-size:12px;color:#888">0 orders</span>
+</div>
+
+<div class="history-filters">
+
+<input
+type="text"
+id="historySearch"
+placeholder="Search Order ID, Customer or Table..."
+oninput="renderOrderHistory()"
+>
+
+<select id="historyStatus" onchange="renderOrderHistory()">
+<option value="All">All Statuses</option>
+<option value="Pending">Pending</option>
+<option value="Received">Received</option>
+<option value="Preparing">Preparing</option>
+<option value="Ready">Ready</option>
+<option value="Served">Served</option>
+<option value="Completed">Completed</option>
+<option value="Cancelled">Cancelled</option>
+</select>
+
+<input
+type="date"
+id="historyDate"
+onchange="renderOrderHistory()"
+>
+
+<button class="action-btn" onclick="clearHistoryFilters()">
+Clear Filters
+</button>
+
+</div>
+
+<div class="table-wrap">
+
+<table class="history-table">
+
+<thead>
+<tr>
+<th>Order ID</th>
+<th>Customer</th>
+<th>Table</th>
+<th>Date & Time</th>
+<th>Amount</th>
+<th>Payment</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="historyTableBody">
+
+<tr>
+<td colspan="8" class="no-data">
+Loading order history...
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
 </div>
 </main>
+</div>
+
+<!-- ORDER DETAILS MODAL -->
+
+<div class="modal" id="orderModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h2>Order Details</h2>
+<button class="close-btn" onclick="closeOrderModal()">×</button>
+</div>
+
+<div id="orderDetailsContent"></div>
+
+</div>
+
 </div>
 
 <script>
 "use strict";
 
 const API_URL = "";
+
 let allOrders = [];
+let isLoading = false;
+
+/* NAVIGATION */
 
 function toggleSidebar(){
 document.getElementById("sidebar").classList.toggle("open");
 }
 
-function getIndiaDate(value = new Date()){
+function navigateTo(section,link){
+
+document.getElementById("dashboard").style.display =
+section==="dashboard" ? "block" : "none";
+
+document.getElementById("order-history").style.display =
+section==="order-history" ? "block" : "none";
+
+document.querySelectorAll(".nav-links a").forEach(a=>{
+a.classList.remove("active");
+});
+
+if(link)link.classList.add("active");
+
+document.getElementById("topbarTitle").textContent =
+section==="dashboard" ? "Dashboard Overview" : "Order History";
+
+document.getElementById("sidebar").classList.remove("open");
+
+if(section==="order-history"){
+renderOrderHistory();
+}
+
+}
+
+/* HELPERS */
+
+function getIndiaDate(value=new Date()){
+
 return new Intl.DateTimeFormat("en-CA",{
 timeZone:"Asia/Kolkata",
 year:"numeric",
 month:"2-digit",
 day:"2-digit"
 }).format(new Date(value));
+
 }
 
 function formatMoney(amount){
+
 return "₹"+Number(amount || 0).toLocaleString("en-IN",{
 minimumFractionDigits:2,
 maximumFractionDigits:2
 });
+
 }
 
 function orderAmount(order){
 return Number(order.total_amount ?? order.total ?? 0);
 }
 
-/* DASHBOARD DATA */
+function escapeHTML(value){
+
+return String(value ?? "").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+
+}
+
+function statusClass(status){
+
+return String(status || "unknown")
+.toLowerCase()
+.replace(/[^a-z0-9-]/g,"");
+
+}
+
+/* LOAD DASHBOARD AND HISTORY DATA */
 
 async function loadDashboard(){
 
+if(isLoading)return;
+
+isLoading=true;
+
 try{
 
-const response = await fetch(`${API_URL}/api/kitchen/orders`);
-
-if(!response.ok) throw new Error("Orders could not load");
-
-const orders = await response.json();
-
-if(!Array.isArray(orders)) throw new Error("Invalid orders response");
-
-allOrders = orders;
-
-const today = getIndiaDate();
-
-const todayOrders = orders.filter(order =>
-order.created_at && getIndiaDate(order.created_at) === today
+const response=await fetch(
+`${API_URL}/api/kitchen/orders`,
+{cache:"no-store"}
 );
 
-const totalRevenue = todayOrders.reduce(
+if(!response.ok){
+throw new Error("Orders could not load. HTTP "+response.status);
+}
+
+const orders=await response.json();
+
+if(!Array.isArray(orders)){
+throw new Error("Invalid orders response");
+}
+
+allOrders=orders;
+
+const today=getIndiaDate();
+
+const todayOrders=orders.filter(order=>
+order.created_at && getIndiaDate(order.created_at)===today
+);
+
+const totalRevenue=todayOrders.reduce(
 (sum,order)=>sum+orderAmount(order),0
 );
 
-const paidOrders = todayOrders.filter(order =>
-String(order.payment_status || "").toLowerCase() === "paid"
+const paidOrders=todayOrders.filter(order=>
+String(order.payment_status || "").toLowerCase()==="paid"
 );
 
-const paidRevenue = paidOrders.reduce(
+const paidRevenue=paidOrders.reduce(
 (sum,order)=>sum+orderAmount(order),0
 );
 
-document.getElementById("totalOrders").textContent = todayOrders.length;
-document.getElementById("totalRevenue").textContent = formatMoney(totalRevenue);
-document.getElementById("paidRevenue").textContent = formatMoney(paidRevenue);
+document.getElementById("totalOrders").textContent=todayOrders.length;
 
-document.getElementById("pendingPayments").textContent =
-todayOrders.filter(order =>
-String(order.payment_status || "").toLowerCase() !== "paid"
+document.getElementById("totalRevenue").textContent=
+formatMoney(totalRevenue);
+
+document.getElementById("paidRevenue").textContent=
+formatMoney(paidRevenue);
+
+document.getElementById("pendingPayments").textContent=
+todayOrders.filter(order=>
+String(order.payment_status || "").toLowerCase()!=="paid"
 ).length;
 
-document.getElementById("pendingOrders").textContent =
-orders.filter(order =>
+document.getElementById("pendingOrders").textContent=
+orders.filter(order=>
 ["Pending","Received","Preparing","Ready"].includes(order.status)
 ).length;
 
-document.getElementById("servedOrders").textContent =
-todayOrders.filter(order =>
+document.getElementById("servedOrders").textContent=
+todayOrders.filter(order=>
 ["Served","Completed"].includes(order.status)
 ).length;
 
 renderAnalytics();
+renderOrderHistorySummary();
+renderOrderHistory();
 
 }catch(error){
 
 console.error("Dashboard Error:",error);
 
-document.getElementById("totalOrders").textContent = "Error";
-document.getElementById("totalRevenue").textContent = "Error";
+document.getElementById("totalOrders").textContent="Error";
+document.getElementById("totalRevenue").textContent="Error";
+
+document.getElementById("historyTableBody").innerHTML=`
+<tr>
+<td colspan="8" class="no-data">
+Unable to load order history: ${escapeHTML(error.message)}
+</td>
+</tr>
+`;
+
+}finally{
+
+isLoading=false;
 
 }
+
 }
 
 /* ANALYTICS */
 
 function renderAnalytics(){
 
-const orders = allOrders;
+const orders=allOrders;
 
-const revenue = orders.reduce(
+const revenue=orders.reduce(
 (sum,o)=>sum+orderAmount(o),0
 );
 
-const paid = orders.filter(o =>
-String(o.payment_status || "").toLowerCase() === "paid"
+const paid=orders.filter(o=>
+String(o.payment_status || "").toLowerCase()==="paid"
 ).reduce((sum,o)=>sum+orderAmount(o),0);
 
-document.getElementById("analyticsRevenue").textContent = formatMoney(revenue);
-document.getElementById("analyticsOrders").textContent = orders.length;
-document.getElementById("analyticsAverage").textContent =
+document.getElementById("analyticsRevenue").textContent=
+formatMoney(revenue);
+
+document.getElementById("analyticsOrders").textContent=
+orders.length;
+
+document.getElementById("analyticsAverage").textContent=
 formatMoney(orders.length ? revenue/orders.length : 0);
-document.getElementById("analyticsPaid").textContent = formatMoney(paid);
+
+document.getElementById("analyticsPaid").textContent=
+formatMoney(paid);
 
 renderRevenueChart(orders);
 renderPaymentAnalytics(orders);
@@ -763,15 +1218,15 @@ renderStatusAnalytics(orders);
 
 function renderRevenueChart(orders){
 
-const period = document.getElementById("analyticsPeriod").value;
-const now = new Date();
-const buckets = [];
+const period=document.getElementById("analyticsPeriod").value;
+const now=new Date();
+const buckets=[];
 
-if(period === "daily"){
+if(period==="daily"){
 
 for(let i=6;i>=0;i--){
 
-const date = new Date(now);
+const date=new Date(now);
 date.setDate(date.getDate()-i);
 
 buckets.push({
@@ -786,14 +1241,14 @@ revenue:0
 
 }
 
-}else if(period === "weekly"){
+}else if(period==="weekly"){
 
 for(let i=3;i>=0;i--){
 
-const end = new Date(now);
+const end=new Date(now);
 end.setDate(end.getDate()-i*7);
 
-const start = new Date(end);
+const start=new Date(end);
 start.setDate(start.getDate()-6);
 
 buckets.push({
@@ -809,7 +1264,7 @@ revenue:0
 
 for(let i=5;i>=0;i--){
 
-const date = new Date(now.getFullYear(),now.getMonth()-i,1);
+const date=new Date(now.getFullYear(),now.getMonth()-i,1);
 
 buckets.push({
 year:date.getFullYear(),
@@ -829,48 +1284,48 @@ orders.forEach(order=>{
 
 if(!order.created_at)return;
 
-const date = new Date(order.created_at);
+const date=new Date(order.created_at);
 if(Number.isNaN(date.getTime()))return;
 
-const key = getIndiaDate(date);
+const key=getIndiaDate(date);
 
 let bucket;
 
-if(period === "daily"){
-bucket = buckets.find(b=>b.key === key);
-}else if(period === "weekly"){
-bucket = buckets.find(b=>key>=b.start && key<=b.end);
+if(period==="daily"){
+bucket=buckets.find(b=>b.key===key);
+}else if(period==="weekly"){
+bucket=buckets.find(b=>key>=b.start && key<=b.end);
 }else{
-bucket = buckets.find(b=>
-b.year === date.getFullYear() &&
-b.month === date.getMonth()
+bucket=buckets.find(b=>
+b.year===date.getFullYear() &&
+b.month===date.getMonth()
 );
 }
 
-if(bucket)bucket.revenue += orderAmount(order);
+if(bucket)bucket.revenue+=orderAmount(order);
 
 });
 
-const container = document.getElementById("revenueChart");
-container.innerHTML = "";
+const container=document.getElementById("revenueChart");
+container.innerHTML="";
 
-const max = Math.max(...buckets.map(b=>b.revenue),1);
+const max=Math.max(...buckets.map(b=>b.revenue),1);
 
 buckets.forEach(bucket=>{
 
-const column = document.createElement("div");
-column.className = "chart-column";
+const column=document.createElement("div");
+column.className="chart-column";
 
-const value = document.createElement("small");
-value.textContent = bucket.revenue > 0 ?
+const value=document.createElement("small");
+value.textContent=bucket.revenue>0 ?
 formatMoney(bucket.revenue) : "₹0";
 
-const bar = document.createElement("div");
-bar.className = "chart-bar";
-bar.style.height = Math.max(3,bucket.revenue/max*150)+"px";
+const bar=document.createElement("div");
+bar.className="chart-bar";
+bar.style.height=Math.max(3,bucket.revenue/max*150)+"px";
 
-const label = document.createElement("span");
-label.textContent = bucket.label;
+const label=document.createElement("span");
+label.textContent=bucket.label;
 
 column.append(value,bar,label);
 container.appendChild(column);
@@ -879,50 +1334,50 @@ container.appendChild(column);
 
 }
 
-/* PAYMENT METHODS */
+/* PAYMENT ANALYTICS */
 
 function renderPaymentAnalytics(orders){
 
-const container = document.getElementById("paymentAnalytics");
-container.innerHTML = "";
+const container=document.getElementById("paymentAnalytics");
+container.innerHTML="";
 
 if(!orders.length){
-container.innerHTML = '<p class="empty">No payment data available.</p>';
+container.innerHTML='<p class="empty">No payment data available.</p>';
 return;
 }
 
-const methods = {};
+const methods={};
 
 orders.forEach(order=>{
-const method = order.payment_method || "Unknown";
-methods[method] = (methods[method] || 0) + orderAmount(order);
+const method=order.payment_method || "Unknown";
+methods[method]=(methods[method] || 0)+orderAmount(order);
 });
 
-const total = Object.values(methods).reduce((a,b)=>a+b,0);
+const total=Object.values(methods).reduce((a,b)=>a+b,0);
 
 Object.entries(methods)
 .sort((a,b)=>b[1]-a[1])
 .forEach(([method,amount])=>{
 
-const row = document.createElement("div");
+const row=document.createElement("div");
 
-const info = document.createElement("div");
-info.className = "analytics-row";
+const info=document.createElement("div");
+info.className="analytics-row";
 
-const name = document.createElement("span");
-name.textContent = method;
+const name=document.createElement("span");
+name.textContent=method;
 
-const value = document.createElement("strong");
-value.textContent = formatMoney(amount);
+const value=document.createElement("strong");
+value.textContent=formatMoney(amount);
 
 info.append(name,value);
 
-const track = document.createElement("div");
-track.className = "progress-track";
+const track=document.createElement("div");
+track.className="progress-track";
 
-const fill = document.createElement("div");
-fill.className = "progress-fill";
-fill.style.width = (total ? amount/total*100 : 0)+"%";
+const fill=document.createElement("div");
+fill.className="progress-fill";
+fill.style.width=(total ? amount/total*100 : 0)+"%";
 
 track.appendChild(fill);
 row.append(info,track);
@@ -932,48 +1387,50 @@ container.appendChild(row);
 
 }
 
-/* BEST SELLING ITEMS */
+/* POPULAR ITEMS */
 
 function renderPopularItems(orders){
 
-const tbody = document.getElementById("popularItems");
-tbody.innerHTML = "";
+const tbody=document.getElementById("popularItems");
+tbody.innerHTML="";
 
-const items = {};
+const items={};
 
 orders.forEach(order=>{
 
 (order.items || []).forEach(item=>{
 
-const name = item.name || "Unknown Item";
-const qty = Number(item.quantity || 0);
-const price = Number(item.price || 0);
+const name=item.name || "Unknown Item";
+const qty=Number(item.quantity || 0);
+const price=Number(item.price || 0);
 
-if(!items[name])items[name] = {quantity:0,revenue:0};
+if(!items[name]){
+items[name]={quantity:0,revenue:0};
+}
 
-items[name].quantity += qty;
-items[name].revenue += qty*price;
+items[name].quantity+=qty;
+items[name].revenue+=qty*price;
 
 });
 
 });
 
-const sorted = Object.entries(items)
+const sorted=Object.entries(items)
 .sort((a,b)=>b[1].quantity-a[1].quantity)
 .slice(0,10);
 
 if(!sorted.length){
-tbody.innerHTML = '<tr><td colspan="3">No food item data available.</td></tr>';
+tbody.innerHTML='<tr><td colspan="3">No food item data available.</td></tr>';
 return;
 }
 
 sorted.forEach(([name,data])=>{
 
-const tr = document.createElement("tr");
+const tr=document.createElement("tr");
 
 [name,data.quantity,formatMoney(data.revenue)].forEach(value=>{
-const td = document.createElement("td");
-td.textContent = value;
+const td=document.createElement("td");
+td.textContent=value;
 tr.appendChild(td);
 });
 
@@ -983,48 +1440,48 @@ tbody.appendChild(tr);
 
 }
 
-/* ORDER STATUS */
+/* STATUS ANALYTICS */
 
 function renderStatusAnalytics(orders){
 
-const container = document.getElementById("statusAnalytics");
-container.innerHTML = "";
+const container=document.getElementById("statusAnalytics");
+container.innerHTML="";
 
 if(!orders.length){
-container.innerHTML = '<p class="empty">No order data available.</p>';
+container.innerHTML='<p class="empty">No order data available.</p>';
 return;
 }
 
-const statuses = {};
+const statuses={};
 
 orders.forEach(order=>{
-const status = order.status || "Unknown";
-statuses[status] = (statuses[status] || 0)+1;
+const status=order.status || "Unknown";
+statuses[status]=(statuses[status] || 0)+1;
 });
 
 Object.entries(statuses)
 .sort((a,b)=>b[1]-a[1])
 .forEach(([status,count])=>{
 
-const row = document.createElement("div");
+const row=document.createElement("div");
 
-const info = document.createElement("div");
-info.className = "analytics-row";
+const info=document.createElement("div");
+info.className="analytics-row";
 
-const name = document.createElement("span");
-name.textContent = status;
+const name=document.createElement("span");
+name.textContent=status;
 
-const value = document.createElement("strong");
-value.textContent = count+" ("+(count/orders.length*100).toFixed(1)+"%)";
+const value=document.createElement("strong");
+value.textContent=count+" ("+(count/orders.length*100).toFixed(1)+"%)";
 
 info.append(name,value);
 
-const track = document.createElement("div");
-track.className = "progress-track";
+const track=document.createElement("div");
+track.className="progress-track";
 
-const fill = document.createElement("div");
-fill.className = "progress-fill";
-fill.style.width = (count/orders.length*100)+"%";
+const fill=document.createElement("div");
+fill.className="progress-fill";
+fill.style.width=(count/orders.length*100)+"%";
 
 track.appendChild(fill);
 row.append(info,track);
@@ -1034,9 +1491,401 @@ container.appendChild(row);
 
 }
 
+/* ORDER HISTORY SUMMARY */
+
+function renderOrderHistorySummary(){
+
+const total=allOrders.reduce(
+(sum,order)=>sum+orderAmount(order),0
+);
+
+const served=allOrders.filter(order=>
+["Served","Completed"].includes(order.status)
+).length;
+
+document.getElementById("historyTotal").textContent=
+allOrders.length;
+
+document.getElementById("historyRevenue").textContent=
+formatMoney(total);
+
+document.getElementById("historyServed").textContent=
+served;
+
+}
+
+/* ORDER HISTORY TABLE */
+
+function renderOrderHistory(){
+
+const tbody=document.getElementById("historyTableBody");
+
+const search=document.getElementById("historySearch").value
+.trim().toLowerCase();
+
+const status=document.getElementById("historyStatus").value;
+const date=document.getElementById("historyDate").value;
+
+const filtered=allOrders.filter(order=>{
+
+const id=String(order.order_id || "").toLowerCase();
+const customer=String(order.customer_name || "").toLowerCase();
+const table=String(order.table_number || "").toLowerCase();
+
+const matchesSearch=
+id.includes(search) ||
+customer.includes(search) ||
+table.includes(search);
+
+const matchesStatus=
+status==="All" || order.status===status;
+
+const matchesDate=
+!date || (order.created_at && getIndiaDate(order.created_at)===date);
+
+return matchesSearch && matchesStatus && matchesDate;
+
+});
+
+document.getElementById("historyCount").textContent=
+filtered.length+" orders";
+
+if(!filtered.length){
+
+tbody.innerHTML=`
+<tr>
+<td colspan="8" class="no-data">
+No matching orders found.
+</td>
+</tr>
+`;
+
+return;
+
+}
+
+tbody.innerHTML=filtered.map(order=>{
+
+const id=Number(order.order_id);
+
+const orderDate=order.created_at ?
+new Date(order.created_at).toLocaleString("en-IN") : "N/A";
+
+return `
+
+<tr>
+
+<td><strong>#${id}</strong></td>
+
+<td>${escapeHTML(order.customer_name || "Guest")}</td>
+
+<td>${escapeHTML(order.table_number || "N/A")}</td>
+
+<td>${escapeHTML(orderDate)}</td>
+
+<td><strong>${formatMoney(orderAmount(order))}</strong></td>
+
+<td>
+${escapeHTML(order.payment_method || "N/A")}
+<br>
+<small>${escapeHTML(order.payment_status || "N/A")}</small>
+</td>
+
+<td>
+<span class="status-badge status-${statusClass(order.status)}">
+${escapeHTML(order.status)}
+</span>
+</td>
+
+<td>
+<button class="action-btn" onclick="viewOrder(${id})">
+View Details
+</button>
+</td>
+
+</tr>
+
+`;
+
+}).join("");
+
+}
+
+/* CLEAR FILTERS */
+
+function clearHistoryFilters(){
+
+document.getElementById("historySearch").value="";
+document.getElementById("historyStatus").value="All";
+document.getElementById("historyDate").value="";
+
+renderOrderHistory();
+
+}
+
+/* VIEW ORDER DETAILS */
+
+function viewOrder(id){
+
+const order=allOrders.find(o=>Number(o.order_id)===Number(id));
+
+if(!order){
+alert("Order not found");
+return;
+}
+
+const items=order.items || [];
+
+const itemsHTML=items.map(item=>`
+
+<p>
+<span>
+${escapeHTML(item.name)}
+× ${Number(item.quantity)}
+</span>
+
+<strong>
+${formatMoney(Number(item.price)*Number(item.quantity))}
+</strong>
+</p>
+
+`).join("");
+
+document.getElementById("orderDetailsContent").innerHTML=`
+
+<div class="detail-row">
+<strong>Order ID</strong>
+<span>#${Number(order.order_id)}</span>
+</div>
+
+<div class="detail-row">
+<strong>Customer</strong>
+<span>${escapeHTML(order.customer_name || "Guest")}</span>
+</div>
+
+<div class="detail-row">
+<strong>Table</strong>
+<span>${escapeHTML(order.table_number || "N/A")}</span>
+</div>
+
+<div class="detail-row">
+<strong>Order Date</strong>
+<span>${escapeHTML(order.created_at ?
+new Date(order.created_at).toLocaleString("en-IN") : "N/A")}</span>
+</div>
+
+<div class="detail-row">
+<strong>Status</strong>
+<span>${escapeHTML(order.status)}</span>
+</div>
+
+<div class="detail-row">
+<strong>Payment Method</strong>
+<span>${escapeHTML(order.payment_method || "N/A")}</span>
+</div>
+
+<div class="detail-row">
+<strong>Payment Status</strong>
+<span>${escapeHTML(order.payment_status || "N/A")}</span>
+</div>
+
+<div class="detail-items">
+
+<h3>Ordered Items</h3>
+
+${itemsHTML || "<p>No items available.</p>"}
+
+</div>
+
+<div class="detail-total">
+Total: ${formatMoney(orderAmount(order))}
+</div>
+
+<br>
+
+<button class="gold-btn" onclick="printOrder(${Number(order.order_id)})">
+Print Receipt
+</button>
+
+`;
+
+document.getElementById("orderModal").classList.add("show");
+
+}
+
+/* CLOSE MODAL */
+
+function closeOrderModal(){
+
+document.getElementById("orderModal").classList.remove("show");
+
+}
+
+/* PRINT RECEIPT */
+
+function printOrder(id){
+
+const order=allOrders.find(o=>Number(o.order_id)===Number(id));
+
+if(!order)return;
+
+const itemsHTML=(order.items || []).map(item=>`
+
+<tr>
+<td>${escapeHTML(item.name)}</td>
+<td>${Number(item.quantity)}</td>
+<td>${formatMoney(Number(item.price))}</td>
+<td>${formatMoney(Number(item.price)*Number(item.quantity))}</td>
+</tr>
+
+`).join("");
+
+const printWindow=window.open("","_blank","width=750,height=750");
+
+if(!printWindow){
+alert("Please allow pop-ups to print the receipt.");
+return;
+}
+
+printWindow.document.write(`
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>GrandVista Receipt</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+padding:35px;
+color:#25231f;
+}
+
+h1{
+font-family:Georgia,serif;
+color:#9b783c;
+text-align:center;
+letter-spacing:3px;
+}
+
+h3{
+text-align:center;
+margin-top:8px;
+}
+
+.info{
+margin:25px 0;
+line-height:2;
+font-size:14px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+padding:12px 8px;
+border-bottom:1px solid #ddd;
+text-align:left;
+font-size:13px;
+}
+
+th{
+background:#f5f3ef;
+}
+
+.total{
+text-align:right;
+font-size:20px;
+font-weight:bold;
+margin-top:25px;
+}
+
+.footer{
+text-align:center;
+margin-top:40px;
+color:#777;
+font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>GRANDVISTA</h1>
+<h3>Restaurant Order Receipt</h3>
+
+<div class="info">
+
+<strong>Order ID:</strong> #${Number(order.order_id)}<br>
+<strong>Customer:</strong> ${escapeHTML(order.customer_name || "Guest")}<br>
+<strong>Table:</strong> ${escapeHTML(order.table_number || "N/A")}<br>
+<strong>Date:</strong> ${escapeHTML(order.created_at ?
+new Date(order.created_at).toLocaleString("en-IN") : "N/A")}<br>
+<strong>Status:</strong> ${escapeHTML(order.status)}<br>
+<strong>Payment:</strong> ${escapeHTML(order.payment_method || "N/A")}<br>
+<strong>Payment Status:</strong> ${escapeHTML(order.payment_status || "N/A")}
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>Item</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Subtotal</th>
+</tr>
+</thead>
+
+<tbody>
+${itemsHTML}
+</tbody>
+
+</table>
+
+<div class="total">
+Total: ${formatMoney(orderAmount(order))}
+</div>
+
+<div class="footer">
+Thank you for visiting GrandVista!<br>
+We hope to serve you again.
+</div>
+
+<script>
+window.onload=function(){
+window.print();
+};
+<\/script>
+
+</body>
+</html>
+
+`);
+
+printWindow.document.close();
+
+}
+
+/* CLOSE MODAL ON OUTSIDE CLICK */
+
+document.getElementById("orderModal").addEventListener("click",function(event){
+
+if(event.target===this){
+closeOrderModal();
+}
+
+});
+
 /* START */
 
 loadDashboard();
+
 setInterval(loadDashboard,5000);
 
 </script>
