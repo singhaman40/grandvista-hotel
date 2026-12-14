@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 const db = require("./db");
@@ -27,26 +26,6 @@ const BASE_URL = (
 ).replace(/\/$/, "");
 
 // =====================================
-// HELPER: VALIDATE ID
-// =====================================
-
-function validId(id) {
-    return Number.isInteger(Number(id)) && Number(id) > 0;
-}
-
-// =====================================
-// HELPER: SOCKET NOTIFICATION
-// =====================================
-
-function notifyTableUpdate(req, table) {
-    const io = req.app.get("io");
-
-    if (io) {
-        io.emit("tablesUpdated", table || {});
-    }
-}
-
-// =====================================
 // GENERATE TABLE QR CODE
 // =====================================
 
@@ -57,11 +36,12 @@ async function generateTableQR(table) {
         "_"
     );
 
-    const fileName = `${safeName}.png`;
+    const fileName = ${safeName}.png;
     const filePath = path.join(qrFolder, fileName);
 
+    // QR opens the SAME admin.html file in customer mode
     const menuURL =
-        `${BASE_URL}/admin.html?table=${encodeURIComponent(table.table_number)}`;
+        ${BASE_URL}/admin.html?table=${encodeURIComponent(table.table_number)};
 
     await QRCode.toFile(filePath, menuURL, {
         width: 500,
@@ -73,7 +53,7 @@ async function generateTableQR(table) {
         }
     });
 
-    const imageURL = `/qrcodes/${fileName}`;
+    const imageURL = /qrcodes/${fileName};
 
     await db.query(
         `UPDATE restaurant_tables
@@ -110,7 +90,7 @@ async function getTableQR(table) {
 
 function handleError(res, error, operation) {
 
-    console.error(`${operation} Error:`, error.message);
+    console.error(${operation} Error:, error.message);
 
     if (error.code === "23505") {
         return res.status(409).json({
@@ -241,18 +221,14 @@ router.post("/", async (req, res) => {
 
         const qr_code = await generateTableQR(table);
 
-        const responseTable = {
-            ...table,
-            qr_code
-        };
-
-        notifyTableUpdate(req, responseTable);
-
         res.status(201).json({
 
             message: "Table and QR code created successfully",
 
-            table: responseTable
+            table: {
+                ...table,
+                qr_code
+            }
 
         });
 
@@ -281,7 +257,8 @@ router.put("/:id", async (req, res) => {
         const capacity = Number(req.body.capacity);
 
         if (
-            !validId(id) ||
+            !Number.isInteger(id) ||
+            id <= 0 ||
             !table_number ||
             !Number.isInteger(capacity) ||
             capacity <= 0
@@ -317,20 +294,17 @@ router.put("/:id", async (req, res) => {
 
         const table = result.rows[0];
 
+        // Generate a new QR for updated table details
         const qr_code = await generateTableQR(table);
-
-        const responseTable = {
-            ...table,
-            qr_code
-        };
-
-        notifyTableUpdate(req, responseTable);
 
         res.json({
 
             message: "Table updated successfully",
 
-            table: responseTable
+            table: {
+                ...table,
+                qr_code
+            }
 
         });
 
@@ -352,7 +326,10 @@ router.delete("/:id", async (req, res) => {
 
         const id = Number(req.params.id);
 
-        if (!validId(id)) {
+        if (
+            !Number.isInteger(id) ||
+            id <= 0
+        ) {
 
             return res.status(400).json({
                 error: "Invalid table ID"
@@ -375,8 +352,6 @@ router.delete("/:id", async (req, res) => {
             });
 
         }
-
-        notifyTableUpdate(req, result.rows[0]);
 
         res.json({
             message: "Table deactivated successfully"
