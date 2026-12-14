@@ -4,575 +4,487 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GrandVista | Fine Dining</title>
+<title>GrandVista | Menu Management</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --gold:#9b783c;
+    --gold-light:#d8b878;
+    --dark:#171713;
+    --background:#f5f3ef;
+    --white:#ffffff;
+    --border:#e5e0d7;
+    --text:#25231f;
+    --muted:#777;
+}
 
 body{
     font-family:Arial,sans-serif;
-    background:#f8f6f1;
-    color:#25231f;
+    background:var(--background);
+    color:var(--text);
 }
 
+/* HEADER */
+
 header{
-    background:#171713;
+    background:var(--dark);
     color:white;
-    padding:22px 7%;
+    padding:20px 5%;
     display:flex;
     justify-content:space-between;
     align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
 }
 
 .logo{
     font-family:Georgia,serif;
-    font-size:27px;
-    color:#d8b878;
+    color:var(--gold-light);
+    font-size:25px;
     letter-spacing:2px;
 }
 
-nav a{
+header a{
     color:white;
     text-decoration:none;
-    margin-left:25px;
+    margin-left:20px;
     font-size:13px;
 }
 
-.hero{
-    min-height:330px;
-    background:
-    linear-gradient(90deg,#171713ed,#17171366),
-    url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600')
-    center/cover;
-    display:flex;
-    align-items:center;
-    padding:55px 8%;
-    color:white;
+header a:hover{
+    color:var(--gold-light);
 }
 
-.hero h1{
-    font-family:Georgia,serif;
-    font-size:48px;
-    margin:15px 0;
-    color:#e4c78e;
-}
-
-.hero p{
-    max-width:430px;
-    line-height:1.7;
-    color:#eee;
-}
-
-.gold{
-    color:#d8b878;
-    text-transform:uppercase;
-    letter-spacing:3px;
-    font-size:12px;
-}
-
-.table{
-    background:#25231f;
-    color:#e4c78e;
-    text-align:center;
-    padding:15px;
-}
+/* MAIN */
 
 .container{
-    max-width:1100px;
-    margin:45px auto;
+    max-width:1250px;
+    margin:35px auto;
     padding:0 20px;
 }
 
-.heading{
-    text-align:center;
-    margin-bottom:30px;
-}
-
-.heading h2{
-    font-family:Georgia,serif;
-    font-size:34px;
-    margin:10px;
-}
-
-.categories{
+.page-heading{
     display:flex;
-    justify-content:center;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-bottom:30px;
-}
-
-.categories button{
-    padding:11px 20px;
-    border:1px solid #c5a56b;
-    background:transparent;
-    color:#302b23;
-    border-radius:25px;
-    cursor:pointer;
-}
-
-.categories button.active,
-.categories button:hover{
-    background:#25231f;
-    color:#e4c78e;
-}
-
-.menu-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:22px;
-}
-
-.food{
-    background:white;
-    border:1px solid #eee8dc;
-    display:flex;
-    gap:16px;
-    padding:15px;
-    border-radius:8px;
+    justify-content:space-between;
     align-items:center;
-}
-
-.food img{
-    width:125px;
-    height:115px;
-    object-fit:cover;
-    border-radius:6px;
-}
-
-.food-info{flex:1}
-
-.food h3{
-    font-family:Georgia,serif;
-    margin-bottom:8px;
-}
-
-.food p{
-    font-size:13px;
-    color:#777;
-    line-height:1.5;
-}
-
-.price{
-    color:#a27a39;
-    font-weight:bold;
-    margin-top:10px;
-}
-
-.add{
-    background:#25231f;
-    color:#e4c78e;
-    border:0;
-    padding:10px 16px;
-    cursor:pointer;
-    border-radius:4px;
-    margin-top:10px;
-}
-
-.cart{
-    background:#201e19;
-    color:white;
-    padding:24px;
-    border-radius:8px;
-    margin-top:40px;
-}
-
-.cart h2{
-    color:#e4c78e;
-    font-family:Georgia,serif;
-    margin-bottom:15px;
-}
-
-.cart p{margin-bottom:10px}
-
-.cart button{
-    background:#d8b878;
-    color:#171713;
-    border:0;
-    padding:12px 20px;
-    cursor:pointer;
-    margin-top:15px;
-}
-
-.cart button:disabled{
-    opacity:.6;
-    cursor:not-allowed;
-}
-
-.payment-box{
-    margin-top:25px;
-    padding:18px;
-    background:#302d25;
-    border:1px solid #8d754e;
-    border-radius:8px;
-}
-
-.payment-box h3{
-    color:#e4c78e;
-    margin-bottom:15px;
-}
-
-.payment-option{
-    display:block;
-    background:#fff;
-    color:#25231f;
-    padding:15px;
-    margin-bottom:10px;
-    border-radius:5px;
-    cursor:pointer;
-}
-
-.payment-option input{
-    margin-right:10px;
-    accent-color:#a27a39;
-}
-
-.payment-note{
-    color:#ddd;
-    font-size:13px;
-    line-height:1.6;
-    margin-top:12px;
-}
-
-#upiBox{
-    display:none;
-    background:#fff;
-    color:#25231f;
-    padding:18px;
-    border-radius:5px;
-    margin-top:12px;
-    text-align:center;
-}
-
-#upiBox h3{
-    color:#765522;
-    margin-bottom:12px;
-}
-
-#upiBox p{
-    margin-top:10px;
-    font-size:13px;
-}
-
-#upiLink{
-    display:inline-block;
-    margin-top:15px;
-    color:#755522;
-    font-weight:bold;
-}
-
-#upiQrCode{
-    display:flex;
-    justify-content:center;
-    margin:20px auto;
-    min-height:10px;
-}
-
-#upiQrCode img{
-    padding:10px;
-    background:white;
-    border:1px solid #ddd;
-    border-radius:8px;
-}
-
-#upiMessage{
-    color:#9b783c;
-    font-weight:bold;
-    text-align:center;
-}
-
-.message{
-    text-align:center;
-    padding:30px;
-    color:#777;
-    grid-column:1/-1;
-}
-
-/* BILL */
-
-.bill-modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    z-index:9999;
-    background:rgba(0,0,0,.75);
-    justify-content:center;
-    align-items:center;
-    padding:15px;
-    overflow-y:auto;
-}
-
-.bill-content{
-    background:white;
-    color:#25231f;
-    width:100%;
-    max-width:600px;
-    max-height:95vh;
-    overflow-y:auto;
-    padding:30px;
-    border-radius:8px;
-}
-
-.bill-header{
-    text-align:center;
-    border-bottom:2px dashed #b69a66;
-    padding-bottom:18px;
-    margin-bottom:20px;
-}
-
-.bill-header h2{
-    font-family:Georgia,serif;
-    color:#9b783c;
-    font-size:30px;
-    letter-spacing:3px;
-}
-
-.bill-header p{
-    margin-top:8px;
-    color:#777;
-}
-
-.bill-details{
-    line-height:1.9;
-    font-size:14px;
-    margin-bottom:20px;
-}
-
-.bill-items{
-    width:100%;
-    border-collapse:collapse;
-    font-size:13px;
-    margin-top:15px;
-}
-
-.bill-items th,.bill-items td{
-    border-bottom:1px solid #ddd;
-    padding:10px 5px;
-    text-align:left;
-}
-
-.bill-items th{
-    background:#f5f0e6;
-    color:#765d34;
-}
-
-.bill-items td:last-child,
-.bill-items th:last-child{
-    text-align:right;
-}
-
-.bill-total{
-    text-align:right;
-    font-size:21px;
-    font-weight:bold;
-    color:#9b783c;
-    border-top:2px dashed #b69a66;
-    padding-top:18px;
-    margin-top:20px;
-}
-
-.bill-footer{
-    text-align:center;
-    margin-top:25px;
-    color:#777;
-    font-size:13px;
-}
-
-.bill-actions{
-    display:flex;
-    gap:10px;
-    justify-content:center;
     flex-wrap:wrap;
-    margin-top:25px;
-}
-
-.bill-actions button{
-    border:none;
-    padding:13px 20px;
-    cursor:pointer;
-    border-radius:4px;
-    font-weight:bold;
-}
-
-.print-btn{
-    background:#25231f;
-    color:#e4c78e;
-}
-
-.download-btn{
-    background:#9b783c;
-    color:white;
-}
-
-.close-btn{
-    background:#eee;
-    color:#25231f;
-}
-
-/* CUSTOMER FEEDBACK */
-
-.feedback-section{
-    display:none;
-    background:white;
-    border:1px solid #e9e4da;
-    border-radius:10px;
-    padding:25px;
-    margin-top:30px;
-}
-
-.feedback-section h2{
-    font-family:Georgia,serif;
-    color:#9b783c;
-    text-align:center;
-    margin-bottom:10px;
-}
-
-.feedback-intro{
-    text-align:center;
-    color:#777;
-    font-size:13px;
+    gap:15px;
     margin-bottom:25px;
 }
 
-.rating-group{
-    margin-bottom:20px;
-}
-
-.rating-group label{
-    display:block;
-    font-weight:bold;
-    margin-bottom:10px;
-}
-
-.stars{
-    display:flex;
-    gap:8px;
-}
-
-.stars button{
-    background:transparent;
-    border:0;
-    color:#ccc;
+.page-heading h1{
+    font-family:Georgia,serif;
     font-size:32px;
-    cursor:pointer;
-    padding:0;
-    margin:0;
-    line-height:1;
 }
 
-.stars button.selected{
-    color:#d2a449;
-}
-
-.feedback-section textarea{
-    width:100%;
-    min-height:100px;
-    padding:12px;
-    border:1px solid #ddd;
-    border-radius:5px;
-    resize:vertical;
-    font-family:Arial,sans-serif;
-    margin-top:10px;
-}
-
-.feedback-submit{
-    width:100%;
-    background:#9b783c;
-    color:white;
-    border:0;
-    padding:14px;
-    border-radius:5px;
-    margin-top:15px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-.feedback-submit:disabled{
-    opacity:.6;
-    cursor:not-allowed;
-}
-
-#feedbackMessage{
-    text-align:center;
-    margin-top:15px;
+.page-heading p{
+    color:var(--muted);
+    margin-top:8px;
     font-size:14px;
 }
 
-.feedback-success{
-    color:green;
+.gold-text{
+    color:var(--gold);
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:3px;
 }
 
-.feedback-error{
-    color:#c0392b;
+/* BUTTONS */
+
+button{
+    cursor:pointer;
+    font-family:Arial,sans-serif;
+}
+
+.primary-btn{
+    background:var(--gold);
+    color:white;
+    border:0;
+    padding:13px 20px;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+.primary-btn:hover{
+    background:#765d34;
+}
+
+.secondary-btn{
+    background:#eee;
+    color:#333;
+    border:0;
+    padding:12px 18px;
+    border-radius:5px;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:white;
+    padding:22px;
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+
+.stat-card p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.stat-card h2{
+    font-size:29px;
+    margin-top:10px;
+    color:var(--gold);
+}
+
+/* TOOLBAR */
+
+.toolbar{
+    background:white;
+    padding:18px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+
+.toolbar input,
+.toolbar select{
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:5px;
+    outline:none;
+    min-width:180px;
+}
+
+.toolbar input:focus,
+.toolbar select:focus{
+    border-color:var(--gold);
+}
+
+/* FOOD GRID */
+
+.food-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.food-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.food-image{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    background:#eee;
+}
+
+.food-content{
+    padding:18px;
+}
+
+.food-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+}
+
+.food-content h3{
+    font-family:Georgia,serif;
+    font-size:20px;
+    margin-bottom:8px;
+}
+
+.category{
+    color:var(--gold);
+    font-size:12px;
+    font-weight:bold;
+}
+
+.food-description{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.5;
+    margin:12px 0;
+    min-height:38px;
+}
+
+.food-price{
+    color:var(--gold);
+    font-size:19px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.status{
+    display:inline-block;
+    padding:6px 10px;
+    font-size:11px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.available{
+    background:#e4f5e9;
+    color:#218447;
+}
+
+.unavailable{
+    background:#fbe8e6;
+    color:#bd3930;
+}
+
+.food-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--border);
+    padding-top:14px;
+}
+
+.food-actions button{
+    flex:1;
+    padding:10px 8px;
+    border:0;
+    border-radius:4px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.edit-btn{
+    background:#eee8dc;
+    color:#765d34;
+}
+
+.delete-btn{
+    background:#fbe8e6;
+    color:#bd3930;
+}
+
+.toggle-btn{
+    background:#25231f;
+    color:#e4c78e;
+}
+
+.empty{
+    background:white;
+    text-align:center;
+    padding:45px;
+    color:var(--muted);
+    grid-column:1/-1;
+    border-radius:8px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:rgba(0,0,0,.65);
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+
+.modal-content{
+    background:white;
+    width:100%;
+    max-width:550px;
+    max-height:95vh;
+    overflow-y:auto;
+    border-radius:8px;
+    padding:25px;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+}
+
+.modal-header h2{
+    font-family:Georgia,serif;
+}
+
+.close{
+    background:transparent;
+    border:0;
+    font-size:25px;
+    color:#777;
+}
+
+.form-group{
+    margin-bottom:16px;
+}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:5px;
+    outline:none;
+    font-family:Arial,sans-serif;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+    border-color:var(--gold);
+}
+
+.form-group textarea{
+    resize:vertical;
+    min-height:80px;
+}
+
+#imagePreview{
+    display:none;
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+.form-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.form-buttons button{
+    flex:1;
+    padding:13px;
+    border-radius:5px;
+    border:0;
+    font-weight:bold;
+}
+
+.save-btn{
+    background:var(--gold);
+    color:white;
+}
+
+.cancel-btn{
+    background:#eee;
+    color:#333;
+}
+
+/* MESSAGE */
+
+#message{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#25231f;
+    color:white;
+    padding:15px 22px;
+    border-radius:5px;
+    display:none;
+    z-index:2000;
+    max-width:calc(100% - 40px);
+}
+
+#message.error{
+    background:#a93226;
+}
+
+.loading{
+    text-align:center;
+    padding:40px;
+    color:var(--muted);
+    grid-column:1/-1;
 }
 
 footer{
-    text-align:center;
-    background:#171713;
+    background:var(--dark);
     color:#aaa;
-    padding:30px;
-    margin-top:50px;
+    text-align:center;
+    padding:25px;
+    margin-top:60px;
+    font-size:13px;
 }
 
-@media(max-width:650px){
+/* RESPONSIVE */
+
+@media(max-width:950px){
+    .food-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
 
     header{
-        padding:18px;
         flex-direction:column;
-        gap:15px;
+        text-align:center;
     }
 
-    nav a{margin:0 8px}
-
-    .hero{
-        min-height:280px;
-        padding:30px 22px;
+    header nav{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:12px;
     }
 
-    .hero h1{font-size:36px}
-
-    .menu-grid{grid-template-columns:1fr}
-
-    .food img{
-        width:100px;
-        height:105px;
+    header a{
+        margin:0;
     }
 
-    .bill-content{padding:18px}
-
-    .bill-items{font-size:11px}
-
-    .bill-items th,.bill-items td{
-        padding:8px 3px;
-    }
-}
-
-@media print{
-
-    body *{visibility:hidden}
-
-    #billModal,#billModal *{
-        visibility:visible;
+    .stats{
+        grid-template-columns:1fr;
     }
 
-    #billModal{
-        display:block!important;
-        position:absolute;
-        inset:0;
-        background:white;
-        padding:0;
-        overflow:visible;
+    .food-grid{
+        grid-template-columns:1fr;
     }
 
-    .bill-content{
-        max-width:100%;
-        max-height:none;
-        overflow:visible;
-        box-shadow:none;
-        border-radius:0;
+    .page-heading h1{
+        font-size:26px;
     }
 
-    .bill-actions{display:none!important}
+    .toolbar input,
+    .toolbar select{
+        width:100%;
+    }
+
+    .modal-content{
+        padding:18px;
+    }
 }
 </style>
 </head>
@@ -581,229 +493,210 @@ footer{
 
 <header>
     <div class="logo">GRANDVISTA</div>
+
     <nav>
-        <a href="#">HOME</a>
-        <a href="#menu">MENU</a>
-        <a href="#cart">MY CART</a>
+        <a href="admin.html">DASHBOARD</a>
+        <a href="admin.html#orders">ORDERS</a>
+        <a href="menu.html">MENU</a>
+        <a href="admin.html#tables">TABLES</a>
     </nav>
 </header>
 
-<section class="hero">
-    <div>
-        <span class="gold">THE GRANDVISTA EXPERIENCE</span>
-        <h1>Exceptional Taste.<br>Elegant Dining.</h1>
-        <p>
-            Discover delicious flavours, carefully prepared by our chefs,
-            and enjoy an unforgettable dining experience.
-        </p>
-    </div>
-</section>
+<main class="container">
 
-<div class="table">
-    Your Dining Table:
-    <strong id="tableNumber">Loading...</strong>
-</div>
-
-<main class="container" id="menu">
-
-    <div class="heading">
-        <span class="gold">OUR SPECIALITIES</span>
-        <h2>Explore Our Menu</h2>
-        <p>Fresh ingredients. Beautiful flavours.</p>
-    </div>
-
-    <div class="categories" id="categories">
-        <button class="active">All</button>
-    </div>
-
-    <div class="menu-grid" id="menuGrid">
-        <p class="message">Loading menu...</p>
-    </div>
-
-    <section class="cart" id="cart">
-
-        <h2>Your Order</h2>
-
-        <div id="cartItems">Your cart is empty.</div>
-
-        <h3 id="total">Total: ₹0.00</h3>
-
-        <div class="payment-box">
-
-            <h3>Select Payment Method</h3>
-
-            <label class="payment-option">
-                <input type="radio" name="payment"
-                    value="Cash" checked onchange="selectPayment()">
-                Cash at Hotel Counter
-            </label>
-
-            <label class="payment-option">
-                <input type="radio" name="payment"
-                    value="UPI" onchange="selectPayment()">
-                UPI Payment
-            </label>
-
-            <div id="upiBox">
-
-                <h3>Pay Using UPI</h3>
-
-                <p id="upiAmount">Amount: ₹0.00</p>
-
-                <p>UPI ID:
-                    <strong id="upiDisplay">YOUR_UPI_ID</strong>
-                </p>
-
-                <div id="upiQrCode"></div>
-
-                <p id="upiMessage">
-                    Hotel UPI ID configure hone ke baad QR Code show hoga.
-                </p>
-
-                <a id="upiLink" href="#" target="_blank">
-                    Open UPI App
-                </a>
-
-                <p>Payment confirmation hotel staff verify karega.</p>
-
-            </div>
-
-            <p class="payment-note">
-                Cash: Pay at the hotel counter.<br>
-                UPI: Complete payment and show confirmation to hotel staff.
-                Order remains payment pending until verified.
-            </p>
-
+    <div class="page-heading">
+        <div>
+            <span class="gold-text">RESTAURANT MANAGEMENT</span>
+            <h1>Menu Management</h1>
+            <p>Add, update and manage your restaurant food items.</p>
         </div>
 
-        <button id="orderButton" onclick="placeOrder()">
-            PLACE ORDER
+        <button class="primary-btn" onclick="openAddModal()">
+            + ADD FOOD ITEM
+        </button>
+    </div>
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Food Items</p>
+            <h2 id="totalFoods">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Available Items</p>
+            <h2 id="availableFoods">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Unavailable Items</p>
+            <h2 id="unavailableFoods">0</h2>
+        </div>
+
+    </section>
+
+    <!-- SEARCH AND FILTER -->
+
+    <section class="toolbar">
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search food name..."
+            oninput="renderFoods()">
+
+        <select id="categoryFilter" onchange="renderFoods()">
+            <option value="All">All Categories</option>
+        </select>
+
+        <select id="availabilityFilter" onchange="renderFoods()">
+            <option value="All">All Availability</option>
+            <option value="Available">Available</option>
+            <option value="Unavailable">Unavailable</option>
+        </select>
+
+        <button class="secondary-btn" onclick="loadFoods()">
+            ↻ REFRESH
         </button>
 
     </section>
 
+    <!-- FOOD ITEMS -->
+
+    <section class="food-grid" id="foodGrid">
+        <div class="loading">Loading menu items...</div>
+    </section>
+
 </main>
 
-<!-- CUSTOMER BILL -->
+<!-- ADD / EDIT MODAL -->
 
-<div class="bill-modal" id="billModal">
+<div class="modal" id="foodModal">
 
-    <div class="bill-content" id="billContent">
+    <div class="modal-content">
 
-        <div class="bill-header">
-            <h2>GRANDVISTA</h2>
-            <p>Restaurant Order Bill</p>
-            <p>Thank you for dining with us!</p>
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Food Item</h2>
+            <button class="close" onclick="closeModal()">×</button>
         </div>
 
-        <div id="billDetails"></div>
+        <form id="foodForm" onsubmit="saveFood(event)">
 
-        <div class="bill-footer">
-            <p>Thank you for choosing GrandVista.</p>
-            <p>We hope to serve you again!</p>
-        </div>
+            <input type="hidden" id="foodId">
 
-        <div class="bill-actions">
+            <div class="form-group">
+                <label>Food Name *</label>
+                <input
+                    type="text"
+                    id="foodName"
+                    placeholder="Enter food name"
+                    maxlength="100"
+                    required>
+            </div>
 
-            <button class="print-btn" onclick="printBill()">PRINT BILL</button>
+            <div class="form-group">
+                <label>Category *</label>
+                <input
+                    type="text"
+                    id="foodCategory"
+                    placeholder="Example: Starters, Main Course, Desserts"
+                    maxlength="60"
+                    required>
+            </div>
 
-            <button class="download-btn" onclick="downloadBill()">DOWNLOAD BILL</button>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea
+                    id="foodDescription"
+                    placeholder="Enter food description"
+                    maxlength="500"></textarea>
+            </div>
 
-            <button class="close-btn" onclick="closeBill()">CLOSE</button>
+            <div class="form-group">
+                <label>Price (₹) *</label>
+                <input
+                    type="number"
+                    id="foodPrice"
+                    placeholder="Enter price"
+                    min="0.01"
+                    step="0.01"
+                    required>
+            </div>
 
-        </div>
+            <div class="form-group">
+                <label>Food Image URL</label>
+                <input
+                    type="url"
+                    id="foodImage"
+                    placeholder="https://example.com/food.jpg"
+                    oninput="previewImage()">
+
+                <img id="imagePreview" alt="Food image preview">
+            </div>
+
+            <div class="form-group">
+                <label>Availability</label>
+                <select id="foodAvailability">
+                    <option value="true">Available</option>
+                    <option value="false">Unavailable</option>
+                </select>
+            </div>
+
+            <div class="form-buttons">
+
+                <button type="submit" class="save-btn" id="saveButton">
+                    SAVE FOOD
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeModal()">
+                    CANCEL
+                </button>
+
+            </div>
+
+        </form>
 
     </div>
 
 </div>
 
-<!-- CUSTOMER FEEDBACK -->
-
-<section class="container feedback-section" id="feedbackSection">
-
-    <h2>How Was Your Experience?</h2>
-
-    <p class="feedback-intro">
-        Your feedback helps us improve our food and service.
-    </p>
-
-    <div class="rating-group">
-        <label>Food Quality</label>
-        <div class="stars" data-rating="food"></div>
-    </div>
-
-    <div class="rating-group">
-        <label>Service Quality</label>
-        <div class="stars" data-rating="service"></div>
-    </div>
-
-    <div class="rating-group">
-        <label>Overall Experience</label>
-        <div class="stars" data-rating="overall"></div>
-    </div>
-
-    <div class="rating-group">
-        <label>Write Your Review</label>
-        <textarea
-            id="feedbackReview"
-            maxlength="1000"
-            placeholder="Tell us about your dining experience..."></textarea>
-    </div>
-
-    <button
-        class="feedback-submit"
-        id="feedbackSubmit"
-        onclick="submitFeedback()">
-        SUBMIT FEEDBACK
-    </button>
-
-    <p id="feedbackMessage"></p>
-
-</section>
+<div id="message"></div>
 
 <footer>
-    <h3 class="logo">GRANDVISTA</h3>
-    <p>Luxury Hospitality • Fine Dining • Memorable Experiences</p>
-    <p style="margin-top:12px">© 2026 GrandVista Hotel</p>
+    GRANDVISTA HOTEL • MENU MANAGEMENT
+    <p style="margin-top:8px">© 2026 GrandVista Hotel</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
 <script>
-
 "use strict";
 
-const params = new URLSearchParams(location.search);
-const table = params.get("table");
+/*
+    BACKEND API
 
-document.getElementById("tableNumber").textContent =
-    table || "Not Selected";
+    GET     /api/menu
+    POST    /api/menu
+    PUT     /api/menu/:id
+    DELETE  /api/menu/:id
+
+    Expected fields:
+    id, name, category, description,
+    price, image_url, is_available
+*/
+
+const API_URL = "/api/menu";
 
 let foods = [];
-let cart = [];
-let selectedCategory = "All";
-let currentBill = null;
-let feedbackRatings = {
-    food:0,
-    service:0,
-    overall:0
-};
-let feedbackSubmitted = false;
+let editingId = null;
 
-// IMPORTANT: Replace with hotel's real UPI ID
-const HOTEL_UPI_ID = "YOUR_UPI_ID";
-const HOTEL_NAME = "GrandVista Hotel";
-
-function getTotal(){
-    return cart.reduce(
-        (sum,item)=>sum+item.price*item.quantity,0
-    );
-}
-
-// ESCAPE HTML
+/* SAFE HTML */
 
 function escapeHTML(value){
-    return String(value??"").replace(/[&<>"']/g,char=>({
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&":"&amp;",
         "<":"&lt;",
         ">":"&gt;",
@@ -812,673 +705,549 @@ function escapeHTML(value){
     })[char]);
 }
 
-// LOAD MENU
+/* AVAILABILITY NORMALIZATION */
 
-async function loadMenu(){
+function isFoodAvailable(food){
+    const value = food.is_available;
 
-    const grid=document.getElementById("menuGrid");
+    if(value === undefined || value === null){
+        return true;
+    }
+
+    return value === true ||
+           value === 1 ||
+           value === "true" ||
+           value === "1";
+}
+
+/* MESSAGE */
+
+let messageTimer;
+
+function showMessage(text,error=false){
+
+    const box=document.getElementById("message");
+
+    box.textContent=text;
+    box.className=error?"error":"";
+    box.style.display="block";
+
+    clearTimeout(messageTimer);
+
+    messageTimer=setTimeout(()=>{
+        box.style.display="none";
+    },3500);
+}
+
+/* API RESPONSE */
+
+async function readResponse(response){
+
+    const text=await response.text();
+
+    let data={};
+
+    try{
+        data=text?JSON.parse(text):{};
+    }catch{
+        throw new Error("Invalid response from server.");
+    }
+
+    if(!response.ok){
+        throw new Error(
+            data.error ||
+            data.message ||
+            "Server request failed."
+        );
+    }
+
+    return data;
+}
+
+/* LOAD FOODS */
+
+async function loadFoods(){
+
+    const grid=document.getElementById("foodGrid");
+
+    grid.innerHTML='<div class="loading">Loading menu items...</div>';
 
     try{
 
-        const response=await fetch("/api/menu");
+        const response=await fetch(API_URL);
 
-        if(!response.ok){
-            throw new Error("Unable to load menu");
-        }
+        const result=await readResponse(response);
 
-        foods=await response.json();
+        foods=Array.isArray(result)
+            ?result
+            :Array.isArray(result.items)
+                ?result.items
+                :Array.isArray(result.menu)
+                    ?result.menu
+                    :[];
 
-        if(!foods.length){
-            grid.innerHTML='<p class="message">No menu items available.</p>';
-            return;
-        }
-
-        createCategories();
-        showCategory("All");
+        updateStatistics();
+        updateCategoryFilter();
+        renderFoods();
 
     }catch(error){
 
         console.error(error);
 
-        grid.innerHTML=
-            '<p class="message">Menu could not load. Please refresh.</p>';
+        grid.innerHTML=`
+            <div class="empty">
+                <h3>Unable to load menu</h3>
+                <p>${escapeHTML(error.message)}</p>
+                <br>
+                <button class="primary-btn" onclick="loadFoods()">
+                    TRY AGAIN
+                </button>
+            </div>
+        `;
+
+        showMessage(error.message,true);
     }
 }
 
-// CREATE CATEGORIES
+/* STATISTICS */
 
-function createCategories(){
+function updateStatistics(){
 
-    const container=document.getElementById("categories");
+    const available=foods.filter(isFoodAvailable).length;
+
+    document.getElementById("totalFoods").textContent=foods.length;
+
+    document.getElementById("availableFoods").textContent=available;
+
+    document.getElementById("unavailableFoods").textContent=
+        foods.length-available;
+}
+
+/* CATEGORY FILTER */
+
+function updateCategoryFilter(){
+
+    const select=document.getElementById("categoryFilter");
+
+    const oldValue=select.value;
 
     const categories=[
-        "All",
-        ...new Set(foods.map(food=>food.category).filter(Boolean))
-    ];
+        ...new Set(
+            foods.map(food=>food.category).filter(Boolean)
+        )
+    ].sort();
 
-    container.innerHTML=categories.map(category=>`
-        <button
-            class="${category===selectedCategory?"active":""}"
-            onclick="showCategory('${escapeHTML(category)}',this)">
-            ${escapeHTML(category)}
-        </button>
-    `).join("");
+    select.innerHTML=
+        '<option value="All">All Categories</option>'+
+        categories.map(category=>`
+            <option value="${escapeHTML(category)}">
+                ${escapeHTML(category)}
+            </option>
+        `).join("");
+
+    if(categories.includes(oldValue)){
+        select.value=oldValue;
+    }
 }
 
-// DISPLAY MENU
+/* RENDER FOODS */
 
-function showCategory(category,button){
+function renderFoods(){
 
-    selectedCategory=category;
+    const grid=document.getElementById("foodGrid");
 
-    const list=category==="All"
-        ?foods
-        :foods.filter(food=>food.category===category);
+    const search=document.getElementById("searchInput")
+        .value.trim().toLowerCase();
 
-    document.querySelectorAll(".categories button")
-        .forEach(btn=>btn.classList.remove("active"));
+    const category=document.getElementById("categoryFilter").value;
 
-    if(button){
-        button.classList.add("active");
-    }else{
-        document.querySelectorAll(".categories button")
-            .forEach(btn=>{
-                if(btn.textContent.trim()===category){
-                    btn.classList.add("active");
-                }
-            });
+    const availability=document.getElementById("availabilityFilter").value;
+
+    const filtered=foods.filter(food=>{
+
+        const matchesSearch=
+            String(food.name||"").toLowerCase().includes(search);
+
+        const matchesCategory=
+            category==="All"||food.category===category;
+
+        const available=isFoodAvailable(food);
+
+        const matchesAvailability=
+            availability==="All" ||
+            (availability==="Available"&&available) ||
+            (availability==="Unavailable"&&!available);
+
+        return matchesSearch&&matchesCategory&&matchesAvailability;
+    });
+
+    if(!filtered.length){
+
+        grid.innerHTML=`
+            <div class="empty">
+                <h3>No Food Items Found</h3>
+                <p>Add a new food item or change your filters.</p>
+            </div>
+        `;
+
+        return;
     }
 
-    document.getElementById("menuGrid").innerHTML=
-        list.map(food=>`
+    grid.innerHTML=filtered.map(food=>{
 
-        <div class="food">
+        const available=isFoodAvailable(food);
+
+        const image=food.image_url ||
+            "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500";
+
+        return `
+
+        <article class="food-card">
 
             <img
-                src="${escapeHTML(food.image_url||'')}"
+                class="food-image"
+                src="${escapeHTML(image)}"
                 alt="${escapeHTML(food.name)}"
                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500'">
 
-            <div class="food-info">
+            <div class="food-content">
 
-                <h3>${escapeHTML(food.name)}</h3>
+                <div class="food-top">
 
-                <p>${escapeHTML(food.description||"")}</p>
+                    <div>
+                        <h3>${escapeHTML(food.name)}</h3>
+                        <span class="category">
+                            ${escapeHTML(food.category)}
+                        </span>
+                    </div>
 
-                <div class="price">
+                    <span class="status ${available?"available":"unavailable"}">
+                        ${available?"AVAILABLE":"UNAVAILABLE"}
+                    </span>
+
+                </div>
+
+                <p class="food-description">
+                    ${escapeHTML(food.description||"No description available.")}
+                </p>
+
+                <div class="food-price">
                     ₹${Number(food.price).toFixed(2)}
                 </div>
 
-                <button class="add" onclick="addItem(${Number(food.id)})">
-                    ADD +
-                </button>
+                <div class="food-actions">
+
+                    <button
+                        class="edit-btn"
+                        onclick="editFood(${JSON.stringify(String(food.id))})">
+                        EDIT
+                    </button>
+
+                    <button
+                        class="toggle-btn"
+                        onclick="toggleAvailability(${JSON.stringify(String(food.id))})">
+                        ${available?"MARK UNAVAILABLE":"MARK AVAILABLE"}
+                    </button>
+
+                    <button
+                        class="delete-btn"
+                        onclick="deleteFood(${JSON.stringify(String(food.id))})">
+                        DELETE
+                    </button>
+
+                </div>
 
             </div>
 
-        </div>
+        </article>
 
-    `).join("")||
-    '<p class="message">No items in this category.</p>';
+        `;
+    }).join("");
 }
 
-// ADD TO CART
+/* OPEN ADD MODAL */
 
-function addItem(id){
+function openAddModal(){
 
-    const food=foods.find(item=>Number(item.id)===id);
+    editingId=null;
 
-    if(!food)return;
+    document.getElementById("foodForm").reset();
 
-    const item=cart.find(item=>item.id===id);
+    document.getElementById("foodId").value="";
 
-    if(item){
-        item.quantity++;
-    }else{
-        cart.push({
-            id:Number(food.id),
-            name:food.name,
-            price:Number(food.price),
-            quantity:1
-        });
-    }
+    document.getElementById("modalTitle").textContent="Add Food Item";
 
-    updateCart();
+    document.getElementById("saveButton").textContent="SAVE FOOD";
+
+    document.getElementById("foodAvailability").value="true";
+
+    document.getElementById("imagePreview").style.display="none";
+
+    document.getElementById("foodModal").style.display="flex";
 }
 
-// UPDATE CART
+/* EDIT FOOD */
 
-function updateCart(){
+function editFood(id){
 
-    document.getElementById("cartItems").innerHTML=
-        cart.length
-        ?cart.map(item=>`
-            <p>
-                ${escapeHTML(item.name)}
-                × ${item.quantity}
-                — ₹${(item.price*item.quantity).toFixed(2)}
-            </p>
-        `).join("")
-        :"Your cart is empty.";
+    const food=foods.find(item=>String(item.id)===String(id));
 
-    const total=getTotal();
+    if(!food){
+        showMessage("Food item not found.",true);
+        return;
+    }
 
-    document.getElementById("total").textContent=
-        "Total: ₹"+total.toFixed(2);
+    editingId=food.id;
 
-    document.getElementById("upiAmount").textContent=
-        "Amount: ₹"+total.toFixed(2);
+    document.getElementById("foodId").value=food.id;
 
-    updateUPILink();
+    document.getElementById("foodName").value=food.name||"";
+
+    document.getElementById("foodCategory").value=food.category||"";
+
+    document.getElementById("foodDescription").value=
+        food.description||"";
+
+    document.getElementById("foodPrice").value=food.price;
+
+    document.getElementById("foodImage").value=
+        food.image_url||"";
+
+    document.getElementById("foodAvailability").value=
+        String(isFoodAvailable(food));
+
+    document.getElementById("modalTitle").textContent="Edit Food Item";
+
+    document.getElementById("saveButton").textContent="UPDATE FOOD";
+
+    previewImage();
+
+    document.getElementById("foodModal").style.display="flex";
 }
 
-// PAYMENT SELECTION
+/* CLOSE MODAL */
 
-function selectPayment(){
+function closeModal(){
 
-    const method=document.querySelector(
-        'input[name="payment"]:checked'
-    ).value;
+    document.getElementById("foodModal").style.display="none";
 
-    document.getElementById("upiBox").style.display=
-        method==="UPI"?"block":"none";
+    document.getElementById("foodForm").reset();
 
-    updateUPILink();
+    document.getElementById("imagePreview").style.display="none";
+
+    editingId=null;
 }
 
-// UPI PAYMENT
+/* IMAGE PREVIEW */
 
-function updateUPILink(){
+function previewImage(){
 
-    const amount=getTotal();
+    const url=document.getElementById("foodImage").value.trim();
 
-    const upiLink=document.getElementById("upiLink");
-    const qrBox=document.getElementById("upiQrCode");
-    const message=document.getElementById("upiMessage");
+    const image=document.getElementById("imagePreview");
 
-    qrBox.innerHTML="";
-
-    document.getElementById("upiDisplay").textContent=
-        HOTEL_UPI_ID;
-
-    if(HOTEL_UPI_ID==="YOUR_UPI_ID"){
-
-        upiLink.removeAttribute("href");
-        upiLink.textContent="UPI ID not configured";
-
-        message.textContent=
-            "Please configure the hotel's real UPI ID.";
-
+    if(!url){
+        image.style.display="none";
         return;
     }
 
-    if(amount<=0){
+    image.src=url;
+    image.style.display="block";
 
-        upiLink.removeAttribute("href");
-        upiLink.textContent="Add food first";
-
-        message.textContent=
-            "Add food to generate payment QR.";
-
-        return;
-    }
-
-    if(typeof QRCode==="undefined"){
-
-        message.textContent=
-            "QR Code library could not load. Please refresh.";
-
-        return;
-    }
-
-    const upiParams=new URLSearchParams({
-        pa:HOTEL_UPI_ID,
-        pn:HOTEL_NAME,
-        am:amount.toFixed(2),
-        cu:"INR",
-        tn:"GrandVista Food Order"
-    });
-
-    const paymentURL="upi://pay?"+upiParams.toString();
-
-    upiLink.href=paymentURL;
-    upiLink.textContent="Open UPI App";
-
-    message.textContent=
-        "Scan this QR Code using Google Pay, PhonePe or Paytm.";
-
-    new QRCode(qrBox,{
-        text:paymentURL,
-        width:200,
-        height:200,
-        correctLevel:QRCode.CorrectLevel.H
-    });
+    image.onerror=()=>{
+        image.style.display="none";
+    };
 }
 
-// PLACE ORDER
+/* ADD / UPDATE FOOD */
 
-async function placeOrder(){
+async function saveFood(event){
 
-    if(!table){
-        alert("Please scan a valid table QR code.");
+    event.preventDefault();
+
+    const saveButton=document.getElementById("saveButton");
+
+    const foodData={
+
+        name:document.getElementById("foodName").value.trim(),
+
+        category:document.getElementById("foodCategory").value.trim(),
+
+        description:
+            document.getElementById("foodDescription").value.trim(),
+
+        price:Number(document.getElementById("foodPrice").value),
+
+        image_url:
+            document.getElementById("foodImage").value.trim(),
+
+        is_available:
+            document.getElementById("foodAvailability").value==="true"
+
+    };
+
+    if(
+        !foodData.name ||
+        !foodData.category ||
+        !Number.isFinite(foodData.price) ||
+        foodData.price<=0
+    ){
+        showMessage("Please enter valid food details.",true);
         return;
     }
 
-    if(!cart.length){
-        alert("Please add food to your cart.");
-        return;
-    }
+    const isEditing=editingId!==null;
 
-    const paymentMethod=document.querySelector(
-        'input[name="payment"]:checked'
-    ).value;
+    const url=isEditing
+        ?`${API_URL}/${encodeURIComponent(editingId)}`
+        :API_URL;
 
-    if(paymentMethod==="UPI"&&HOTEL_UPI_ID==="YOUR_UPI_ID"){
-        alert("Hotel UPI ID is not configured yet. Please select Cash.");
-        return;
-    }
-
-    const orderButton=document.getElementById("orderButton");
-
-    orderButton.disabled=true;
-    orderButton.textContent="PLACING ORDER...";
-
-    const orderedItems=cart.map(item=>({
-        name:item.name,
-        price:Number(item.price),
-        quantity:Number(item.quantity)
-    }));
-
-    const orderTotal=getTotal();
+    saveButton.disabled=true;
+    saveButton.textContent="SAVING...";
 
     try{
 
-        const response=await fetch("/api/orders",{
+        const response=await fetch(url,{
 
-            method:"POST",
+            method:isEditing?"PUT":"POST",
 
             headers:{
                 "Content-Type":"application/json"
             },
 
-            body:JSON.stringify({
-
-                table_number:table,
-                customer_name:"Guest",
-                payment_method:paymentMethod,
-
-                items:cart.map(item=>({
-                    menu_item_id:item.id,
-                    quantity:item.quantity
-                }))
-
-            })
+            body:JSON.stringify(foodData)
 
         });
 
-        const result=await response.json();
+        await readResponse(response);
 
-        if(!response.ok){
-            throw new Error(result.error||"Order failed");
-        }
+        closeModal();
 
-        const savedOrder=result.order||result;
-
-        const orderId=savedOrder.id??savedOrder.order_id;
-
-        if(!orderId){
-            throw new Error("Order was placed, but its ID was not returned. Please contact hotel staff before placing another order.");
-        }
-
-        const amount=Number(
-            savedOrder.total_amount??savedOrder.total??orderTotal
+        showMessage(
+            isEditing
+                ?"Food item updated successfully."
+                :"Food item added successfully."
         );
 
-        currentBill={
-            order_id:orderId,
-            table_number:table,
-            customer_name:"Guest",
-            created_at:savedOrder.created_at||new Date().toISOString(),
-            items:orderedItems,
-            total_amount:amount,
-            payment_method:paymentMethod,
-            payment_status:savedOrder.payment_status||"Pending",
-            status:savedOrder.status||"Received"
-        };
-
-        cart=[];
-        updateCart();
-
-        feedbackRatings={food:0,service:0,overall:0};
-        feedbackSubmitted=false;
-
-        document.getElementById("feedbackReview").value="";
-        document.getElementById("feedbackMessage").textContent="";
-        document.getElementById("feedbackSection").style.display="block";
-        document.getElementById("feedbackSubmit").disabled=false;
-        document.getElementById("feedbackSubmit").textContent="SUBMIT FEEDBACK";
-
-        renderStars();
-        showBill(currentBill);
-
-        document.getElementById("feedbackSection")
-            .scrollIntoView({behavior:"smooth",block:"start"});
+        await loadFoods();
 
     }catch(error){
 
-        console.error("Order Error:",error);
-        alert("Order Error: "+error.message);
+        console.error(error);
+
+        showMessage(error.message,true);
 
     }finally{
 
-        orderButton.disabled=false;
-        orderButton.textContent="PLACE ORDER";
+        saveButton.disabled=false;
+
+        saveButton.textContent=
+            isEditing?"UPDATE FOOD":"SAVE FOOD";
     }
 }
 
-// SHOW BILL
+/* TOGGLE AVAILABILITY */
 
-function showBill(order){
+async function toggleAvailability(id){
 
-    const details=document.getElementById("billDetails");
+    const food=foods.find(item=>String(item.id)===String(id));
 
-    const date=new Date(order.created_at);
+    if(!food)return;
 
-    const formattedDate=isNaN(date.getTime())
-        ?"Not available"
-        :date.toLocaleString("en-IN");
-
-    const items=Array.isArray(order.items)?order.items:[];
-
-    details.innerHTML=`
-
-        <div class="bill-details">
-
-            <p><strong>Bill / Order ID:</strong> #${escapeHTML(order.order_id)}</p>
-            <p><strong>Table:</strong> ${escapeHTML(order.table_number)}</p>
-            <p><strong>Customer:</strong> ${escapeHTML(order.customer_name)}</p>
-            <p><strong>Date:</strong> ${escapeHTML(formattedDate)}</p>
-            <p><strong>Order Status:</strong> ${escapeHTML(order.status)}</p>
-            <p><strong>Payment Method:</strong> ${escapeHTML(order.payment_method)}</p>
-            <p><strong>Payment Status:</strong> ${escapeHTML(order.payment_status)}</p>
-
-        </div>
-
-        <table class="bill-items">
-
-            <thead>
-                <tr>
-                    <th>Item</th>
-                    <th>Qty</th>
-                    <th>Price</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                ${items.map(item=>`
-
-                    <tr>
-                        <td>${escapeHTML(item.name)}</td>
-                        <td>${Number(item.quantity)}</td>
-                        <td>₹${Number(item.price).toFixed(2)}</td>
-                        <td>₹${(Number(item.price)*Number(item.quantity)).toFixed(2)}</td>
-                    </tr>
-
-                `).join("")}
-
-            </tbody>
-
-        </table>
-
-        <div class="bill-total">
-            Grand Total: ₹${Number(order.total_amount).toFixed(2)}
-        </div>
-
-    `;
-
-    document.getElementById("billModal").style.display="flex";
-}
-
-// CLOSE BILL
-
-function closeBill(){
-    document.getElementById("billModal").style.display="none";
-}
-
-// PRINT BILL
-
-function printBill(){
-    if(!currentBill)return;
-    window.print();
-}
-
-// DOWNLOAD BILL
-
-function downloadBill(){
-
-    if(!currentBill)return;
-
-    const order=currentBill;
-
-    const date=new Date(order.created_at).toLocaleString("en-IN");
-
-    const rows=order.items.map(item=>`
-        <tr>
-            <td>${escapeHTML(item.name)}</td>
-            <td>${Number(item.quantity)}</td>
-            <td>₹${Number(item.price).toFixed(2)}</td>
-            <td>₹${(Number(item.price)*Number(item.quantity)).toFixed(2)}</td>
-        </tr>
-    `).join("");
-
-    const billHTML=`<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>GrandVista Bill #${escapeHTML(order.order_id)}</title>
-<style>
-body{font-family:Arial,sans-serif;padding:30px;color:#25231f}
-h1{text-align:center;color:#9b783c;letter-spacing:3px}
-.subtitle{text-align:center;margin-bottom:25px}
-.details p{margin:10px 0}
-table{width:100%;border-collapse:collapse;margin-top:25px}
-th,td{padding:12px 8px;border-bottom:1px solid #ddd;text-align:left}
-th{background:#f5f0e6}
-.total{text-align:right;margin-top:25px;font-size:22px;font-weight:bold;color:#9b783c}
-.footer{text-align:center;margin-top:40px}
-</style>
-</head>
-<body>
-
-<h1>GRANDVISTA</h1>
-<p class="subtitle">Restaurant Order Bill</p>
-
-<div class="details">
-<p><strong>Order ID:</strong> #${escapeHTML(order.order_id)}</p>
-<p><strong>Table:</strong> ${escapeHTML(order.table_number)}</p>
-<p><strong>Customer:</strong> ${escapeHTML(order.customer_name)}</p>
-<p><strong>Date:</strong> ${escapeHTML(date)}</p>
-<p><strong>Payment Method:</strong> ${escapeHTML(order.payment_method)}</p>
-<p><strong>Payment Status:</strong> ${escapeHTML(order.payment_status)}</p>
-</div>
-
-<table>
-<thead>
-<tr>
-<th>Item</th><th>Qty</th><th>Price</th><th>Total</th>
-</tr>
-</thead>
-<tbody>${rows}</tbody>
-</table>
-
-<div class="total">
-Grand Total: ₹${Number(order.total_amount).toFixed(2)}
-</div>
-
-<div class="footer">
-<p>Thank you for choosing GrandVista!</p>
-</div>
-
-</body>
-</html>`;
-
-    const blob=new Blob([billHTML],{
-        type:"text/html;charset=utf-8"
-    });
-
-    const url=URL.createObjectURL(blob);
-
-    const link=document.createElement("a");
-
-    link.href=url;
-    link.download=`GrandVista-Bill-${order.order_id||"Order"}.html`;
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    URL.revokeObjectURL(url);
-}
-
-// CUSTOMER FEEDBACK SYSTEM
-
-function renderStars(){
-
-    document.querySelectorAll(".stars").forEach(group=>{
-
-        const type=group.dataset.rating;
-
-        group.innerHTML=[1,2,3,4,5].map(number=>`
-
-            <button
-                type="button"
-                class="${number<=feedbackRatings[type]?"selected":""}"
-                aria-label="${number} stars"
-                onclick="setRating('${type}',${number})">
-                ★
-            </button>
-
-        `).join("");
-
-    });
-}
-
-function setRating(type,value){
-
-    if(feedbackSubmitted)return;
-
-    feedbackRatings[type]=value;
-
-    renderStars();
-}
-
-// SUBMIT FEEDBACK
-
-async function submitFeedback(){
-
-    if(!currentBill||!currentBill.order_id){
-        showFeedbackMessage(
-            "Order information not found.",
-            false
-        );
-        return;
-    }
-
-    if(feedbackSubmitted){
-        showFeedbackMessage(
-            "Feedback has already been submitted.",
-            false
-        );
-        return;
-    }
-
-    if(
-        !feedbackRatings.food||
-        !feedbackRatings.service||
-        !feedbackRatings.overall
-    ){
-        showFeedbackMessage(
-            "Please select all three ratings.",
-            false
-        );
-        return;
-    }
-
-    const button=document.getElementById("feedbackSubmit");
-
-    button.disabled=true;
-    button.textContent="SUBMITTING...";
+    const newAvailability=!isFoodAvailable(food);
 
     try{
 
-        const response=await fetch("/api/feedback",{
+        const response=await fetch(
+            `${API_URL}/${encodeURIComponent(id)}`,
+            {
+                method:"PUT",
 
-            method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
 
-            headers:{
-                "Content-Type":"application/json"
-            },
+                body:JSON.stringify({
 
-            body:JSON.stringify({
+                    name:food.name,
+                    category:food.category,
+                    description:food.description||"",
+                    price:Number(food.price),
+                    image_url:food.image_url||"",
+                    is_available:newAvailability
 
-                order_id:currentBill.order_id,
-                customer_name:currentBill.customer_name,
-
-                food_rating:feedbackRatings.food,
-                service_rating:feedbackRatings.service,
-                overall_rating:feedbackRatings.overall,
-
-                review:document.getElementById("feedbackReview").value.trim()
-
-            })
-
-        });
-
-        const result=await response.json();
-
-        if(!response.ok){
-            throw new Error(result.error||"Feedback submission failed.");
-        }
-
-        feedbackSubmitted=true;
-
-        button.textContent="FEEDBACK SUBMITTED";
-
-        showFeedbackMessage(
-            "Thank you! Your feedback has been submitted successfully.",
-            true
+                })
+            }
         );
 
-        renderStars();
+        await readResponse(response);
+
+        showMessage(
+            newAvailability
+                ?"Food is now available."
+                :"Food is now unavailable."
+        );
+
+        await loadFoods();
 
     }catch(error){
 
-        console.error("Feedback Error:",error);
+        console.error(error);
 
-        button.disabled=false;
-        button.textContent="SUBMIT FEEDBACK";
-
-        showFeedbackMessage(error.message,false);
-
+        showMessage(error.message,true);
     }
 }
 
-function showFeedbackMessage(message,success){
+/* DELETE FOOD */
 
-    const element=document.getElementById("feedbackMessage");
+async function deleteFood(id){
 
-    element.textContent=message;
+    const food=foods.find(item=>String(item.id)===String(id));
 
-    element.className=success
-        ?"feedback-success"
-        :"feedback-error";
+    if(!food)return;
+
+    const confirmed=confirm(
+        `Are you sure you want to delete "${food.name}"?`
+    );
+
+    if(!confirmed)return;
+
+    try{
+
+        const response=await fetch(
+            `${API_URL}/${encodeURIComponent(id)}`,
+            {
+                method:"DELETE"
+            }
+        );
+
+        await readResponse(response);
+
+        showMessage("Food item deleted successfully.");
+
+        await loadFoods();
+
+    }catch(error){
+
+        console.error(error);
+
+        showMessage(error.message,true);
+    }
 }
 
-// INITIALIZE
+/* CLOSE MODAL ON OUTSIDE CLICK */
 
-renderStars();
-loadMenu();
+document.getElementById("foodModal").addEventListener("click",function(event){
+
+    if(event.target===this){
+        closeModal();
+    }
+
+});
+
+/* INITIALIZE */
+
+loadFoods();
 
 </script>
 
