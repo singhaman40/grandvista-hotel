@@ -27,6 +27,26 @@ const BASE_URL = (
 ).replace(/\/$/, "");
 
 // =====================================
+// HELPER: VALIDATE ID
+// =====================================
+
+function validId(id) {
+    return Number.isInteger(Number(id)) && Number(id) > 0;
+}
+
+// =====================================
+// HELPER: SOCKET NOTIFICATION
+// =====================================
+
+function notifyTableUpdate(req, table) {
+    const io = req.app.get("io");
+
+    if (io) {
+        io.emit("tablesUpdated", table || {});
+    }
+}
+
+// =====================================
 // GENERATE TABLE QR CODE
 // =====================================
 
@@ -40,7 +60,6 @@ async function generateTableQR(table) {
     const fileName = `${safeName}.png`;
     const filePath = path.join(qrFolder, fileName);
 
-    // QR opens the SAME admin.html file in customer mode
     const menuURL =
         `${BASE_URL}/admin.html?table=${encodeURIComponent(table.table_number)}`;
 
@@ -222,14 +241,18 @@ router.post("/", async (req, res) => {
 
         const qr_code = await generateTableQR(table);
 
+        const responseTable = {
+            ...table,
+            qr_code
+        };
+
+        notifyTableUpdate(req, responseTable);
+
         res.status(201).json({
 
             message: "Table and QR code created successfully",
 
-            table: {
-                ...table,
-                qr_code
-            }
+            table: responseTable
 
         });
 
@@ -258,8 +281,7 @@ router.put("/:id", async (req, res) => {
         const capacity = Number(req.body.capacity);
 
         if (
-            !Number.isInteger(id) ||
-            id <= 0 ||
+            !validId(id) ||
             !table_number ||
             !Number.isInteger(capacity) ||
             capacity <= 0
@@ -295,17 +317,20 @@ router.put("/:id", async (req, res) => {
 
         const table = result.rows[0];
 
-        // Generate a new QR for updated table details
         const qr_code = await generateTableQR(table);
+
+        const responseTable = {
+            ...table,
+            qr_code
+        };
+
+        notifyTableUpdate(req, responseTable);
 
         res.json({
 
             message: "Table updated successfully",
 
-            table: {
-                ...table,
-                qr_code
-            }
+            table: responseTable
 
         });
 
@@ -327,10 +352,7 @@ router.delete("/:id", async (req, res) => {
 
         const id = Number(req.params.id);
 
-        if (
-            !Number.isInteger(id) ||
-            id <= 0
-        ) {
+        if (!validId(id)) {
 
             return res.status(400).json({
                 error: "Invalid table ID"
@@ -353,6 +375,8 @@ router.delete("/:id", async (req, res) => {
             });
 
         }
+
+        notifyTableUpdate(req, result.rows[0]);
 
         res.json({
             message: "Table deactivated successfully"
