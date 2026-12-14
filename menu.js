@@ -4,13 +4,28 @@ const router = express.Router();
 const db = require("./db");
 
 // ==========================================
-// GET: ALL MENU ITEMS (ADMIN)
+// HELPER FUNCTIONS
+// ==========================================
+
+function validId(id) {
+    return Number.isInteger(Number(id)) && Number(id) > 0;
+}
+
+function notifyMenuUpdate(req, item) {
+    const io = req.app.get("io");
+
+    if (io) {
+        io.emit("menuUpdated", item || {});
+    }
+}
+
+// ==========================================
+// GET ALL MENU ITEMS (ADMIN)
 // GET /api/menu
 // ==========================================
 
 router.get("/", async (req, res) => {
     try {
-
         const result = await db.query(`
             SELECT
                 id,
@@ -27,8 +42,7 @@ router.get("/", async (req, res) => {
         res.json(result.rows);
 
     } catch (error) {
-
-        console.error("Menu GET Error:", error);
+        console.error("Menu GET Error:", error.message);
 
         res.status(500).json({
             error: "Unable to load menu items"
@@ -36,15 +50,13 @@ router.get("/", async (req, res) => {
     }
 });
 
-
 // ==========================================
-// GET: AVAILABLE MENU ITEMS (CUSTOMER)
+// GET AVAILABLE MENU ITEMS (CUSTOMER)
 // GET /api/menu/available
 // ==========================================
 
 router.get("/available", async (req, res) => {
     try {
-
         const result = await db.query(`
             SELECT
                 id,
@@ -55,14 +67,13 @@ router.get("/available", async (req, res) => {
                 image AS image_url
             FROM menu_items
             WHERE is_available = true
-            ORDER BY id
+            ORDER BY category, name
         `);
 
         res.json(result.rows);
 
     } catch (error) {
-
-        console.error("Available Menu GET Error:", error);
+        console.error("Available Menu GET Error:", error.message);
 
         res.status(500).json({
             error: "Unable to load available menu"
@@ -70,15 +81,56 @@ router.get("/available", async (req, res) => {
     }
 });
 
+// ==========================================
+// GET SINGLE MENU ITEM
+// GET /api/menu/:id
+// ==========================================
+
+router.get("/:id", async (req, res) => {
+    try {
+        if (!validId(req.params.id)) {
+            return res.status(400).json({
+                error: "Invalid food item ID"
+            });
+        }
+
+        const result = await db.query(`
+            SELECT
+                id,
+                name,
+                description,
+                category,
+                price,
+                image AS image_url,
+                is_available
+            FROM menu_items
+            WHERE id = $1
+        `, [Number(req.params.id)]);
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                error: "Food item not found"
+            });
+        }
+
+        res.json(result.rows[0]);
+
+    } catch (error) {
+        console.error("Single Menu GET Error:", error.message);
+
+        res.status(500).json({
+            error: "Unable to load food item"
+        });
+    }
+});
 
 // ==========================================
-// POST: ADD NEW FOOD ITEM
+// ADD NEW FOOD ITEM
 // POST /api/menu
 // ==========================================
 
 router.post("/", async (req, res) => {
     try {
-
         const {
             name,
             description,
@@ -93,6 +145,9 @@ router.post("/", async (req, res) => {
             !name.trim() ||
             typeof category !== "string" ||
             !category.trim() ||
+            price === "" ||
+            price === null ||
+            price === undefined ||
             !Number.isFinite(Number(price)) ||
             Number(price) <= 0
         ) {
@@ -101,9 +156,18 @@ router.post("/", async (req, res) => {
             });
         }
 
+        if (
+            image_url !== undefined &&
+            image_url !== null &&
+            typeof image_url !== "string"
+        ) {
+            return res.status(400).json({
+                error: "Image URL must be text"
+            });
+        }
+
         const result = await db.query(`
-            INSERT INTO menu_items
-            (
+            INSERT INTO menu_items (
                 name,
                 description,
                 category,
@@ -129,14 +193,17 @@ router.post("/", async (req, res) => {
             is_available !== false
         ]);
 
+        const item = result.rows[0];
+
+        notifyMenuUpdate(req, item);
+
         res.status(201).json({
             message: "Food item added successfully",
-            item: result.rows[0]
+            item
         });
 
     } catch (error) {
-
-        console.error("Menu POST Error:", error);
+        console.error("Menu POST Error:", error.message);
 
         res.status(500).json({
             error: "Unable to add food item"
@@ -144,18 +211,16 @@ router.post("/", async (req, res) => {
     }
 });
 
-
 // ==========================================
-// PUT: UPDATE FOOD ITEM
+// UPDATE FOOD ITEM
 // PUT /api/menu/:id
 // ==========================================
 
 router.put("/:id", async (req, res) => {
     try {
-
         const id = Number(req.params.id);
 
-        if (!Number.isInteger(id) || id <= 0) {
+        if (!validId(id)) {
             return res.status(400).json({
                 error: "Invalid food item ID"
             });
@@ -175,11 +240,30 @@ router.put("/:id", async (req, res) => {
             !name.trim() ||
             typeof category !== "string" ||
             !category.trim() ||
+            price === "" ||
+            price === null ||
+            price === undefined ||
             !Number.isFinite(Number(price)) ||
             Number(price) <= 0
         ) {
             return res.status(400).json({
                 error: "Valid name, category and positive price are required"
+            });
+        }
+
+        if (typeof is_available !== "boolean") {
+            return res.status(400).json({
+                error: "Valid availability status is required"
+            });
+        }
+
+        if (
+            image_url !== undefined &&
+            image_url !== null &&
+            typeof image_url !== "string"
+        ) {
+            return res.status(400).json({
+                error: "Image URL must be text"
             });
         }
 
@@ -207,7 +291,7 @@ router.put("/:id", async (req, res) => {
             category.trim(),
             Number(price),
             typeof image_url === "string" ? image_url.trim() : "",
-            is_available !== false,
+            is_available,
             id
         ]);
 
@@ -217,14 +301,17 @@ router.put("/:id", async (req, res) => {
             });
         }
 
+        const item = result.rows[0];
+
+        notifyMenuUpdate(req, item);
+
         res.json({
             message: "Food item updated successfully",
-            item: result.rows[0]
+            item
         });
 
     } catch (error) {
-
-        console.error("Menu PUT Error:", error);
+        console.error("Menu PUT Error:", error.message);
 
         res.status(500).json({
             error: "Unable to update food item"
@@ -232,18 +319,67 @@ router.put("/:id", async (req, res) => {
     }
 });
 
+// ==========================================
+// UPDATE FOOD AVAILABILITY
+// PATCH /api/menu/:id/availability
+// ==========================================
+
+router.patch("/:id/availability", async (req, res) => {
+    try {
+        const id = Number(req.params.id);
+        const { is_available } = req.body;
+
+        if (!validId(id)) {
+            return res.status(400).json({
+                error: "Invalid food item ID"
+            });
+        }
+
+        if (typeof is_available !== "boolean") {
+            return res.status(400).json({
+                error: "Availability must be true or false"
+            });
+        }
+
+        const result = await db.query(`
+            UPDATE menu_items
+            SET is_available = $1
+            WHERE id = $2
+            RETURNING id, name, is_available
+        `, [is_available, id]);
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                error: "Food item not found"
+            });
+        }
+
+        notifyMenuUpdate(req, result.rows[0]);
+
+        res.json({
+            message: "Food availability updated successfully",
+            item: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Availability Error:", error.message);
+
+        res.status(500).json({
+            error: "Unable to update availability"
+        });
+    }
+});
 
 // ==========================================
-// DELETE: SOFT DELETE FOOD ITEM
+// DELETE FOOD ITEM (SOFT DELETE)
 // DELETE /api/menu/:id
 // ==========================================
 
 router.delete("/:id", async (req, res) => {
     try {
-
         const id = Number(req.params.id);
 
-        if (!Number.isInteger(id) || id <= 0) {
+        if (!validId(id)) {
             return res.status(400).json({
                 error: "Invalid food item ID"
             });
@@ -253,7 +389,7 @@ router.delete("/:id", async (req, res) => {
             UPDATE menu_items
             SET is_available = false
             WHERE id = $1
-            RETURNING id
+            RETURNING id, name, is_available
         `, [id]);
 
         if (result.rowCount === 0) {
@@ -262,20 +398,21 @@ router.delete("/:id", async (req, res) => {
             });
         }
 
+        notifyMenuUpdate(req, result.rows[0]);
+
         res.json({
-            message: "Food item deleted successfully"
+            message: "Food item deleted successfully",
+            item: result.rows[0]
         });
 
     } catch (error) {
-
-        console.error("Menu DELETE Error:", error);
+        console.error("Menu DELETE Error:", error.message);
 
         res.status(500).json({
             error: "Unable to delete food item"
         });
     }
 });
-
 
 // ==========================================
 // EXPORT ROUTER
