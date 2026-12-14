@@ -7,211 +7,737 @@
 <title>GrandVista | Kitchen Dashboard</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f4f4f1;color:#24231f}
-header{background:#171713;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}
-.logo{color:#d8b878;font-family:Georgia,serif;font-size:25px;letter-spacing:2px}
-header span{color:#d8b878;font-size:13px}
-.container{max-width:1250px;margin:35px auto;padding:0 20px}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
-.heading h1{font-family:Georgia,serif;font-size:32px}
-.heading p{color:#777;margin-top:7px}
-.refresh{padding:12px 18px;border:none;background:#25231f;color:#e4c78e;cursor:pointer;border-radius:5px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:30px}
-.stat{background:white;padding:22px;border-radius:8px;border:1px solid #eee}
-.stat h2{color:#a27a39;font-size:28px;margin-top:10px}
-.orders{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.order{background:white;border-radius:9px;padding:22px;border:1px solid #e9e5dc;box-shadow:0 3px 12px #00000008}
-.order-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.order h3{font-family:Georgia,serif;font-size:21px}
-.status{padding:7px 12px;border-radius:20px;background:#f4e8c9;color:#89652c;font-size:12px}
-.order-info{color:#777;font-size:13px;line-height:1.8}
-.items{margin:17px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:15px 0}
-.items p{margin:9px 0;display:flex;justify-content:space-between;gap:10px}
-.total{font-weight:bold;margin-bottom:15px}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.actions button{border:none;padding:11px 15px;border-radius:5px;cursor:pointer;background:#25231f;color:#e4c78e}
-.empty{background:white;padding:40px;text-align:center;color:#777;border-radius:8px;grid-column:1/-1}
-.last-update{color:#777;font-size:12px;margin-top:15px}
-@media(max-width:700px){.orders,.stats{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --gold:#9b783c;
+    --gold-light:#e4c78e;
+    --dark:#171713;
+    --background:#f4f4f1;
+    --white:#ffffff;
+    --border:#e9e5dc;
+    --text:#24231f;
+    --muted:#777;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:var(--background);
+    color:var(--text);
+}
+
+/* HEADER */
+
+header{
+    background:var(--dark);
+    color:white;
+    padding:22px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:var(--gold-light);
+    font-family:Georgia,serif;
+    font-size:25px;
+    letter-spacing:2px;
+}
+
+header span{
+    color:var(--gold-light);
+    font-size:13px;
+    letter-spacing:1px;
+}
+
+/* MAIN */
+
+.container{
+    max-width:1250px;
+    margin:35px auto;
+    padding:0 20px;
+}
+
+.heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    gap:15px;
+}
+
+.heading h1{
+    font-family:Georgia,serif;
+    font-size:32px;
+}
+
+.heading p{
+    color:var(--muted);
+    margin-top:7px;
+}
+
+.last-update{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:10px;
+}
+
+.refresh{
+    padding:12px 18px;
+    border:none;
+    background:var(--dark);
+    color:var(--gold-light);
+    cursor:pointer;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+/* STATISTICS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:30px;
+}
+
+.stat{
+    background:white;
+    padding:22px;
+    border-radius:8px;
+    border:1px solid var(--border);
+}
+
+.stat p{
+    color:#777;
+    font-size:14px;
+}
+
+.stat h2{
+    color:var(--gold);
+    font-size:30px;
+    margin-top:10px;
+}
+
+/* FILTERS */
+
+.filters{
+    display:flex;
+    gap:12px;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+}
+
+.filters input,
+.filters select{
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    background:white;
+    outline:none;
+}
+
+.filters input{
+    flex:1;
+    min-width:200px;
+}
+
+/* ORDERS */
+
+.orders{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.order{
+    background:white;
+    border-radius:9px;
+    padding:22px;
+    border:1px solid var(--border);
+    box-shadow:0 3px 12px #00000008;
+}
+
+.order-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    gap:10px;
+}
+
+.order h3{
+    font-family:Georgia,serif;
+    font-size:21px;
+}
+
+.status{
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.status.pending,
+.status.received{
+    background:#fff0d1;
+    color:#89652c;
+}
+
+.status.preparing{
+    background:#e5edff;
+    color:#315b9c;
+}
+
+.status.ready{
+    background:#dff5e5;
+    color:#24723b;
+}
+
+.order-info{
+    color:#777;
+    font-size:13px;
+    line-height:1.9;
+}
+
+.items{
+    margin:17px 0;
+    border-top:1px solid #eee;
+    border-bottom:1px solid #eee;
+    padding:15px 0;
+}
+
+.items p{
+    margin:10px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    font-size:14px;
+}
+
+.total{
+    font-weight:bold;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+/* ACTIONS */
+
+.actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.actions button{
+    border:none;
+    padding:11px 15px;
+    border-radius:5px;
+    cursor:pointer;
+    background:var(--dark);
+    color:var(--gold-light);
+    font-weight:bold;
+}
+
+.actions button:hover,
+.refresh:hover{
+    background:var(--gold);
+    color:white;
+}
+
+.actions button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+/* EMPTY */
+
+.empty{
+    background:white;
+    padding:40px;
+    text-align:center;
+    color:#777;
+    border-radius:8px;
+    grid-column:1/-1;
+}
+
+.empty h3{
+    margin-bottom:10px;
+    color:var(--text);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+
+    .orders,
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .heading{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    header{
+        padding:18px 20px;
+    }
+
+    .logo{
+        font-size:20px;
+    }
+
+    header span{
+        font-size:10px;
+    }
+}
 </style>
 </head>
 
 <body>
+
 <header>
     <div class="logo">GRANDVISTA</div>
     <span>KITCHEN MANAGEMENT</span>
 </header>
 
 <main class="container">
+
+    <!-- HEADING -->
+
     <div class="heading">
+
         <div>
             <h1>Kitchen Dashboard</h1>
             <p>Manage incoming restaurant orders</p>
-            <div class="last-update" id="lastUpdate">Connecting...</div>
+
+            <div class="last-update" id="lastUpdate">
+                Connecting...
+            </div>
         </div>
-        <button class="refresh" onclick="loadOrders()">↻ Refresh Orders</button>
+
+        <button class="refresh" onclick="loadOrders()">
+            ↻ Refresh Orders
+        </button>
+
     </div>
 
+    <!-- STATISTICS -->
+
     <section class="stats">
-        <div class="stat">Pending Orders<h2 id="pendingCount">0</h2></div>
-        <div class="stat">Preparing<h2 id="preparingCount">0</h2></div>
-        <div class="stat">Ready<h2 id="readyCount">0</h2></div>
+
+        <div class="stat">
+            <p>Pending Orders</p>
+            <h2 id="pendingCount">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Preparing</p>
+            <h2 id="preparingCount">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Ready</p>
+            <h2 id="readyCount">0</h2>
+        </div>
+
     </section>
 
-    <section class="orders" id="orders">
-        <div class="empty">Loading orders...</div>
+    <!-- SEARCH AND FILTER -->
+
+    <section class="filters">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search order or table..."
+            oninput="renderOrders()"
+        >
+
+        <select id="statusFilter" onchange="renderOrders()">
+            <option value="All">All Active Orders</option>
+            <option value="Pending">Pending</option>
+            <option value="Received">Received</option>
+            <option value="Preparing">Preparing</option>
+            <option value="Ready">Ready</option>
+        </select>
+
     </section>
+
+    <!-- ORDERS -->
+
+    <section class="orders" id="orders">
+
+        <div class="empty">
+            Loading orders...
+        </div>
+
+    </section>
+
 </main>
 
 <script>
-const API_URL = "";
 
-let lastCheckedDate = "";
+const API_URL = "/api/kitchen";
 
-function getIndiaDate() {
-    return new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Kolkata",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
+let allOrders = [];
+let loading = false;
+let refreshTimer = null;
+
+/* INDIA DATE */
+
+function getIndiaDate(){
+
+    return new Intl.DateTimeFormat("en-CA",{
+        timeZone:"Asia/Kolkata",
+        year:"numeric",
+        month:"2-digit",
+        day:"2-digit"
     }).format(new Date());
+
 }
 
-function isServed(order) {
-    return ["Served", "Completed"].includes(order.status);
+/* ESCAPE HTML */
+
+function escapeHTML(value){
+
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+
 }
 
-async function loadOrders() {
+/* CHECK SERVED */
+
+function isServed(order){
+
+    return ["Served","Completed"].includes(order.status);
+
+}
+
+/* LOAD ORDERS */
+
+async function loadOrders(){
+
+    if(loading) return;
+
+    loading = true;
+
     const container = document.getElementById("orders");
 
-    try {
-        const response = await fetch(`${API_URL}/api/kitchen/orders`);
+    try{
 
-        if (!response.ok) {
-            throw new Error("API Error: " + response.status);
+        const response = await fetch(
+            `${API_URL}/orders`,
+            {cache:"no-store"}
+        );
+
+        const result = await response.json();
+
+        if(!response.ok){
+
+            throw new Error(
+                result.error || "Unable to load orders"
+            );
+
         }
 
-        const orders = await response.json();
+        if(!Array.isArray(result)){
 
-        // Current India date
-        const today = getIndiaDate();
-        lastCheckedDate = today;
+            throw new Error("Invalid orders response");
 
-        // Hide served orders from the kitchen display.
-        // Keep all database records safe.
-        const visibleOrders = orders.filter(order => !isServed(order));
-
-        // Daily statistics count only active orders.
-        document.getElementById("pendingCount").textContent =
-            visibleOrders.filter(o =>
-                ["Pending", "Received"].includes(o.status)
-            ).length;
-
-        document.getElementById("preparingCount").textContent =
-            visibleOrders.filter(o => o.status === "Preparing").length;
-
-        document.getElementById("readyCount").textContent =
-            visibleOrders.filter(o => o.status === "Ready").length;
-
-        if (!visibleOrders.length) {
-            container.innerHTML =
-                '<div class="empty">No active orders. Kitchen is clear!</div>';
-        } else {
-            container.innerHTML = visibleOrders.map(order => `
-                <div class="order">
-                    <div class="order-top">
-                        <h3>Order #${Number(order.order_id)}</h3>
-                        <span class="status">${escapeHTML(order.status)}</span>
-                    </div>
-
-                    <div class="order-info">
-                        Table: <strong>${escapeHTML(order.table_number)}</strong><br>
-                        Customer: ${escapeHTML(order.customer_name || "Guest")}<br>
-                        Time: ${new Date(order.created_at).toLocaleString("en-IN")}
-                    </div>
-
-                    <div class="items">
-                        ${(order.items || []).map(item => `
-                            <p>
-                                <span>${escapeHTML(item.name)} × ${Number(item.quantity)}</span>
-                                <span>₹${(Number(item.price) * Number(item.quantity)).toFixed(2)}</span>
-                            </p>
-                        `).join("")}
-                    </div>
-
-                    <p class="total">Total: ₹${Number(order.total_amount).toFixed(2)}</p>
-
-                    <div class="actions">
-                        ${["Pending","Received"].includes(order.status) ? `
-                            <button onclick="updateStatus(${Number(order.order_id)},'Preparing')">Start Preparing</button>
-                        ` : ""}
-
-                        ${order.status === "Preparing" ? `
-                            <button onclick="updateStatus(${Number(order.order_id)},'Ready')">Mark Ready</button>
-                        ` : ""}
-
-                        ${order.status === "Ready" ? `
-                            <button onclick="updateStatus(${Number(order.order_id)},'Served')">Mark Served</button>
-                        ` : ""}
-                    </div>
-                </div>
-            `).join("");
         }
+
+        allOrders = result.filter(order=>!isServed(order));
+
+        updateStatistics();
+
+        renderOrders();
 
         document.getElementById("lastUpdate").textContent =
-            "Last updated: " + new Date().toLocaleTimeString("en-IN");
+            "Last updated: " +
+            new Date().toLocaleTimeString("en-IN");
 
-    } catch (error) {
-        console.error(error);
+    }
+    catch(error){
+
+        console.error("Kitchen Error:",error);
+
         container.innerHTML = `
             <div class="empty">
                 <h3>Unable to Load Orders</h3>
                 <p>${escapeHTML(error.message)}</p>
-            </div>`;
-        document.getElementById("lastUpdate").textContent = "Connection failed";
+                <br>
+                <button class="refresh" onclick="loadOrders()">
+                    Try Again
+                </button>
+            </div>
+        `;
+
+        document.getElementById("lastUpdate").textContent =
+            "Connection failed";
+
     }
+    finally{
+
+        loading = false;
+
+    }
+
 }
 
-async function updateStatus(id, status) {
-    try {
+/* UPDATE STATISTICS */
+
+function updateStatistics(){
+
+    document.getElementById("pendingCount").textContent =
+        allOrders.filter(order=>
+            ["Pending","Received"].includes(order.status)
+        ).length;
+
+    document.getElementById("preparingCount").textContent =
+        allOrders.filter(order=>
+            order.status==="Preparing"
+        ).length;
+
+    document.getElementById("readyCount").textContent =
+        allOrders.filter(order=>
+            order.status==="Ready"
+        ).length;
+
+}
+
+/* RENDER ORDERS */
+
+function renderOrders(){
+
+    const container = document.getElementById("orders");
+
+    const search =
+        document.getElementById("searchInput").value.toLowerCase();
+
+    const filter =
+        document.getElementById("statusFilter").value;
+
+    let filteredOrders = allOrders.filter(order=>{
+
+        const matchesSearch =
+            String(order.order_id).includes(search) ||
+            String(order.table_number).toLowerCase().includes(search) ||
+            String(order.customer_name || "").toLowerCase().includes(search);
+
+        const matchesStatus =
+            filter==="All" || order.status===filter;
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+    if(filteredOrders.length===0){
+
+        container.innerHTML = `
+            <div class="empty">
+                <h3>No Orders Found</h3>
+                <p>There are no matching active orders.</p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    container.innerHTML = filteredOrders.map(order=>{
+
+        const statusClass = String(order.status).toLowerCase();
+
+        const itemsHTML = (order.items || []).map(item=>`
+
+            <p>
+                <span>
+                    ${escapeHTML(item.name)}
+                    × ${Number(item.quantity)}
+                </span>
+
+                <span>
+                    ₹${(
+                        Number(item.price) *
+                        Number(item.quantity)
+                    ).toFixed(2)}
+                </span>
+            </p>
+
+        `).join("");
+
+        let buttons = "";
+
+        if(["Pending","Received"].includes(order.status)){
+
+            buttons = `
+                <button onclick="updateStatus(${Number(order.order_id)},'Preparing')">
+                    Start Preparing
+                </button>
+            `;
+
+        }
+        else if(order.status==="Preparing"){
+
+            buttons = `
+                <button onclick="updateStatus(${Number(order.order_id)},'Ready')">
+                    Mark Ready
+                </button>
+            `;
+
+        }
+        else if(order.status==="Ready"){
+
+            buttons = `
+                <button onclick="updateStatus(${Number(order.order_id)},'Served')">
+                    Mark Served
+                </button>
+            `;
+
+        }
+
+        return `
+
+            <div class="order">
+
+                <div class="order-top">
+
+                    <h3>
+                        Order #${Number(order.order_id)}
+                    </h3>
+
+                    <span class="status ${escapeHTML(statusClass)}">
+                        ${escapeHTML(order.status)}
+                    </span>
+
+                </div>
+
+                <div class="order-info">
+
+                    Table:
+                    <strong>${escapeHTML(order.table_number)}</strong>
+                    <br>
+
+                    Customer:
+                    ${escapeHTML(order.customer_name || "Guest")}
+                    <br>
+
+                    Payment:
+                    ${escapeHTML(order.payment_method || "N/A")}
+                    <br>
+
+                    Time:
+                    ${order.created_at
+                        ? new Date(order.created_at).toLocaleString("en-IN")
+                        : "N/A"
+                    }
+
+                </div>
+
+                <div class="items">
+
+                    ${itemsHTML || "<p>No items found</p>"}
+
+                </div>
+
+                <p class="total">
+                    Total:
+                    ₹${Number(order.total_amount).toFixed(2)}
+                </p>
+
+                <div class="actions">
+                    ${buttons}
+                </div>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+}
+
+/* UPDATE ORDER STATUS */
+
+async function updateStatus(id,status){
+
+    const messages = {
+        Preparing:"Start preparing this order?",
+        Ready:"Mark this order as ready?",
+        Served:"Confirm that this order has been served?"
+    };
+
+    if(!confirm(messages[status] || "Update order status?")){
+
+        return;
+
+    }
+
+    try{
+
         const response = await fetch(
-            `${API_URL}/api/kitchen/orders/${id}/status`,
+            `${API_URL}/orders/${id}/status`,
             {
                 method:"PATCH",
-                headers:{"Content-Type":"application/json"},
-                body:JSON.stringify({status})
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify({
+                    status:status
+                })
             }
         );
 
         const result = await response.json();
 
-        if (!response.ok) throw new Error(result.error || "Update failed");
+        if(!response.ok){
+
+            throw new Error(
+                result.error || "Status update failed"
+            );
+
+        }
+
+        alert("Order status updated successfully!");
 
         await loadOrders();
-    } catch(error) {
-        alert(error.message);
+
     }
+    catch(error){
+
+        console.error(error);
+
+        alert(error.message);
+
+    }
+
 }
 
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    })[char]);
-}
+/* AUTOMATIC REFRESH */
 
 loadOrders();
-setInterval(() => {
-    // Refresh automatically every 5 seconds.
-    // India date is checked on every refresh.
-    const today = getIndiaDate();
 
-    if (today !== lastCheckedDate) {
-        lastCheckedDate = today;
-    }
+refreshTimer = setInterval(()=>{
 
     loadOrders();
-}, 5000);
+
+},5000);
+
 </script>
+
 </body>
 </html>
