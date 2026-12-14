@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 const db = require("./db");
@@ -36,12 +37,12 @@ async function generateTableQR(table) {
         "_"
     );
 
-    const fileName = ${safeName}.png;
+    const fileName = `${safeName}.png`;
     const filePath = path.join(qrFolder, fileName);
 
-    // QR opens the SAME admin.html file in customer mode
+    // QR opens customer ordering mode
     const menuURL =
-        ${BASE_URL}/admin.html?table=${encodeURIComponent(table.table_number)};
+        `${BASE_URL}/admin.html?table=${encodeURIComponent(table.table_number)}`;
 
     await QRCode.toFile(filePath, menuURL, {
         width: 500,
@@ -53,7 +54,7 @@ async function generateTableQR(table) {
         }
     });
 
-    const imageURL = /qrcodes/${fileName};
+    const imageURL = `/qrcodes/${fileName}`;
 
     await db.query(
         `UPDATE restaurant_tables
@@ -90,7 +91,7 @@ async function getTableQR(table) {
 
 function handleError(res, error, operation) {
 
-    console.error(${operation} Error:, error.message);
+    console.error(`${operation} Error:`, error.message);
 
     if (error.code === "23505") {
         return res.status(409).json({
@@ -294,7 +295,6 @@ router.put("/:id", async (req, res) => {
 
         const table = result.rows[0];
 
-        // Generate a new QR for updated table details
         const qr_code = await generateTableQR(table);
 
         res.json({
