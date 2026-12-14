@@ -3,64 +3,103 @@ const express = require("express");
 const cors = require("cors");
 const http = require("http");
 const path = require("path");
+const fs = require("fs");
 const { Server } = require("socket.io");
 const db = require("./db");
 
-// Import routes
+// =====================================
+// IMPORT ROUTES
+// =====================================
+
 const menuRoutes = require("./menu");
 const orderRoutes = require("./orders");
 const kitchenRoutes = require("./kitchen");
 const tableRoutes = require("./tables");
 const feedbackRoutes = require("./feedback");
 
-// Initialize Express
+// =====================================
+// VALIDATE ROUTES
+// =====================================
+
+const routes = {
+    menuRoutes,
+    orderRoutes,
+    kitchenRoutes,
+    tableRoutes,
+    feedbackRoutes
+};
+
+for (const [name, route] of Object.entries(routes)) {
+    if (typeof route !== "function") {
+        throw new Error(
+            `${name} is not a valid Express Router. Check its module.exports.`
+        );
+    }
+}
+
+// =====================================
+// INITIALIZE EXPRESS
+// =====================================
+
 const app = express();
 const server = http.createServer(app);
 
-// Socket.IO
+// =====================================
+// SOCKET.IO
+// =====================================
+
 const io = new Server(server, {
     cors: {
-        origin: "*"
+        origin: "*",
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"]
     }
 });
 
-// Make Socket.IO available in routes
 app.set("io", io);
 
-// Middleware
+// =====================================
+// MIDDLEWARE
+// =====================================
+
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Frontend
+// =====================================
+// FRONTEND
+// =====================================
+
 app.use(express.static(__dirname));
 
-// QR Code Images
-app.use("/qrcodes", express.static(path.join(__dirname, "qrcodes")));
+// =====================================
+// QR CODE FOLDER
+// =====================================
 
-// Home route
+const qrFolder = path.join(__dirname, "qrcodes");
+
+if (!fs.existsSync(qrFolder)) {
+    fs.mkdirSync(qrFolder, { recursive: true });
+}
+
+app.use("/qrcodes", express.static(qrFolder));
+
+// =====================================
+// HOME ROUTE
+// =====================================
+
 app.get("/", (req, res) => {
     res.send("GrandVista Hotel Backend Running!");
 });
 
-// Menu API
-app.use("/api/menu", menuRoutes);
+// =====================================
+// DATABASE TEST
+// =====================================
 
-// Orders API
-app.use("/api/orders", orderRoutes);
-
-// Kitchen API
-app.use("/api/kitchen", kitchenRoutes);
-
-// Restaurant Tables API
-app.use("/api/tables", tableRoutes);
-
-// Customer Feedback API
-app.use("/api/feedback", feedbackRoutes);
-
-// Database test
 app.get("/api/test-db", async (req, res) => {
     try {
-        const result = await db.query("SELECT current_database()");
+        const result = await db.query(
+            "SELECT current_database()"
+        );
 
         res.json({
             message: "PostgreSQL Connected Successfully!",
@@ -76,23 +115,60 @@ app.get("/api/test-db", async (req, res) => {
     }
 });
 
-// Socket connection
+// =====================================
+// API ROUTES
+// =====================================
+
+app.use("/api/menu", menuRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/kitchen", kitchenRoutes);
+app.use("/api/tables", tableRoutes);
+app.use("/api/feedback", feedbackRoutes);
+
+// =====================================
+// SOCKET CONNECTION
+// =====================================
+
 io.on("connection", (socket) => {
+
     console.log("Dashboard connected:", socket.id);
 
     socket.on("disconnect", () => {
         console.log("Dashboard disconnected:", socket.id);
     });
+
 });
 
-// 404 API handler
+// =====================================
+// 404 API HANDLER
+// =====================================
+
 app.use("/api", (req, res) => {
+
     res.status(404).json({
         error: "API route not found"
     });
+
 });
 
-// Start server
+// =====================================
+// GLOBAL ERROR HANDLER
+// =====================================
+
+app.use((error, req, res, next) => {
+
+    console.error("Server Error:", error);
+
+    res.status(500).json({
+        error: "Internal Server Error"
+    });
+
+});
+
+// =====================================
+// START SERVER
+// =====================================
+
 const PORT = process.env.PORT || 5000;
 
 server.listen(PORT, () => {
