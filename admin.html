@@ -1344,11 +1344,26 @@ function renderOrders(){
             <td>${escapeHTML(o.table_number||"N/A")}</td>
             <td>${itemCount} items</td>
             <td><strong>${formatMoney(orderAmount(o))}</strong></td>
-                        <td>
-                ${escapeHTML(o.payment_method||"N/A")}<br>
-                ${paymentBadge(o.payment_status)}
-            </td>
-            <td>
+            
+<td>
+    <strong>${escapeHTML(o.payment_method||"N/A").toUpperCase()}</strong>
+    <br>
+    ${paymentBadge(o.payment_status)}
+
+    ${
+        !paymentIsPaid(o.payment_status) &&
+        String(o.payment_method||"").trim().toLowerCase()==="cash"
+        ? `
+            <button
+                class="mark-paid-btn"
+                onclick="markOrderPaid(${id})">
+                Mark as Paid
+            </button>
+        `
+        : ""
+    }
+</td>
+
                 <span class="status-badge status-${statusClass(o.status)}">
                     ${escapeHTML(o.status)}
                 </span>
