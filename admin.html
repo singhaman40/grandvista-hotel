@@ -1074,9 +1074,7 @@ function showPage(page, element) {
 
     const target = document.getElementById("page-" + page);
 
-    if (target) {
-        target.style.display = "block";
-    }
+    if (target) target.style.display = "block";
 
     document.querySelectorAll(".nav-links a").forEach(link => {
         link.classList.remove("active");
@@ -1123,11 +1121,9 @@ async function fetchOrders() {
 
     const data = await apiRequest("/api/kitchen/orders");
 
-    const orders = Array.isArray(data)
+    allOrders = Array.isArray(data)
         ? data
         : data.orders || data.data || [];
-
-    allOrders = orders;
 
     return allOrders;
 }
@@ -1138,14 +1134,14 @@ async function fetchOrders() {
 
 function paymentHTML(order) {
 
-    const status = getPaymentStatus(order);
-    const paid = status.toLowerCase() === "paid";
+    const paid = getPaymentStatus(order).toLowerCase() === "paid";
 
     return `
         <div>
             <span class="payment-badge ${paid ? "paid" : "not-paid"}">
                 ${paid ? "PAID" : "PENDING"}
             </span>
+
             <div style="font-size:11px;color:#888;margin-top:5px">
                 ${escapeHTML(getPaymentMethod(order))}
             </div>
@@ -1153,9 +1149,9 @@ function paymentHTML(order) {
     `;
 }
 
-function paymentActionHTML(order) {
+function paymentActionHTML(orderId, paymentStatus) {
 
-    const paid = getPaymentStatus(order).toLowerCase() === "paid";
+    const paid = String(paymentStatus || "Pending").toLowerCase() === "paid";
 
     if (paid) {
         return `<span class="payment-badge paid">✓ Paid</span>`;
@@ -1164,7 +1160,7 @@ function paymentActionHTML(order) {
     return `
         <button
             class="mark-paid-btn"
-            onclick="markPaymentPaid(${Number(order.id)})"
+            onclick="markPaymentPaid(${Number(orderId)})"
         >
             ✓ Mark as Paid
         </button>
@@ -1172,53 +1168,59 @@ function paymentActionHTML(order) {
 }
 
 // ============================================
-// ADMIN: MARK PAYMENT AS PAID
+// FIXED PAYMENT UPDATE
 // ============================================
 
 async function markPaymentPaid(orderId) {
 
-    const order = allOrders.find(item =>
-        Number(item.id) === Number(orderId)
-    );
+    orderId = Number(orderId);
 
-    if (!order) {
-        alert("Order not found. Please refresh the page.");
-        return;
-    }
-
-    if (getPaymentStatus(order).toLowerCase() === "paid") {
-        alert("This payment is already marked as Paid.");
+    if (!Number.isInteger(orderId) || orderId <= 0) {
+        alert("Invalid order ID.");
         return;
     }
 
     const confirmed = confirm(
-        `Confirm that ₹${getOrderTotal(order)} has been received for Order #${orderId}?`
+        `Confirm that payment for Order #${orderId} has been received?`
     );
 
     if (!confirmed) return;
 
     try {
 
-        await apiRequest(`/api/orders/${orderId}/payment`, {
-            method: "PATCH",
-            body: JSON.stringify({
-                payment_status: "Paid"
-            })
-        });
+        const result = await apiRequest(
+            `/api/orders/${orderId}/payment`,
+            {
+                method: "PATCH",
+                body: JSON.stringify({
+                    payment_status: "Paid"
+                })
+            }
+        );
 
-        alert("Payment successfully marked as Paid.");
+        alert(
+            result.message || "Payment successfully marked as Paid."
+        );
 
-        await loadOrders();
+        // Reload orders from server
+        await fetchOrders();
 
-        if (currentPage === "history") {
-            await loadHistory();
-        }
+        // Update visible sections
+        renderOrders();
+        renderHistory();
 
+        // Refresh dashboard
         await loadDashboard();
+
+        // Refresh analytics if currently open
+        if (currentPage === "analytics") {
+            await loadAnalytics();
+        }
 
     } catch (error) {
 
-        console.error("Payment error:", error);
+        console.error("Payment update error:", error);
+
         alert("Payment update failed: " + error.message);
 
     }
@@ -1309,9 +1311,9 @@ function renderOrders() {
 
     const filter = document.getElementById("orderFilter").value;
 
-    const filtered = allOrders.filter(order => {
-        return filter === "all" || getOrderStatus(order) === filter;
-    });
+    const filtered = allOrders.filter(order =>
+        filter === "all" || getOrderStatus(order) === filter
+    );
 
     if (!filtered.length) {
         tbody.innerHTML = `
@@ -1329,16 +1331,19 @@ function renderOrders() {
             order.table?.table_number ||
             "-";
 
-        const customer = order.customer_name || "Guest";
-
         return `
             <tr>
                 <td>#${id}</td>
+
                 <td>${escapeHTML(table)}</td>
-                <td>${escapeHTML(customer)}</td>
+
+                <td>${escapeHTML(order.customer_name || "Guest")}</td>
+
                 <td><strong>${money(getOrderTotal(order))}</strong></td>
+
                 <td>
                     ${statusHTML(getOrderStatus(order))}
+
                     <select
                         style="display:block;margin-top:7px;font-size:11px"
                         onchange="updateOrderStatus(${id},this.value)"
@@ -1358,17 +1363,18 @@ function renderOrders() {
                         `).join("")}
                     </select>
                 </td>
-                <td>${escapeHTML(getPaymentMethod(order))}</td>
-                <td>
-                    ${paymentHTML(order)}
-                </td>
-                <td>
-                    <button
-                        class="action-btn"
-                        onclick="viewOrder(${id})"
-                    >View</button>
 
-                    ${paymentActionHTML(order)}
+                <td>${escapeHTML(getPaymentMethod(order))}</td>
+
+                <td>${paymentHTML(order)}</td>
+
+                <td>
+                    <button class="action-btn"
+                        onclick="viewOrder(${id})">
+                        View
+                    </button>
+
+                    ${paymentActionHTML(id, getPaymentStatus(order))}
                 </td>
             </tr>
         `;
@@ -1432,9 +1438,11 @@ function renderHistory() {
     const search = document.getElementById("historySearch")
         .value.toLowerCase();
 
-    const paymentFilter = document.getElementById("historyPaymentFilter").value;
+    const paymentFilter =
+        document.getElementById("historyPaymentFilter").value;
 
-    const statusFilter = document.getElementById("historyStatusFilter").value;
+    const statusFilter =
+        document.getElementById("historyStatusFilter").value;
 
     const filtered = allOrders.filter(order => {
 
@@ -1444,15 +1452,13 @@ function renderHistory() {
             order.customer_name
         ].join(" ").toLowerCase();
 
-        const paymentMatch =
-            paymentFilter === "all" ||
-            getPaymentStatus(order) === paymentFilter;
-
-        const statusMatch =
-            statusFilter === "all" ||
-            getOrderStatus(order) === statusFilter;
-
-        return text.includes(search) && paymentMatch && statusMatch;
+        return (
+            text.includes(search) &&
+            (paymentFilter === "all" ||
+                getPaymentStatus(order) === paymentFilter) &&
+            (statusFilter === "all" ||
+                getOrderStatus(order) === statusFilter)
+        );
 
     });
 
@@ -1470,17 +1476,25 @@ function renderHistory() {
         return `
             <tr>
                 <td>#${id}</td>
+
                 <td>${escapeHTML(order.table_number || order.table?.table_number || "-")}</td>
+
                 <td>${escapeHTML(order.customer_name || "Guest")}</td>
+
                 <td>${money(getOrderTotal(order))}</td>
+
                 <td>${escapeHTML(getPaymentMethod(order))}</td>
+
                 <td>${paymentHTML(order)}</td>
+
                 <td>${formatDate(order.created_at)}</td>
+
                 <td>
                     <button class="action-btn" onclick="viewOrder(${id})">
                         View
                     </button>
-                    ${paymentActionHTML(order)}
+
+                    ${paymentActionHTML(id, getPaymentStatus(order))}
                 </td>
             </tr>
         `;
@@ -1500,14 +1514,11 @@ async function viewOrder(id) {
     );
 
     if (!order) {
-        alert("Order not found.");
+        alert("Order not found in the currently loaded list.");
         return;
     }
 
     const items = order.items || order.order_items || [];
-
-    const table = order.table_number ||
-        order.table?.table_number || "-";
 
     document.getElementById("orderDetailsContent").innerHTML = `
 
@@ -1518,7 +1529,7 @@ async function viewOrder(id) {
 
         <div class="detail-row">
             <strong>Table</strong>
-            <span>${escapeHTML(table)}</span>
+            <span>${escapeHTML(order.table_number || order.table?.table_number || "-")}</span>
         </div>
 
         <div class="detail-row">
@@ -1552,6 +1563,7 @@ async function viewOrder(id) {
                             ${escapeHTML(item.name || item.item_name || item.menu_item_name || "Food Item")}
                             × ${Number(item.quantity || 1)}
                         </span>
+
                         <strong>
                             ${money(
                                 Number(item.price || item.item_price || 0) *
@@ -1569,8 +1581,10 @@ async function viewOrder(id) {
         </div>
 
         <div style="margin-top:20px">
-            ${paymentActionHTML(order)}
-            <button class="secondary-btn" onclick="printOrder(${Number(order.id)})">
+            ${paymentActionHTML(Number(order.id), getPaymentStatus(order))}
+
+            <button class="secondary-btn"
+                onclick="printOrder(${Number(order.id)})">
                 Print Receipt
             </button>
         </div>
@@ -1758,8 +1772,6 @@ async function loadAnalytics() {
             sum + getOrderTotal(order), 0
         );
 
-        const average = paid.length ? revenue / paid.length : 0;
-
         document.getElementById("analyticsOrders").textContent =
             allOrders.length;
 
@@ -1767,7 +1779,7 @@ async function loadAnalytics() {
             money(revenue);
 
         document.getElementById("analyticsAverage").textContent =
-            money(average);
+            money(paid.length ? revenue / paid.length : 0);
 
         document.getElementById("analyticsPending").textContent =
             pending.length;
@@ -1807,14 +1819,8 @@ async function loadAnalytics() {
             }).join("");
 
         const paymentCounts = [
-            {
-                name: "Paid",
-                count: paid.length
-            },
-            {
-                name: "Pending",
-                count: pending.length
-            }
+            { name: "Paid", count: paid.length },
+            { name: "Pending", count: pending.length }
         ];
 
         document.getElementById("paymentAnalytics").innerHTML =
@@ -1910,7 +1916,6 @@ function renderMenu() {
     grid.innerHTML = filtered.map(item => {
 
         const available = item.is_available !== false;
-
         const image = item.image_url || item.image || "";
 
         return `
@@ -1930,7 +1935,6 @@ function renderMenu() {
                 </div>
 
                 <p>${escapeHTML(item.category || "Food")}</p>
-
                 <p>${escapeHTML(item.description || "")}</p>
 
                 <div class="menu-price">${money(item.price)}</div>
@@ -1953,7 +1957,6 @@ function renderMenu() {
                     </button>
 
                 </div>
-
             </div>
         `;
 
@@ -1964,7 +1967,6 @@ function renderMenu() {
 function openMenuModal() {
 
     document.getElementById("menuForm").reset();
-
     document.getElementById("menuItemId").value = "";
 
     document.getElementById("menuModalTitle").textContent =
@@ -2140,10 +2142,6 @@ function renderTables() {
 
     const grid = document.getElementById("tablesGrid");
 
-    const activeTables = allTables.filter(table =>
-        table.is_active === true
-    );
-
     if (!allTables.length) {
         grid.innerHTML = `<p class="empty">No tables found.</p>`;
         return;
@@ -2160,6 +2158,7 @@ function renderTables() {
 
                 <div class="table-info">
                     <div>Capacity: ${Number(table.capacity || 4)} persons</div>
+
                     <div>
                         Status:
                         <span class="${active ? "table-status-active" : "table-status-inactive"}">
@@ -2193,7 +2192,6 @@ function renderTables() {
 function openTableModal() {
 
     document.getElementById("tableForm").reset();
-
     document.getElementById("tableId").value = "";
 
     document.getElementById("tableModalTitle").textContent =
@@ -2314,7 +2312,6 @@ function renderQR() {
                 <img
                     src="${escapeHTML(qrURL)}"
                     alt="QR Code ${escapeHTML(table.table_number)}"
-                    onerror="this.style.opacity='.25'"
                 >
 
                 <p>Scan to open the restaurant menu</p>
@@ -2576,7 +2573,7 @@ async function placeCustomerOrder() {
         document.getElementById("customerName").value = "";
 
         showMessage(
-            `Order placed successfully! Your Order ID is #${order.id || ""}. Please pay ${money(order.total_amount ?? order.total)} at the counter.`,
+            `Order placed successfully! Order ID: #${order.id || ""}. Please pay ${money(order.total_amount ?? order.total)} at the counter.`,
             "success"
         );
 
