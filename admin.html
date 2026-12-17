@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -212,43 +211,6 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
 .menu-empty-image{height:170px;display:grid;place-items:center;background:#f1eee8;border-radius:7px;margin-bottom:14px;color:#999;font-size:35px}
 .menu-toggle{display:none;border:0;background:none;font-size:23px;cursor:pointer}
 
-
-/* DASHBOARD: TODAY + WEEKLY ANALYTICS */
-.clickable-card{cursor:pointer;transition:all .2s ease}
-.clickable-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 7px 20px rgba(155,120,60,.12)}
-.clickable-card:focus-visible{outline:3px solid rgba(155,120,60,.35);outline-offset:3px}
-.dashboard-lower{display:grid;grid-template-columns:minmax(310px,.88fr) minmax(0,1.12fr);gap:18px;margin-top:24px;align-items:stretch}
-.dashboard-panel{margin-top:0;min-width:0;padding:21px}
-.dashboard-panel .panel-heading{margin-bottom:15px}
-.dashboard-heading-left{display:flex;align-items:center;gap:10px}
-.dashboard-heading-icon{width:38px;height:38px;border-radius:9px;background:#f5efe4;color:var(--gold);display:grid;place-items:center;font-size:20px;flex-shrink:0}
-.dashboard-date{font-size:11px;color:#888;margin-top:4px}
-.dashboard-chart-layout{display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:15px;align-items:stretch}
-.dashboard-week-chart{height:220px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;padding:12px 3px 0;border-bottom:1px solid #ddd}
-.dashboard-day-column{height:100%;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px}
-.dashboard-day-value{font-size:9px;color:#88724d;white-space:nowrap;overflow:hidden;max-width:100%}
-.dashboard-bar-track{width:100%;max-width:27px;height:155px;display:flex;align-items:flex-end;background:#f3f0e9;border-radius:6px 6px 0 0;overflow:hidden}
-.dashboard-bar{width:100%;min-height:2px;background:linear-gradient(180deg,#c5a66a,#9b783c);border-radius:6px 6px 0 0;transition:height .25s ease}
-.dashboard-day-label{font-size:10px;color:#777;padding-bottom:7px}
-.dashboard-week-summary{border-left:1px solid #e9e4da;padding-left:15px;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;min-width:0}
-.dashboard-week-summary p{font-size:11px;color:#888;margin-bottom:5px}
-.dashboard-week-summary strong{font-size:19px;color:var(--gold-dark);overflow-wrap:anywhere}
-.dashboard-week-summary small{display:block;font-size:10px;color:#999;margin-top:3px}
-.dashboard-table{width:100%;border-collapse:collapse;min-width:690px}
-.dashboard-table th,.dashboard-table td{padding:12px 10px;border-bottom:1px solid #eee;text-align:left;font-size:12px;white-space:nowrap}
-.dashboard-table th{background:#f7f4ee;color:var(--gold-dark);font-size:11px}
-.dashboard-table tr:hover{background:#faf9f6}
-.dashboard-view-btn{background:#eee9df;color:var(--gold-dark);border:1px solid var(--border);padding:10px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
-.dashboard-view-btn:hover{background:#e1d8c7}
-@media(max-width:1250px){
-.dashboard-lower{grid-template-columns:1fr}
-}
-@media(max-width:700px){
-.dashboard-chart-layout{grid-template-columns:1fr}
-.dashboard-week-summary{border-left:0;border-top:1px solid var(--border);padding:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.dashboard-week-summary strong{font-size:16px}
-}
-
 /* CUSTOMER MENU */
 #customerApp{display:none;min-height:100vh;background:#f5f3ef}
 .customer-header{background:#171713;color:white;padding:25px 5%;text-align:center}
@@ -308,20 +270,42 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
 .menu-form .full{grid-column:auto}
 .customer-food-grid{grid-template-columns:1fr}
 }
-</style>
-</head>
-<body>
 
-.stats,.analytics-grid,.analytics-two,.history-summary,
-.table-management-grid,.qr-grid,.menu-grid{grid-template-columns:1fr}
-.page-heading h1{font-size:22px}
-.stat-card h2{font-size:23px}
-.history-filters{flex-direction:column}
-.history-filters input,.history-filters select{width:100%}
-.table-form,.menu-form{grid-template-columns:1fr}
-.menu-form .full{grid-column:auto}
-.customer-food-grid{grid-template-columns:1fr}
+
+/* DASHBOARD: TODAY + WEEKLY ANALYTICS */
+.clickable-card{cursor:pointer;transition:all .2s ease}
+.clickable-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 7px 20px rgba(155,120,60,.12)}
+.clickable-card:focus-visible{outline:3px solid rgba(155,120,60,.35);outline-offset:3px}
+.dashboard-lower{display:grid;grid-template-columns:minmax(310px,.88fr) minmax(0,1.12fr);gap:18px;margin-top:24px;align-items:stretch}
+.dashboard-panel{margin-top:0;min-width:0;padding:21px}
+.dashboard-panel .panel-heading{margin-bottom:15px}
+.dashboard-heading-left{display:flex;align-items:center;gap:10px}
+.dashboard-heading-icon{width:38px;height:38px;border-radius:9px;background:#f5efe4;color:var(--gold);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.dashboard-date{font-size:11px;color:#888;margin-top:4px}
+.dashboard-chart-layout{display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:15px;align-items:stretch}
+.dashboard-week-chart{height:220px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;padding:12px 3px 0;border-bottom:1px solid #ddd}
+.dashboard-day-column{height:100%;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px}
+.dashboard-day-value{font-size:9px;color:#88724d;white-space:nowrap;overflow:hidden;max-width:100%}
+.dashboard-bar-track{width:100%;max-width:27px;height:155px;display:flex;align-items:flex-end;background:#f3f0e9;border-radius:6px 6px 0 0;overflow:hidden}
+.dashboard-bar{width:100%;min-height:2px;background:linear-gradient(180deg,#c5a66a,#9b783c);border-radius:6px 6px 0 0;transition:height .25s ease}
+.dashboard-day-label{font-size:10px;color:#777;padding-bottom:7px}
+.dashboard-week-summary{border-left:1px solid #e9e4da;padding-left:15px;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;min-width:0}
+.dashboard-week-summary p{font-size:11px;color:#888;margin-bottom:5px}
+.dashboard-week-summary strong{font-size:19px;color:var(--gold-dark);overflow-wrap:anywhere}
+.dashboard-week-summary small{display:block;font-size:10px;color:#999;margin-top:3px}
+.dashboard-table{width:100%;border-collapse:collapse;min-width:690px}
+.dashboard-table th,.dashboard-table td{padding:12px 10px;border-bottom:1px solid #eee;text-align:left;font-size:12px;white-space:nowrap}
+.dashboard-table th{background:#f7f4ee;color:var(--gold-dark);font-size:11px}
+.dashboard-table tr:hover{background:#faf9f6}
+.dashboard-view-btn{background:#eee9df;color:var(--gold-dark);border:1px solid var(--border);padding:10px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
+.dashboard-view-btn:hover{background:#e1d8c7}
+@media(max-width:1250px){.dashboard-lower{grid-template-columns:1fr}}
+@media(max-width:700px){
+.dashboard-chart-layout{grid-template-columns:1fr}
+.dashboard-week-summary{border-left:0;border-top:1px solid var(--border);padding:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dashboard-week-summary strong{font-size:16px}
 }
+
 </style>
 </head>
 <body>
@@ -401,8 +385,7 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
 
                     <div class="stat-card clickable-card"
                          onclick="showTodayOrders()"
-                         role="button"
-                         tabindex="0"
+                         role="button" tabindex="0"
                          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTodayOrders()}">
                         <div class="stat-top">
                             <p>Today's Orders</p>
@@ -423,8 +406,7 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
 
                     <div class="stat-card clickable-card"
                          onclick="showPendingOrders()"
-                         role="button"
-                         tabindex="0"
+                         role="button" tabindex="0"
                          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPendingOrders()}">
                         <div class="stat-top">
                             <p>Pending Orders</p>
@@ -513,9 +495,7 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
                                     <p class="dashboard-date" id="todayDateLabel">Orders placed today</p>
                                 </div>
                             </div>
-                            <button class="dashboard-view-btn" onclick="showTodayOrders()">
-                                View All →
-                            </button>
+                            <button class="dashboard-view-btn" onclick="showTodayOrders()">View All →</button>
                         </div>
 
                         <div class="table-wrap">
@@ -532,9 +512,7 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
                                     </tr>
                                 </thead>
                                 <tbody id="dashboardOrders">
-                                    <tr>
-                                        <td colspan="7" class="no-data">Loading today's orders...</td>
-                                    </tr>
+                                    <tr><td colspan="7" class="no-data">Loading today's orders...</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -612,9 +590,6 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
                     <div class="history-stat">
                         <p>Paid Revenue</p>
                         <h3 id="historyRevenue">₹0</h3>
-                    </div>
-                    <div class="history-stat">
-
                     </div>
                     <div class="history-stat">
                         <p>Pending Payments</p>
@@ -1018,17 +993,14 @@ function getOrderId(order) {
     return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
-
 // ============================================
 // INDIA DATE AND TIME HELPERS
-// Today's dashboard numbers use Asia/Kolkata.
-// They automatically move to the new date at 12:00 AM IST.
+// All daily totals use Asia/Kolkata and reset at 12:00 AM IST.
 // ============================================
 
 const INDIA_TIME_ZONE = "Asia/Kolkata";
-const INDIA_UTC_OFFSET_MINUTES = 330;
-let midnightRefreshTimer = null;
 let dashboardDateKey = null;
+let midnightRefreshTimer = null;
 
 function getIndiaDateKey(value = new Date()) {
 
@@ -1037,7 +1009,6 @@ function getIndiaDateKey(value = new Date()) {
     }
 
     const date = value instanceof Date ? value : new Date(value);
-
     if (Number.isNaN(date.getTime())) return null;
 
     const parts = new Intl.DateTimeFormat("en-CA", {
@@ -1056,20 +1027,17 @@ function getIndiaDateKey(value = new Date()) {
 }
 
 function getOrderCreatedAt(order) {
-    return order.created_at ||
-        order.createdAt ||
-        order.created_on ||
-        order.order_date ||
-        order.created_date ||
-        null;
+    return order.created_at || order.createdAt || order.created_on ||
+        order.order_date || order.created_date || null;
 }
 
 function isOrderFromToday(order) {
     const createdAt = getOrderCreatedAt(order);
-    return Boolean(createdAt) &&
-        getIndiaDateKey(createdAt) === getIndiaDateKey();
+    return Boolean(createdAt) && getIndiaDateKey(createdAt) === getIndiaDateKey();
 }
 
+// Active order stages are Received, Preparing and Ready.
+// Served, Completed and Cancelled are not counted as pending orders.
 function isPendingOrder(order) {
     const status = getOrderStatus(order).trim().toLowerCase();
     return ["pending", "received", "preparing", "ready"].includes(status);
@@ -1077,10 +1045,8 @@ function isPendingOrder(order) {
 
 function formatIndiaTime(value) {
     if (!value) return "-";
-
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "-";
-
     return new Intl.DateTimeFormat("en-IN", {
         timeZone: INDIA_TIME_ZONE,
         hour: "2-digit",
@@ -1092,7 +1058,6 @@ function formatIndiaTime(value) {
 function formatIndiaDate(value = new Date()) {
     const date = value instanceof Date ? value : new Date(value);
     if (Number.isNaN(date.getTime())) return "";
-
     return new Intl.DateTimeFormat("en-IN", {
         timeZone: INDIA_TIME_ZONE,
         day: "2-digit",
@@ -1102,11 +1067,8 @@ function formatIndiaDate(value = new Date()) {
 }
 
 function getLastSevenIndiaDateKeys() {
-
-    const todayKey = getIndiaDateKey();
-    const [year, month, day] = todayKey.split("-").map(Number);
+    const [year, month, day] = getIndiaDateKey().split("-").map(Number);
     const todayUtc = Date.UTC(year, month - 1, day);
-
     return Array.from({ length: 7 }, (_, index) => {
         const date = new Date(todayUtc - (6 - index) * 86400000);
         return date.toISOString().slice(0, 10);
@@ -1114,28 +1076,15 @@ function getLastSevenIndiaDateKeys() {
 }
 
 function getIndiaDayLabel(dateKey) {
-    const date = new Date(`${dateKey}T12:00:00+05:30`);
-
+    const [year, month, day] = dateKey.split("-").map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day, 12) - 330 * 60000);
     return new Intl.DateTimeFormat("en-IN", {
         timeZone: INDIA_TIME_ZONE,
         weekday: "short"
     }).format(date);
 }
 
-function showTodayOrders() {
-    const filter = document.getElementById("orderFilter");
-    if (filter) filter.value = "today";
-    showPage("orders");
-}
-
-function showPendingOrders() {
-    const filter = document.getElementById("orderFilter");
-    if (filter) filter.value = "pending";
-    showPage("orders");
-}
-
 function getMillisecondsUntilNextIndiaMidnight() {
-
     const now = new Date();
     const parts = new Intl.DateTimeFormat("en-CA", {
         timeZone: INDIA_TIME_ZONE,
@@ -1149,40 +1098,41 @@ function getMillisecondsUntilNextIndiaMidnight() {
         if (part.type !== "literal") values[part.type] = Number(part.value);
     });
 
-    // Midnight IST is 00:00 UTC minus the fixed 5 hour 30 minute offset.
-    const nextMidnightUtc =
-        Date.UTC(values.year, values.month - 1, values.day + 1, 0, 0, 0) -
-        INDIA_UTC_OFFSET_MINUTES * 60 * 1000;
+    const nextMidnightUtc = Date.UTC(
+        values.year, values.month - 1, values.day + 1
+    ) - 330 * 60 * 1000;
 
     return Math.max(1000, nextMidnightUtc - now.getTime() + 500);
 }
 
 function scheduleIndiaMidnightRefresh() {
-
-    if (midnightRefreshTimer) {
-        clearTimeout(midnightRefreshTimer);
-    }
+    if (midnightRefreshTimer) clearTimeout(midnightRefreshTimer);
 
     midnightRefreshTimer = setTimeout(async () => {
-
         const newDateKey = getIndiaDateKey();
 
         if (newDateKey !== dashboardDateKey) {
             dashboardDateKey = newDateKey;
-
-            // Refresh the dashboard from the server so today's count,
-            // revenue and Today's Orders table switch to the new date.
             if (!tableNumber) {
                 await loadDashboard();
-                if (currentPage === "analytics") {
-                    await loadAnalytics();
-                }
+                if (currentPage === "analytics") await loadAnalytics();
             }
         }
 
         scheduleIndiaMidnightRefresh();
-
     }, getMillisecondsUntilNextIndiaMidnight());
+}
+
+function showTodayOrders() {
+    const filter = document.getElementById("orderFilter");
+    if (filter) filter.value = "today";
+    showPage("orders");
+}
+
+function showPendingOrders() {
+    const filter = document.getElementById("orderFilter");
+    if (filter) filter.value = "pending";
+    showPage("orders");
 }
 
 function getPaymentStatus(order) {
@@ -1205,7 +1155,6 @@ function formatDate(value) {
     if (Number.isNaN(date.getTime())) return "-";
 
     return date.toLocaleString("en-IN", {
-        timeZone: "Asia/Kolkata",
         day: "2-digit",
         month: "short",
         year: "numeric",
@@ -1215,7 +1164,6 @@ function formatDate(value) {
 }
 
 // ============================================
-     
 // API REQUEST
 // ============================================
 
@@ -1223,7 +1171,6 @@ async function apiRequest(endpoint, options = {}) {
 
     const response = await fetch(API_URL + endpoint, {
         ...options,
-        cache: options.cache || "no-store",
         headers: {
             "Content-Type": "application/json",
             ...(options.headers || {})
@@ -1559,18 +1506,10 @@ function renderOrders() {
         document.getElementById("orderFilter").value;
 
     const filtered = allOrders.filter(order => {
-
-        if (filter === "today") {
-            return isOrderFromToday(order);
-        }
-
-        if (filter === "pending") {
-            return isPendingOrder(order);
-        }
-
+        if (filter === "today") return isOrderFromToday(order);
+        if (filter === "pending") return isPendingOrder(order);
         return filter === "all" ||
             getOrderStatus(order).toLowerCase() === filter.toLowerCase();
-
     });
 
     if (!filtered.length) {
@@ -1816,7 +1755,6 @@ async function viewOrder(id) {
         return;
     }
 
-
     const orderId = getOrderId(order);
 
     const items =
@@ -1992,7 +1930,6 @@ async function loadDashboard() {
         const todayKey = getIndiaDateKey();
         dashboardDateKey = todayKey;
 
-        // Only orders created on the current India date appear here.
         const todayOrders = allOrders
             .filter(order => isOrderFromToday(order))
             .sort((a, b) => {
@@ -2005,13 +1942,8 @@ async function loadDashboard() {
             getPaymentStatus(order).toLowerCase() === "paid"
         );
 
-        // Active unfinished orders remain pending until completed/cancelled.
-        const pendingOrders = allOrders.filter(order =>
-            isPendingOrder(order)
-        );
-
-        // Outstanding payments remain visible even when an order was created earlier.
-        const pendingPayments = allOrders.filter(order =>
+        const pendingOrders = allOrders.filter(order => isPendingOrder(order));
+        const unpaidOrders = allOrders.filter(order =>
             getPaymentStatus(order).toLowerCase() !== "paid"
         );
 
@@ -2019,41 +1951,22 @@ async function loadDashboard() {
             sum + getOrderTotal(order), 0
         );
 
-        document.getElementById("todayOrdersCount").textContent =
-            todayOrders.length;
-
-        document.getElementById("todayRevenue").textContent =
-            money(todayRevenue);
-
-        document.getElementById("pendingOrders").textContent =
-            pendingOrders.length;
-
-        document.getElementById("pendingPayments").textContent =
-            pendingPayments.length;
-
-        document.getElementById("paidOrders").textContent =
-            paidToday.length;
+        document.getElementById("todayOrdersCount").textContent = todayOrders.length;
+        document.getElementById("todayRevenue").textContent = money(todayRevenue);
+        document.getElementById("pendingOrders").textContent = pendingOrders.length;
+        document.getElementById("pendingPayments").textContent = unpaidOrders.length;
+        document.getElementById("paidOrders").textContent = paidToday.length;
 
         const dateLabel = document.getElementById("todayDateLabel");
-        if (dateLabel) {
-            dateLabel.textContent = `Orders placed on ${formatIndiaDate(new Date())}`;
-        }
-
-        // ====================================
-        // TODAY'S ORDERS TABLE
-        // ====================================
+        if (dateLabel) dateLabel.textContent = `Orders placed on ${formatIndiaDate()}`;
 
         const dashboardBody = document.getElementById("dashboardOrders");
 
         dashboardBody.innerHTML = todayOrders.length
             ? todayOrders.slice(0, 7).map(order => {
-
                 const id = getOrderId(order);
-                const table =
-                    order.table_number ||
-                    order.table_no ||
-                    order.table?.table_number ||
-                    "-";
+                const table = order.table_number || order.table_no ||
+                    order.table?.table_number || "-";
 
                 return `
                     <tr>
@@ -2066,7 +1979,6 @@ async function loadDashboard() {
                         <td>${formatIndiaTime(getOrderCreatedAt(order))}</td>
                     </tr>
                 `;
-
             }).join("")
             : `
                 <tr>
@@ -2076,12 +1988,7 @@ async function loadDashboard() {
                 </tr>
             `;
 
-        // ====================================
-        // WEEKLY ANALYTICS OVERVIEW
-        // ====================================
-
         renderDashboardAnalytics(allOrders);
-
         await loadActiveTableCount();
 
     } catch (error) {
@@ -2108,72 +2015,48 @@ function renderDashboardAnalytics(orders) {
     const dateKeys = getLastSevenIndiaDateKeys();
     const dateSet = new Set(dateKeys);
 
-    const lastSevenDaysOrders = orders.filter(order =>
+    const weeklyOrders = orders.filter(order =>
         dateSet.has(getIndiaDateKey(getOrderCreatedAt(order)))
     );
 
-    const lastSevenDaysPaid = lastSevenDaysOrders.filter(order =>
+    const weeklyPaidOrders = weeklyOrders.filter(order =>
         getPaymentStatus(order).toLowerCase() === "paid"
     );
 
-    const weeklyRevenue = lastSevenDaysPaid.reduce((sum, order) =>
-
+    const weeklyRevenue = weeklyPaidOrders.reduce((sum, order) =>
         sum + getOrderTotal(order), 0
     );
 
-    const weeklyAverage = lastSevenDaysPaid.length
-        ? weeklyRevenue / lastSevenDaysPaid.length
-        : 0;
-
-    document.getElementById("weekOrderCount").textContent =
-        lastSevenDaysOrders.length;
-
-    document.getElementById("weekPaidRevenue").textContent =
-        money(weeklyRevenue);
-
+    document.getElementById("weekOrderCount").textContent = weeklyOrders.length;
+    document.getElementById("weekPaidRevenue").textContent = money(weeklyRevenue);
     document.getElementById("weekAverageOrder").textContent =
-        money(weeklyAverage);
+        money(weeklyPaidOrders.length ? weeklyRevenue / weeklyPaidOrders.length : 0);
 
     const revenueByDay = dateKeys.map(key => {
-
-        const dayRevenue = lastSevenDaysPaid
-            .filter(order =>
-                getIndiaDateKey(getOrderCreatedAt(order)) === key
-            )
+        const revenue = weeklyPaidOrders
+            .filter(order => getIndiaDateKey(getOrderCreatedAt(order)) === key)
             .reduce((sum, order) => sum + getOrderTotal(order), 0);
 
-        return {
-            key,
-            label: getIndiaDayLabel(key),
-            revenue: dayRevenue
-        };
-
+        return { key, label: getIndiaDayLabel(key), revenue };
     });
 
-    const maximumRevenue = Math.max(
-        1,
-        ...revenueByDay.map(day => day.revenue)
-    );
+    const maxRevenue = Math.max(1, ...revenueByDay.map(day => day.revenue));
 
     document.getElementById("dashboardWeeklyChart").innerHTML =
         revenueByDay.map(day => {
-
             const height = day.revenue > 0
-                ? Math.max(4, (day.revenue / maximumRevenue) * 100)
+                ? Math.max(4, day.revenue / maxRevenue * 100)
                 : 0;
 
             return `
                 <div class="dashboard-day-column" title="${escapeHTML(day.key)}: ${money(day.revenue)}">
-                    <span class="dashboard-day-value">
-                        ${day.revenue > 0 ? money(day.revenue) : "₹0"}
-                    </span>
+                    <span class="dashboard-day-value">${day.revenue > 0 ? money(day.revenue) : "₹0"}</span>
                     <div class="dashboard-bar-track">
                         <div class="dashboard-bar" style="height:${height}%"></div>
                     </div>
                     <span class="dashboard-day-label">${escapeHTML(day.label)}</span>
                 </div>
             `;
-
         }).join("");
 }
 
@@ -3063,11 +2946,7 @@ document.addEventListener("DOMContentLoaded", function() {
     scheduleIndiaMidnightRefresh();
 
     document.addEventListener("visibilitychange", function() {
-        if (
-            !document.hidden &&
-            !tableNumber &&
-            getIndiaDateKey() !== dashboardDateKey
-        ) {
+        if (!document.hidden && !tableNumber && getIndiaDateKey() !== dashboardDateKey) {
             loadDashboard();
         }
     });
