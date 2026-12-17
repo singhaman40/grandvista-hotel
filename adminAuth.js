@@ -10,7 +10,12 @@ const COOKIE_NAME = "grandvista_admin_session";
 const SESSION_TTL_SECONDS = 8 * 60 * 60;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const MAX_FAILED_LOGINS = 8;
+
 const failedLogins = new Map();
+
+// ============================================
+// ENVIRONMENT CONFIGURATION
+// ============================================
 
 function getConfig() {
     return {
@@ -20,11 +25,16 @@ function getConfig() {
     };
 }
 
+// ============================================
+// READ COOKIE
+// ============================================
+
 function readCookie(req, name) {
     const header = req.headers.cookie || "";
 
     for (const part of header.split(";")) {
         const index = part.indexOf("=");
+
         if (index < 0) continue;
 
         const key = part.slice(0, index).trim();
@@ -43,6 +53,10 @@ function readCookie(req, name) {
     return "";
 }
 
+// ============================================
+// SIGN SESSION TOKEN
+// ============================================
+
 function signPayload(payload, secret) {
     const encoded = Buffer
         .from(JSON.stringify(payload))
@@ -56,12 +70,21 @@ function signPayload(payload, secret) {
     return `${encoded}.${signature}`;
 }
 
+// ============================================
+// VERIFY SESSION TOKEN
+// ============================================
+
 function verifySessionToken(token, secret, username) {
 
-    if (!token || !secret || !username) return false;
+    if (!token || !secret || !username) {
+        return false;
+    }
 
     const parts = token.split(".");
-    if (parts.length !== 2) return false;
+
+    if (parts.length !== 2) {
+        return false;
+    }
 
     const [encoded, receivedSignature] = parts;
 
@@ -95,6 +118,10 @@ function verifySessionToken(token, secret, username) {
     }
 }
 
+// ============================================
+// SET SESSION COOKIE
+// ============================================
+
 function setSessionCookie(res, token) {
 
     const parts = [
@@ -111,6 +138,10 @@ function setSessionCookie(res, token) {
 
     res.setHeader("Set-Cookie", parts.join("; "));
 }
+
+// ============================================
+// CLEAR SESSION COOKIE
+// ============================================
 
 function clearSessionCookie(res) {
 
@@ -129,14 +160,24 @@ function clearSessionCookie(res) {
     res.setHeader("Set-Cookie", parts.join("; "));
 }
 
+// ============================================
+// VERIFY PASSWORD - FIXED
+// ============================================
+
 async function verifyPassword(password, encodedHash) {
 
     const match = /^scrypt:([a-f0-9]{32,128}):([a-f0-9]{128})$/i
         .exec(encodedHash || "");
 
-    if (!match) return false;
+    if (!match) {
+        return false;
+    }
 
-    const salt = Buffer.from(match[1], "hex");
+    // IMPORTANT:
+    // Original hash generation used the hexadecimal salt
+    // as a normal UTF-8 string, not as a decoded hex Buffer.
+
+    const salt = match[1];
     const expected = Buffer.from(match[2], "hex");
 
     const actual = await scrypt(
@@ -151,12 +192,20 @@ async function verifyPassword(password, encodedHash) {
     );
 }
 
+// ============================================
+// LOGIN ATTEMPT LIMIT
+// ============================================
+
 function getAttemptState(ip) {
 
     const now = Date.now();
+
     let state = failedLogins.get(ip);
 
-    if (!state || now - state.startedAt > LOGIN_WINDOW_MS) {
+    if (
+        !state ||
+        now - state.startedAt > LOGIN_WINDOW_MS
+    ) {
         state = {
             count: 0,
             startedAt: now
@@ -168,10 +217,18 @@ function getAttemptState(ip) {
     return state;
 }
 
+// ============================================
+// CHECK ADMIN AUTHENTICATION
+// ============================================
+
 function isAdminAuthenticated(req) {
 
     const config = getConfig();
-    const token = readCookie(req, COOKIE_NAME);
+
+    const token = readCookie(
+        req,
+        COOKIE_NAME
+    );
 
     return verifySessionToken(
         token,
@@ -179,6 +236,10 @@ function isAdminAuthenticated(req) {
         config.username
     );
 }
+
+// ============================================
+// ADMIN MIDDLEWARE
+// ============================================
 
 function requireAdmin(req, res, next) {
 
@@ -232,7 +293,10 @@ router.post("/login", async (req, res) => {
             )
         );
 
-        res.setHeader("Retry-After", String(retrySeconds));
+        res.setHeader(
+            "Retry-After",
+            String(retrySeconds)
+        );
 
         return res.status(429).json({
             error: "Too many login attempts. Please try again later."
@@ -265,9 +329,8 @@ router.post("/login", async (req, res) => {
 
         console.error(
             "Admin password verification error:",
-            error
+            error.message
         );
-
     }
 
     if (
@@ -275,7 +338,7 @@ router.post("/login", async (req, res) => {
         !passwordOK
     ) {
 
-        attemptState.count += 1;
+        attemptState.count++;
 
         return res.status(401).json({
             error: "Invalid username or password."
@@ -310,11 +373,14 @@ router.get("/session", (req, res) => {
     res.setHeader("Cache-Control", "no-store");
 
     const config = getConfig();
+
     const authenticated = isAdminAuthenticated(req);
 
     return res.json({
         authenticated,
-        username: authenticated ? config.username : null
+        username: authenticated
+            ? config.username
+            : null
     });
 });
 
@@ -332,6 +398,10 @@ router.post("/logout", (req, res) => {
         message: "Signed out successfully."
     });
 });
+
+// ============================================
+// EXPORT ROUTER AND MIDDLEWARE
+// ============================================
 
 module.exports = {
     adminAuthRouter: router,
