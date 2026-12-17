@@ -347,89 +347,12 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
  .invoice-actions-right button{flex:1}
 }
 
-
-/* ADMIN LOGIN */
-.admin-login-screen{
-    min-height:100vh;display:grid;place-items:center;padding:24px;
-    background:linear-gradient(135deg,#171713 0%,#242219 52%,#3a3020 100%);
-}
-.admin-login-card{
-    width:100%;max-width:430px;background:#fff;border:1px solid #e9e4da;
-    border-radius:16px;padding:36px;box-shadow:0 22px 70px rgba(0,0,0,.28);
-}
-.admin-login-brand{text-align:center;margin-bottom:28px}
-.admin-login-brand h1{font-family:Georgia,serif;font-size:27px;letter-spacing:4px;color:#9b783c}
-.admin-login-brand p{font-size:10px;letter-spacing:2px;color:#999;margin-top:7px}
-.admin-login-brand .login-divider{width:52px;height:3px;background:#c5a66a;margin:19px auto 0;border-radius:4px}
-.admin-login-title{text-align:center;margin-bottom:22px}
-.admin-login-title h2{font-size:21px;color:#25231f}
-.admin-login-title p{font-size:12px;color:#888;margin-top:7px}
-.admin-login-field{margin-bottom:16px}
-.admin-login-field label{display:block;font-size:12px;color:#665d4d;font-weight:bold;margin-bottom:7px}
-.admin-login-field input{width:100%;padding:13px;border:1px solid #ddd5c8;border-radius:7px;font-size:14px}
-.admin-password-wrap{position:relative}
-.admin-password-wrap input{padding-right:64px}
-.admin-show-password{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#8a754e;font-size:11px;font-weight:bold;cursor:pointer;padding:7px}
-.admin-login-submit{width:100%;padding:13px;border:0;border-radius:7px;background:#9b783c;color:#fff;font-weight:bold;font-size:14px;cursor:pointer;margin-top:5px}
-.admin-login-submit:hover{background:#765d34}
-.admin-login-submit:disabled{opacity:.65;cursor:wait}
-.admin-login-message{display:none;padding:11px 12px;border-radius:6px;margin:0 0 15px;font-size:12px;line-height:1.5}
-.admin-login-message.error{display:block;background:#ffe9e7;color:#a52d2d}
-.admin-login-message.success{display:block;background:#e5f5e8;color:#24723b}
-.admin-login-footer{text-align:center;color:#aaa;font-size:10px;margin-top:23px}
-.logout-btn{margin-left:12px;padding:9px 12px;font-size:11px}
-@media(max-width:500px){.admin-login-card{padding:27px 21px}.admin-login-brand h1{font-size:23px}}
-
 </style>
 </head>
 <body>
 
-<!-- ADMIN LOGIN SCREEN: Management panel stays hidden until login succeeds. -->
-<section id="adminLoginScreen" class="admin-login-screen">
-    <div class="admin-login-card">
-        <div class="admin-login-brand">
-            <h1>GRANDVISTA</h1>
-            <p>HOTEL MANAGEMENT</p>
-            <div class="login-divider"></div>
-        </div>
-
-        <div class="admin-login-title">
-            <h2>Administrator Login</h2>
-            <p>Sign in to access the management dashboard</p>
-        </div>
-
-        <div id="adminLoginMessage" class="admin-login-message" role="alert" aria-live="polite"></div>
-
-        <form id="adminLoginForm" autocomplete="on">
-            <div class="admin-login-field">
-                <label for="adminUsername">Username</label>
-                <input id="adminUsername" name="username" type="text"
-                    placeholder="Enter admin username" autocomplete="username"
-                    required maxlength="80">
-            </div>
-
-            <div class="admin-login-field">
-                <label for="adminPassword">Password</label>
-                <div class="admin-password-wrap">
-                    <input id="adminPassword" name="password" type="password"
-                        placeholder="Enter admin password" autocomplete="current-password"
-                        required maxlength="200">
-                    <button type="button" class="admin-show-password"
-                        onclick="toggleAdminPassword()">SHOW</button>
-                </div>
-            </div>
-
-            <button id="adminLoginButton" class="admin-login-submit" type="submit">
-                Sign In to Dashboard
-            </button>
-        </form>
-
-        <div class="admin-login-footer">GrandVista Hotel · Authorized administrators only</div>
-    </div>
-</section>
-
 <!-- ADMIN LAYOUT -->
-<div class="layout" id="adminLayout" style="display:none">
+<div class="layout" id="adminLayout">
 
     <aside class="sidebar" id="sidebar">
         <div class="brand">
@@ -483,7 +406,6 @@ background:white;border:1px solid var(--border);border-radius:10px;padding:20px
                     <strong>Administrator</strong>
                     <p style="font-size:11px;color:#999">Hotel Admin</p>
                 </div>
-                <button class="secondary-btn logout-btn" onclick="adminLogout()">Logout</button>
             </div>
         </header>
 
@@ -1290,8 +1212,6 @@ async function apiRequest(endpoint, options = {}) {
 
     const response = await fetch(API_URL + endpoint, {
         ...options,
-        credentials: "same-origin",
-        cache: "no-store",
         headers: {
             "Content-Type": "application/json",
             ...(options.headers || {})
@@ -1299,12 +1219,6 @@ async function apiRequest(endpoint, options = {}) {
     });
 
     const data = await response.json().catch(() => ({}));
-
-    if (response.status === 401 &&
-        !endpoint.startsWith("/api/admin/") &&
-        !tableNumber) {
-        showAdminLogin("Your admin session has expired. Please sign in again.");
-    }
 
     if (!response.ok) {
         throw new Error(
@@ -1336,118 +1250,6 @@ function closeModal(id) {
 
 function toggleSidebar() {
     document.getElementById("sidebar").classList.toggle("sidebar-open");
-}
-
-// ============================================
-// ADMIN AUTHENTICATION
-// Authentication is checked by the server using an HttpOnly session cookie.
-// This frontend never stores the admin password or session token.
-// ============================================
-
-function setAdminLoginMessage(message, type = "error") {
-    const box = document.getElementById("adminLoginMessage");
-    if (!box) return;
-    box.textContent = message || "";
-    box.className = message ? `admin-login-message ${type}` : "admin-login-message";
-}
-
-function toggleAdminPassword() {
-    const input = document.getElementById("adminPassword");
-    const button = document.querySelector(".admin-show-password");
-    if (!input || !button) return;
-    const showing = input.type === "text";
-    input.type = showing ? "password" : "text";
-    button.textContent = showing ? "SHOW" : "HIDE";
-}
-
-function showAdminLogin(message = "") {
-    const layout = document.getElementById("adminLayout");
-    const screen = document.getElementById("adminLoginScreen");
-    if (layout) layout.style.display = "none";
-    if (screen) screen.style.display = "grid";
-    setAdminLoginMessage(message, "error");
-    const password = document.getElementById("adminPassword");
-    if (password) password.value = "";
-}
-
-function openAdminDashboard() {
-    const screen = document.getElementById("adminLoginScreen");
-    const layout = document.getElementById("adminLayout");
-    if (screen) screen.style.display = "none";
-    if (layout) layout.style.display = "flex";
-
-    dashboardDateKey = getIndiaDateKey();
-    scheduleIndiaMidnightRefresh();
-    showPage("dashboard");
-}
-
-async function initializeAdminAuth() {
-    showAdminLogin();
-
-    try {
-        const session = await apiRequest("/api/admin/session", {
-            method: "GET"
-        });
-
-        if (session && session.authenticated === true) {
-            openAdminDashboard();
-        }
-    } catch (error) {
-        console.error("Admin session check failed:", error);
-        showAdminLogin("Unable to verify your admin session. Check the server configuration.");
-    }
-}
-
-document.getElementById("adminLoginForm").addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const username = document.getElementById("adminUsername").value.trim();
-    const password = document.getElementById("adminPassword").value;
-    const button = document.getElementById("adminLoginButton");
-
-    if (!username || !password) {
-        setAdminLoginMessage("Enter both username and password.");
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Signing In...";
-    setAdminLoginMessage("");
-
-    try {
-        const result = await apiRequest("/api/admin/login", {
-            method: "POST",
-            body: JSON.stringify({ username, password })
-        });
-
-        if (result.authenticated !== true) {
-            throw new Error(result.error || "Login was not confirmed by the server.");
-        }
-
-        setAdminLoginMessage("Login successful.", "success");
-        document.getElementById("adminPassword").value = "";
-        openAdminDashboard();
-
-    } catch (error) {
-        setAdminLoginMessage(error.message || "Invalid username or password.");
-    } finally {
-        button.disabled = false;
-        button.textContent = "Sign In to Dashboard";
-    }
-});
-
-async function adminLogout() {
-    try {
-        await apiRequest("/api/admin/logout", {
-            method: "POST",
-            body: JSON.stringify({})
-        });
-    } catch (error) {
-        console.error("Logout request failed:", error);
-    }
-
-    showAdminLogin("You have been signed out.");
 }
 
 // ============================================
@@ -2503,10 +2305,7 @@ async function loadMenu() {
 
     try {
 
-        // Customer QR ordering uses the public available-menu endpoint.
-        // Admin menu management loads all items after authentication.
-        const menuEndpoint = tableNumber ? "/api/menu/available" : "/api/menu";
-        const data = await apiRequest(menuEndpoint);
+        const data = await apiRequest("/api/menu");
 
         allMenu = Array.isArray(data)
             ? data
@@ -3009,7 +2808,6 @@ function openCustomerQR(table) {
 
 function startCustomerMode() {
 
-    document.getElementById("adminLoginScreen").style.display = "none";
     document.getElementById("adminLayout").style.display = "none";
     document.getElementById("customerApp").style.display = "block";
 
@@ -3254,26 +3052,27 @@ async function placeCustomerOrder() {
 
 document.addEventListener("DOMContentLoaded", function() {
 
-    if (tableNumber) {
-        // Table QR links are customer-facing and do not require admin login.
-        startCustomerMode();
-        return;
-    }
-
-    // Do not reveal admin pages until the backend validates the session.
-    initializeAdminAuth();
+    dashboardDateKey = getIndiaDateKey();
+    scheduleIndiaMidnightRefresh();
 
     document.addEventListener("visibilitychange", function() {
-        if (!document.hidden && getIndiaDateKey() !== dashboardDateKey) {
-            if (document.getElementById("adminLayout").style.display !== "none") {
-                loadDashboard();
-            }
+        if (!document.hidden && !tableNumber && getIndiaDateKey() !== dashboardDateKey) {
+            loadDashboard();
         }
     });
+
+    if (tableNumber) {
+
+        startCustomerMode();
+
+    } else {
+
+        showPage("dashboard");
+
+    }
+
 });
 
 </script>
 </body>
 </html>
-
-
