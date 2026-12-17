@@ -264,10 +264,6 @@ router.put("/:id", async (req, res) => {
             });
         }
 
-        // Update by ID only.
-        // Do not require is_active = true.
-        // Existing active/inactive status remains unchanged.
-
         const result = await db.query(`
             UPDATE restaurant_tables
             SET
@@ -290,7 +286,13 @@ router.put("/:id", async (req, res) => {
         const table = result.rows[0];
 
         // Regenerate QR with updated table number.
-        const qr_code = await generateTableQR(table);
+        // QR is generated only for active tables.
+
+        let qr_code = table.qr_code;
+
+        if (table.is_active) {
+            qr_code = await generateTableQR(table);
+        }
 
         return res.json({
             message: "Table updated successfully",
@@ -302,6 +304,53 @@ router.put("/:id", async (req, res) => {
 
     } catch (error) {
         return handleError(res, error, "Tables PUT");
+    }
+});
+
+// =====================================
+// ACTIVATE TABLE
+// PATCH /api/tables/:id/activate
+// =====================================
+
+router.patch("/:id/activate", async (req, res) => {
+
+    try {
+
+        const id = Number(req.params.id);
+
+        if (!Number.isSafeInteger(id) || id <= 0) {
+            return res.status(400).json({
+                error: "Invalid table ID"
+            });
+        }
+
+        const result = await db.query(`
+            UPDATE restaurant_tables
+            SET is_active = true
+            WHERE id = $1
+            RETURNING *
+        `, [id]);
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                error: "Table not found"
+            });
+        }
+
+        const table = result.rows[0];
+
+        const qr_code = await generateTableQR(table);
+
+        return res.json({
+            message: "Table activated successfully",
+            table: {
+                ...table,
+                qr_code
+            }
+        });
+
+    } catch (error) {
+        return handleError(res, error, "Tables ACTIVATE");
     }
 });
 
