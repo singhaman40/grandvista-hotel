@@ -285,9 +285,6 @@ router.put("/:id", async (req, res) => {
 
         const table = result.rows[0];
 
-        // Regenerate QR with updated table number.
-        // QR is generated only for active tables.
-
         let qr_code = table.qr_code;
 
         if (table.is_active) {
